@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>قوالب عصارة — بصمة عبدالله العطاس</title>
+<link rel="stylesheet" href="aa-slides.css">
+<style>
+/* ===== تخطيطات خاصة بكل قالب ===== */
+/* 01 الغلاف */
+.cover h1{font-size:100px;line-height:1.18;color:#fff;letter-spacing:-1px}
+.cover .ct{position:absolute;top:220px;right:150px;width:1150px}
+.cover .sub{font-size:32px;color:#c3cbf5;margin-top:34px;max-width:900px}
+.cover .meta{position:absolute;right:150px;bottom:120px;display:flex;gap:70px}
+.cover .meta div{border-right:4px solid var(--gold);padding-right:22px;line-height:1.35}
+.cover .meta small{display:block;font-size:20px;color:#8f9be0}
+.cover .meta b{font-family:"IBM Plex Sans Arabic";font-size:28px;color:#fff;font-weight:600}
+.cover .stroke{width:260px;height:30px;margin-top:30px}
+.edition{font-family:"IBM Plex Sans Arabic";font-size:18px;letter-spacing:3px;color:#aab3e8;direction:ltr}
+.edition b{color:var(--gold);font-weight:600}
+
+/* 02 المحتويات */
+.agenda{display:grid;grid-template-columns:1fr 600px;height:100%}
+.agenda .side{background:var(--grad);color:#fff;padding:150px 90px 0 70px;position:relative;overflow:hidden}
+.agenda .side h2{color:#fff;font-size:84px}
+.agenda .side p{color:#c3cbf5;font-size:27px;margin-top:20px}
+.agenda ol{list-style:none;padding:110px 110px 0 100px;counter-reset:a}
+.agenda li{counter-increment:a;display:grid;grid-template-columns:130px 1fr auto;align-items:center;gap:10px;padding:22px 0;border-bottom:1px solid var(--line)}
+.agenda li:before{content:"0" counter(a);font-family:"IBM Plex Sans Arabic";font-size:54px;font-weight:700;color:var(--mist);-webkit-text-stroke:2px var(--indigo);line-height:1}
+.agenda li b{font-family:"IBM Plex Sans Arabic";font-size:36px;color:var(--ink);font-weight:600;display:block;line-height:1.3}
+.agenda li span{font-size:23px;color:var(--muted)}
+.agenda li em{font-style:normal;font-family:"IBM Plex Sans Arabic";font-size:22px;color:var(--muted)}
+.agenda li.on:before{color:var(--gold);-webkit-text-stroke:0}
+.agenda li.on b{color:var(--indigo)}
+
+/* 03 فاصل القسم */
+.divider .big{position:absolute;left:90px;top:40px;font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:720px;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.22);direction:ltr}
+.divider .dt{position:absolute;right:150px;top:340px;width:950px}
+.divider h2{font-size:110px;color:#fff;line-height:1.15}
+.divider p{font-size:32px;color:#c9d2ff;margin-top:26px}
+.divider .kicker{color:#fff}
+
+/* 04 نص + نقاط */
+.c4{display:grid;grid-template-columns:1fr 560px;gap:90px;margin-top:50px}
+.hl{background:var(--night);color:#cdd3f6;border-radius:44px 44px 44px 10px;padding:54px 50px;position:relative;overflow:hidden}
+.hl .q{font-family:"IBM Plex Sans Arabic";font-size:140px;line-height:.7;color:var(--gold);height:70px}
+.hl p{font-size:31px;color:#fff;font-family:"IBM Plex Sans Arabic";font-weight:500;line-height:1.6}
+.hl small{display:block;margin-top:30px;font-size:21px;color:#8f9be0}
+
+/* 05 صورة + نص */
+.c5{display:grid;grid-template-columns:1fr 860px;height:100%}
+.c5 .tx{padding:170px 110px 0 80px}
+.c5 .im{position:relative;margin:70px 0 70px 70px;border-radius:0 0 0 180px;overflow:hidden}
+.c5 .im .ph{position:absolute;inset:0}
+.c5 .badge{position:absolute;bottom:60px;right:60px;background:#fff;border-radius:30px 30px 30px 6px;padding:26px 34px;box-shadow:0 20px 50px -20px rgba(11,11,63,.4);line-height:1.3}
+.c5 .badge b{display:block;font-family:"IBM Plex Sans Arabic";font-size:54px;color:var(--indigo)}
+.c5 .badge span{font-size:21px;color:var(--muted)}
+.chk{list-style:none;margin-top:36px}
+.chk li{display:flex;gap:20px;align-items:flex-start;font-size:28px;padding:12px 0}
+.chk li i{flex:none;width:40px;height:40px;border-radius:20px 20px 20px 5px;background:var(--mist);display:grid;place-items:center;margin-top:6px}
+.chk li i svg{width:22px;height:22px;stroke:var(--electric);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* 06 أرقام */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:80px}
+.st{padding:50px 44px 44px;border-radius:40px 40px 40px 10px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden}
+.st b{display:block;font-family:"IBM Plex Sans Arabic";font-size:118px;line-height:1;font-weight:700;color:var(--indigo);letter-spacing:-2px}
+.st b sup{font-size:50px;color:var(--gold);vertical-align:top;margin-right:4px}
+.st h4{font-size:30px;margin-top:26px}
+.st p{font-size:23px;color:var(--muted);margin-top:8px;line-height:1.55}
+.st.hero{background:var(--grad);border:0}
+.st.hero b{color:#fff}.st.hero h4{color:#fff}.st.hero p{color:#c3cbf5}
+.st .bar{height:10px;border-radius:5px;background:var(--mist);margin-top:30px;overflow:hidden}
+.st .bar i{display:block;height:100%;background:var(--gold);border-radius:5px}
+.st.hero .bar{background:rgba(255,255,255,.18)}
+
+/* 07 مراحل */
+.proc{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:110px;position:relative}
+.proc:before{content:"";position:absolute;top:70px;right:8%;left:8%;height:4px;background:repeating-linear-gradient(-90deg,var(--sky) 0 14px,transparent 14px 26px)}
+.pc{text-align:center;padding:0 22px;position:relative}
+.pc .n{width:140px;height:140px;margin:0 auto 36px;border-radius:70px 70px 70px 16px;background:#fff;border:3px solid var(--indigo);display:grid;place-items:center;font-family:"IBM Plex Sans Arabic";font-size:52px;font-weight:700;color:var(--indigo)}
+.pc:nth-child(odd) .n{background:var(--indigo);color:#fff}
+.pc:last-child .n{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.pc h4{font-size:32px}
+.pc p{font-size:23px;color:var(--muted);margin-top:12px;line-height:1.6}
+.pc .tag{margin-top:22px}
+
+/* 08 بطاقات */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:70px}
+.cards h3{font-size:36px}
+.cards p{font-size:25px;color:var(--muted);margin-top:14px;line-height:1.65}
+.cards .card:nth-child(2){background:var(--night);border:0}
+.cards .card:nth-child(2) h3{color:#fff}.cards .card:nth-child(2) p{color:#aab3e8}
+.cards .card:nth-child(2) .ico{background:rgba(255,255,255,.08)}
+.cards .card:nth-child(2) .ico svg{stroke:var(--gold)}
+.cards .more{margin-top:30px;padding-top:24px;border-top:1px solid var(--line);font-family:"IBM Plex Sans Arabic";font-size:21px;color:var(--electric);font-weight:600}
+.cards .card:nth-child(2) .more{border-color:rgba(255,255,255,.12);color:var(--gold)}
+
+/* 09 مقارنة */
+table.cmp{width:100%;border-collapse:separate;border-spacing:0;margin-top:60px;font-size:26px}
+table.cmp th{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:27px;padding:26px 34px;text-align:right;color:var(--ink);background:var(--mist)}
+table.cmp th:first-child{border-radius:0 30px 0 0}
+table.cmp th:last-child{border-radius:30px 0 0 0}
+table.cmp th.us{background:var(--indigo);color:#fff;position:relative}
+table.cmp th.us small{display:inline-block;margin-right:12px;font-size:17px;background:var(--gold);color:var(--night);padding:2px 12px;border-radius:12px;vertical-align:middle}
+table.cmp td{padding:24px 34px;border-bottom:1px solid var(--line);background:#fff}
+table.cmp td:first-child{font-family:"IBM Plex Sans Arabic";font-weight:600;color:var(--ink);width:430px}
+table.cmp td.us{background:#f3f5ff;color:var(--ink);font-weight:500}
+table.cmp tr:last-child td{border-bottom:0}
+table.cmp tr:last-child td:first-child{border-radius:0 0 30px 0}
+table.cmp tr:last-child td:last-child{border-radius:0 0 0 30px}
+.yes,.no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:17px;margin-left:12px;vertical-align:middle;font-size:20px;font-weight:700;font-family:"IBM Plex Sans Arabic"}
+.yes{background:var(--indigo);color:#fff}.no{background:#eceef6;color:#a2a6c2}
+
+/* 10 رسالة رئيسية */
+.quote .qt{position:absolute;right:150px;top:250px;width:1300px}
+.quote .qt .mk{font-family:"IBM Plex Sans Arabic";font-size:300px;line-height:.6;color:var(--gold);height:150px}
+.quote .qt p{font-family:"IBM Plex Sans Arabic";font-size:76px;line-height:1.35;color:#fff;font-weight:600}
+.quote .qt p em{font-style:normal;color:var(--gold)}
+.quote .by{display:flex;align-items:center;gap:24px;margin-top:60px}
+.quote .by i{width:80px;height:4px;background:var(--gold);border-radius:2px}
+.quote .by b{font-family:"IBM Plex Sans Arabic";font-size:30px;color:#fff;display:block;line-height:1.3}
+.quote .by span{font-size:22px;color:#8f9be0}
+
+/* 11 رسم بياني */
+.c11{display:grid;grid-template-columns:1fr 560px;gap:90px;margin-top:50px}
+.chart{background:#fff;border:1px solid var(--line);border-radius:40px 40px 40px 10px;padding:46px 50px 34px}
+.chart .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.chart .hd b{font-family:"IBM Plex Sans Arabic";font-size:28px;color:var(--ink);font-weight:600}
+.lg{display:flex;gap:28px;font-size:20px;color:var(--muted)}
+.lg span{display:flex;align-items:center;gap:10px}
+.lg i{width:18px;height:18px;border-radius:9px 9px 9px 2px}
+.bars{display:flex;align-items:flex-end;justify-content:space-around;height:430px;border-bottom:2px solid var(--line);position:relative;background:repeating-linear-gradient(0deg,transparent 0 106px,#eef0f8 106px 108px)}
+.bars .g{display:flex;align-items:flex-end;gap:12px;height:100%}
+.bars .g i{width:54px;border-radius:16px 16px 4px 4px;position:relative}
+.bars .g i.a{background:var(--sky)}
+.bars .g i.b{background:var(--indigo)}
+.bars .g i.b.hi{background:var(--gold)}
+.bars .g i span{position:absolute;top:-38px;left:50%;transform:translateX(-50%);font-family:"IBM Plex Sans Arabic";font-size:20px;font-weight:600;color:var(--ink)}
+.xl{display:flex;justify-content:space-around;margin-top:14px;font-size:21px;color:var(--muted);font-family:"IBM Plex Sans Arabic"}
+.ins .item{padding:30px 0;border-bottom:1px solid var(--line)}
+.ins .item:first-child{padding-top:0}
+.ins .item b{display:block;font-family:"IBM Plex Sans Arabic";font-size:64px;line-height:1.05;color:var(--indigo)}
+.ins .item b.gd{color:var(--gold)}
+.ins .item span{font-size:24px;color:var(--muted)}
+
+/* 12 خط زمني */
+.tl{position:relative;margin-top:120px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.tl:before{content:"";position:absolute;top:21px;right:0;left:0;height:6px;border-radius:3px;background:linear-gradient(-90deg,var(--indigo) 0 55%,var(--line) 55%)}
+.tm{position:relative;padding-top:80px}
+.tm .dot{position:absolute;top:0;right:0;width:48px;height:48px;border-radius:24px 24px 24px 6px;background:var(--indigo);box-shadow:0 0 0 10px var(--paper)}
+.tm.now .dot{background:var(--gold)}
+.tm.next .dot{background:#fff;border:4px solid var(--line)}
+.tm .when{font-family:"IBM Plex Sans Arabic";font-size:22px;font-weight:600;color:var(--electric)}
+.tm.next .when{color:var(--muted)}
+.tm h4{font-size:34px;margin-top:6px}
+.tm p{font-size:23px;color:var(--muted);margin-top:10px;line-height:1.6}
+.tm ul{margin-top:16px;padding-right:26px;font-size:22px;color:var(--text);line-height:1.8}
+
+/* 13 الفريق */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:70px}
+.mb{text-align:center}
+.mb .av{width:250px;height:250px;margin:0 auto 30px;border-radius:125px 125px 125px 28px;overflow:hidden;position:relative}
+.mb .av .ph{position:absolute;inset:0}
+.mb .av:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 6px rgba(255,255,255,.7)}
+.mb h4{font-size:32px}
+.mb p{font-size:22px;color:var(--electric);font-family:"IBM Plex Sans Arabic";font-weight:500;margin-top:4px}
+.mb small{display:block;font-size:20px;color:var(--muted);margin-top:10px;line-height:1.5}
+.mb.lead .av{box-shadow:0 0 0 6px var(--gold)}
+
+/* 14 الختام */
+.close .ct{position:absolute;right:150px;top:260px;width:1050px}
+.close h2{font-size:150px;line-height:1.05;color:#fff}
+.close p{font-size:32px;color:#c3cbf5;margin-top:30px}
+.contacts{display:flex;gap:26px;margin-top:70px;flex-wrap:wrap}
+.contacts div{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:40px 40px 40px 8px;padding:16px 30px 16px 34px;font-size:24px;color:#fff}
+.contacts svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* 15 دليل الهوية */
+.guide{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:44px;margin-top:46px}
+.guide h3{font-size:28px;margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.guide h3:before{content:"";width:14px;height:14px;background:var(--gold);border-radius:7px 7px 7px 0}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sw div{border-radius:26px 26px 26px 6px;height:150px;padding:16px 18px;display:flex;flex-direction:column;justify-content:flex-end;font-family:"IBM Plex Sans Arabic";font-size:19px;line-height:1.3;color:#fff}
+.sw div small{direction:ltr;text-align:right;opacity:.8;font-size:16px;letter-spacing:.5px}
+.sw div.lt{color:var(--ink);border:1px solid var(--line)}
+.ty div{padding:16px 0;border-bottom:1px solid var(--line)}
+.ty div span{display:block;font-size:18px;color:var(--muted)}
+.rules{list-style:none}
+.rules li{font-size:22px;padding:13px 40px 13px 0;position:relative;border-bottom:1px dashed var(--line);line-height:1.5}
+.rules li:before{content:"";position:absolute;right:0;top:22px;width:18px;height:18px;border-radius:9px 9px 9px 2px;background:var(--indigo)}
+.rules li.x:before{background:#e6e8f2}
+.sigbox{margin-top:26px;background:var(--night);border-radius:30px 30px 30px 8px;padding:28px 30px;display:flex;align-items:center;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<!-- ===================== رموز مشتركة ===================== -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- الغيمة: مشتقة من شعار عصارة -->
+    <symbol id="cloud" viewBox="0 0 346 253">
+      <path d="M125,250 A125,125 0 1 1 237,69.5 Q248,100 268,100 A75,75 0 0 1 268,250 Z"/>
+    </symbol>
+    <clipPath id="cloudClip" clipPathUnits="userSpaceOnUse">
+      <path d="M125,250 A125,125 0 1 1 237,69.5 Q248,100 268,100 A75,75 0 0 1 268,250 Z"/>
+    </clipPath>
+    <linearGradient id="gElectric" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f63ff"/><stop offset="1" stop-color="#1c1c9e"/>
+    </linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f5a623"/>
+    </linearGradient>
+    <!-- الغيمة الكاملة بلونين (كما في الشعار) -->
+    <symbol id="cloudFull" viewBox="0 0 346 253">
+      <g clip-path="url(#cloudClip)">
+        <rect width="346" height="253" fill="#1c1c9e"/>
+        <path d="M68,-5 L68,15 A120,157 0 0 0 188,172 L346,172 L346,-5 Z" fill="url(#gElectric)"/>
+      </g>
+    </symbol>
+    <!-- مونوغرام AA — بصمة عبدالله العطاس -->
+    <symbol id="aa" viewBox="0 0 40 40">
+      <text x="20" y="28.5" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-weight="700" font-size="21" letter-spacing="-0.5" fill="url(#gGold)">AA</text>
+    </symbol>
+    <!-- ضربة التوقيع -->
+    <symbol id="swoosh" viewBox="0 0 190 22"><path d="M5,15 C40,3 80,4 110,12 S160,19 185,7"/></symbol>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="2.2" fill="#c9d0f5"/></pattern>
+    <pattern id="dotsW" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="2.2" fill="#ffffff" fill-opacity=".18"/></pattern>
+  </defs>
+</svg>
+
+<!-- ===================== 01 · الغلاف ===================== -->
+<section class="slide dark cover" style="background:radial-gradient(1200px 900px at 15% 70%,#1f2fb8 0%,#12127a 45%,#0b0b3f 100%)">
+  <div class="deco"><svg viewBox="0 0 1920 1080">
+    <g fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="2"><circle cx="420" cy="700" r="520"/><circle cx="420" cy="700" r="680"/><circle cx="420" cy="700" r="840"/></g>
+    <use href="#cloudFull" x="-120" y="330" width="900" height="658" opacity=".95"/>
+    <rect x="620" y="120" width="220" height="154" fill="url(#dotsW)"/>
+    <circle cx="760" cy="880" r="18" fill="#f5b544"/>
+    <rect x="0" y="1040" width="1920" height="40" fill="#0b0b3f"/>
+    <rect x="1120" y="1040" width="800" height="12" fill="#f5b544"/>
+    <rect x="0" y="1040" width="1120" height="12" fill="#254cef"/>
+  </svg></div>
+  <div class="top"><img src="../assets/osarh_white.png" alt="عصارة"><span class="edition">AA <b>SIGNATURE</b> EDITION</span></div>
+  <div class="ct">
+    <div class="kicker" style="color:#c3cbf5">عرض تقديمي · نوفمبر 2026</div>
+    <h1>عنوان العرض التقديمي<br>يُكتب هنا بسطرين</h1>
+    <svg class="stroke" viewBox="0 0 190 22"><use href="#swoosh"/></svg>
+    <div class="sub">سطر تعريفي مختصر يوضح موضوع العرض والجهة المستهدفة والهدف الرئيسي منه.</div>
+  </div>
+  <div class="meta">
+    <div><small>مقدّم إلى</small><b>اسم الجهة / الإدارة</b></div>
+    <div><small>إعداد وتصميم</small><b>عبدالله العطاس</b></div>
+  </div>
+  <div class="aa" style="position:absolute;left:110px;bottom:150px">
+    <div class="mono" style="width:76px;height:76px;border-radius:38px 38px 8px 38px"><svg viewBox="0 0 40 40" style="width:46px;height:46px"><use href="#aa"/></svg></div>
+    <div class="t"><b style="font-size:24px">بصمة عبدالله العطاس</b><small>DESIGNED BY ABDULLAH ALATTAS</small></div>
+  </div>
+</section>
+
+<!-- ===================== 02 · المحتويات ===================== -->
+<section class="slide">
+  <div class="agenda">
+    <ol>
+      <li class="on"><div><b>نظرة عامة على المشروع</b><span>الخلفية، الأهداف، ونطاق العمل</span></div><em>03</em></li>
+      <li><div><b>المنهجية ومراحل التنفيذ</b><span>دورة العمل وبوابات الاعتماد</span></div><em>07</em></li>
+      <li><div><b>المؤشرات والنتائج</b><span>الأرقام الرئيسية وقراءة البيانات</span></div><em>11</em></li>
+      <li><div><b>الخطة الزمنية</b><span>المعالم الرئيسية والتسليمات</span></div><em>14</em></li>
+      <li><div><b>الفريق والخطوات القادمة</b><span>الأدوار والمسؤوليات والتواصل</span></div><em>18</em></li>
+    </ol>
+    <div class="side">
+      <svg style="position:absolute;left:-160px;bottom:-60px;width:640px;height:468px;opacity:.16" viewBox="0 0 346 253"><use href="#cloud" fill="#fff"/></svg>
+      <svg style="position:absolute;right:70px;bottom:150px;width:200px;height:132px" viewBox="0 0 200 132"><rect width="200" height="132" fill="url(#dotsW)"/></svg>
+      <div class="kicker" style="color:#c3cbf5">جدول الأعمال</div>
+      <h2>المحتويات</h2>
+      <svg class="stroke" viewBox="0 0 190 22"><use href="#swoosh"/></svg>
+      <p>خمسة محاور رئيسية<br>تقودنا خلال العرض.</p>
+    </div>
+  </div>
+  <div class="bot" style="left:600px"><div class="pg"><b>02</b><span>عنوان العرض التقديمي</span></div><div class="aa"><div class="mono"><svg viewBox="0 0 40 40"><use href="#aa"/></svg></div><div class="t"><b>عبدالله العطاس</b><small>ABDULLAH ALATTAS</small></div></div></div>
+</section>
+
+<!-- ===================== 03 · فاصل قسم ===================== -->
+<section class="slide grad divider">
+  <div class="deco"><svg viewBox="0 0 1920 1080">
+    <use href="#cloud" x="-220" y="560" width="900" height="658" fill="#ffffff" fill-opacity=".07"/>
+    <rect x="1500" y="760" width="286" height="176" fill="url(#dotsW)"/>
+    <circle cx="1700" cy="240" r="16" fill="#f5b544"/>
+  </svg></div>
+  <div class="big">01</div>
+  <div class="top"><div class="sec"><i></i>القسم الأول</div><img src="../assets/osarh_white.png" alt="عصارة"></div>
+  <div class="dt">
+    <div class="kicker">المحور 01 من 05</div>
+    <h2>نظرة عامة<br>على المشروع</h2>
+    <svg class="stroke" viewBox="0 0 190 22" style="width:240px;height:28px"><use href="#swoosh"/></svg>
+    <p>الخلفية والأهداف ونطاق العمل والمخرجات المتوقعة.</p>
+  </div>
+  <div class="bot"><div class="pg"><b>03</b></div><div class="aa"><div class="mono"><svg viewBox="0 0 40 40"><use href="#aa"/></svg></div><div class="t"><b>عبدالله العطاس</b><small>ABDULLAH ALATTAS</small></div></div></div>
+</section>
+
+<!-- ===================== 04 · نص ونقاط ===================== -->
+<section class="slide">
+  <div class="deco"><svg viewBox="0 0 1920 1080">
+    <rect x="1906" y="150" width="14" height="160" fill="#1c1c9e"/><rect x="1906" y="310" width="14" height="60" fill="#f5b544"/>
+    <rect x="30" y="40" width="220" height="110" fill="url(#dots)"/>
+  </svg></div>
+  <div class="top"><div class="sec"><i></i>نظرة عامة <em>/ الخلفية</em></div><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+  <div class="body">
+    <div class="kicker">لماذا هذا المشروع؟</div>
+    <h2 class="title">عنوان الشريحة الرئيسي هنا</h2>
+    <svg class="stroke" viewBox="0 0 190 22"><use href="#swoosh"/></svg>
+    <div class="c4">
+      <ul class="bul">
+        <li><b>النقطة الأولى:</b> شرح مختصر للفكرة في سطر أو سطرين على الأكثر.</li>
+        <li><b>النقطة الثانية:</b> معلومة داعمة توضح السياق أو التحدي القائم.</li>
+        <li><b>النقطة الثالثة:</b> أثر متوقع أو قيمة مضافة قابلة للقياس.</li>
+        <li><b>النقطة الرابعة:</b> خطوة عملية أو توصية واضحة للمتلقي.</li>
+      </ul>
+      <div class="hl">
+        <svg style="position:absolute;left:-90px;bottom:-60px;width:360px;height:263px;opacity:.12" viewBox="0 0 346 253"><use href="#cloud" fill="#fff"/></svg>
+        <div class="q">"</div>
+        <p>مساحة لفكرة محورية أو رسالة رئيسية تريد أن تبقى في ذهن الجمهور بعد الشريحة.</p>
+        <small>— ملاحظة / مصدر</small>
+      </div>
+    </div>
+  </div>
+  <div class="bot"><div class="pg"><b>04</b><span>عنوان العرض التقديمي</span></div><div class="aa"><div class="mono"><svg viewBox="0 0 40 40"><use href="#aa"/></svg></div><div class="t"><b>عبدالله العطاس</b><small>ABDULLAH ALATTAS</small></div></div></div>
+</section>
+
+<!-- ===================== 05 · صورة ونص ===================== -->
+<section class="slide">
+  <div class="c5">
+    <div class="tx">
+      <div class="kicker">الحل المقترح</div>
+      <h2 class="title" style="font-size:62px">عنوان يصف الصورة<br>والفكرة معاً</h2>
+      <svg class="stroke" viewBox="0 0 190 22"><use href="#swoosh"/></svg>
+      <p class="lead" style="font-size:28px">فقرة قصيرة تشرح الفكرة المعروضة في الصورة، وتربطها بهدف العرض بلغة واضحة ومباشرة.</p>
+      <ul class="chk">
+        <li><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>ميزة أو نتيجة أولى واضحة</li>
+        <li><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>ميزة أو نتيجة ثانية مختصرة</li>
+        <li><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>ميزة أو نتيجة ثالثة قابلة للقياس</li>
+      </ul>
+    </div>
+    <div class="im">
+      <div class="ph"><span>ضع الصورة هنا · 860 × 940</span></div>
+      <div class="badge"><b class="num">+85%</b><span>رقم داعم للصورة</span></div>
+    </div>
+  </div>
+  <div class="top" style="left:930px"><div class="sec"><i></i>نظرة عامة <em>/ الحل</em></div><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+  <div class="bot" style="left:930px;padding-left:0"><div class="pg"><b>05</b></div><div class="aa"><div class="mono"><svg viewBox="0 0 40 40"><use href="#aa"/></svg></div><div class="t"><b>عبدالله العطاس</b><small>ABDULLAH ALATTAS</small></div></div></div>
+</section>
+
+<!-- ===================== 06 · أرقام ومؤشرات ===================== -->
+<section class="slide">
+  <div class="deco"><svg viewBox="0 0 1920 1080">
+    <use href="#cloud" x="1560" y="-60" width="460" height="336" fill="#eef1fe"/>
+    <rect x="30" y="880" width="220" height="132" fill="url(#dots)"/>
+  </svg></div>
+  <div class="top"><div class="sec"><i></i>المؤشرات <em>/ الأرقام الرئيسية</em></div><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+  <div class="body">
+    <div class="kicker">بالأرقام</div>
+    <h2 class="title">أرقام تختصر القصة</h2>
+    <svg class="stroke" viewBox="0 0 190 22"><use href="#swoosh"/></svg>
+    <div class="stats">
+      <div class="st hero"><b class="num">132</b><h4>عنصراً منجزاً</h4><p>وصف قصير يشرح دلالة هذا الرقم.</p><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="st"><b class="num">98<sup>%</sup></b><h4>نسبة الرضا</h4><p>وصف قصير يشرح دلالة هذا الرقم.</p><div class="bar"><i style="width:98%"></i></div></div>
+      <div class="st"><b class="num">24</b><h4>أسبوع عمل</h4><p>وصف قصير يشرح دلالة هذا الرقم.</p><div class="bar"><i style="width:60%"></i></div></div>
+      <div class="st"><b class="num">8</b><h4>مجالات متخصصة</h4><p>وصف قصير يشرح دلالة هذا الرقم.</p><div class="bar"><i style="width:40%"></i></div></div>
+    </div>
+  </div>
+  <div class="bot"><div class="pg"><b>06</b><span>عنوان العرض التقديمي</span></div><div class="aa"><div class="mono"><svg viewBox="0 0 40 40"><use href="#aa"/></svg></div><div class="t"><b>عبدالله العطاس</b><small>ABDULLAH ALATTAS</small></div></div></div>
+</section>
+
+<!-- ===================== 07 · مراحل العمل ===================== -->
+<section class="slide">
+  <div class="deco"><svg viewBox="0 0 1920 1080">
+    <rect x="0" y="720" width="14" height="160" fill="#1c1c9e"/><rect x="0" y="880" width="14" height="60" fill="#f5b544"/>
+    <rect x="1680" y="900" width="220" height="132" fill="url(#dots)"/>
+  </svg></div>
+  <div class="top"><div class="sec"><i></i>المنهجية <em>/ مراحل التنفيذ</em></div><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+  <div class="body">
+    <div class="kicker">كيف نعمل</div>
+    <h2 class="title">خمس مراحل من الفكرة إلى التسليم</h2>
+    <svg class="stroke" viewBox="0 0 190 22"><use href="#swoosh"/></svg>
+    <div class="proc">
+      <div class="pc"><div class="n">01</div><h4>التحليل</h4><p>فهم الاحتياج وجمع المادة وتحديد الأهداف.</p><span class="tag">أسبوع 1–2</span></div>
+      <div class="pc"><div class="n">02</div><h4>التصميم</h4><p>بناء التصور والسيناريو واعتماده.</p><span class="tag">أسبوع 3–4</span></div>
+      <div class="pc"><div class="n">03</div><h4>الإنتاج</h4><p>التنفيذ وفق الهوية والمواصفات الفنية.</p><span class="tag">أسبوع 5–10</span></div>
+      <div class="pc"><div class="n">04</div><h4>المراجعة</h4><p>تدقيق علمي ولغوي وفني مزدوج.</p><span class="tag">أسبوع 11</span></div>
+      <div class="pc"><div class="n">05</div><h4>التسليم</h4><p>الاعتماد النهائي وتسليم الملفات.</p><span class="tag g">أسبوع 12</span></div>
+    </div>
+  </div>
+  <div class="bot"><div class="pg"><b>07</b><span>عنوان العرض التقديمي</span></div><div class="aa"><div class="mono"><svg viewBox="0 0 40 40"><use href="#aa"/></svg></div><div class="t"><b>عبدالله العطاس</b><small>ABDULLAH ALATTAS</small></div></div></div>
+</section>
+
+<!-- ===================== 08 · بطاقات ===================== -->
+<section class="slide">
+  <div class="deco"><svg viewBox="0 0 1920 1080">
+    <use href="#cloud" x="-140" y="760" width="560" height="409" fill="#eef1fe"/>
+    <rect x="1680" y="40" width="220" height="110" fill="url(#dots)"/>
+  </svg></div>
+  <div class="top"><div class="sec"><i></i>الحلول <em>/ محاور العمل</em></div><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+  <div class="body">
+    <div class="kicker">ما نقدمه</div>
+    <h2 class="title">ثلاثة محاور رئيسية</h2>
+    <svg class="stroke" viewBox="0 0 190 22"><use href="#swoosh"/></svg>
+    <div class="cards">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 21h8M12 17v4"/></svg></div><h3>المحور الأول</h3><p>وصف مختصر للمحور يوضح ما يتضمنه والقيمة التي يقدمها للجهة.</p><div class="more">تفاصيل أكثر ←</div></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><h3>المحور الثاني</h3><p>وصف مختصر للمحور يوضح ما يتضمنه والقيمة التي يقدمها للجهة.</p><div class="more">المحور المميّز ←</div></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>المحور الثالث</h3><p>وصف مختصر للمحور يوضح ما يتضمنه والقيمة التي يقدمها للجهة.</p><div class="more">تفاصيل أكثر ←</div></div>
+    </div>
+  </div>
+  <div class="bot"><div class="pg"><b>08</b><span>عنوان العرض التقديمي</span></div><div class="aa"><div class="mono"><svg viewBox="0 0 40 40"><use href="#aa"/></svg></div><div class="t"><b>عبدالله العطاس</b><small>ABDULLAH ALATTAS</small></div></div></div>
+</section>
+
+<!-- ===================== 09 · مقارنة ===================== -->
+<section class="slide">
+  <div class="deco"><svg viewBox="0 0 1920 1080">
+    <rect x="1906" y="150" width="14" height="160" fill="#1c1c9e"/><rect x="1906" y="310" width="14" height="60" fill="#f5b544"/>
+  </svg></div>
+  <div class="top"><div class="sec"><i></i>التحليل <em>/ المقارنة</em></div><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+  <div class="body">
+    <div class="kicker">قبل وبعد</div>
+    <h2 class="title">مقارنة بين الخيارات</h2>
+    <svg class="stroke" viewBox="0 0 190 22"><use href="#swoosh"/></svg>
+    <table class="cmp">
+      <thead><tr><th>المعيار</th><th>الوضع الحالي</th><th class="us">الحل المقترح<small>موصى به</small></th></tr></thead>
+      <tbody>
+        <tr><td>مدة التنفيذ</td><td>12 شهراً</td><td class="us">6 أشهر</td></tr>
+        <tr><td>التكامل مع الأنظمة</td><td><span class="no">–</span>غير متاح</td><td class="us"><span class="yes">✓</span>متكامل بالكامل</td></tr>
+        <tr><td>قابلية القياس</td><td><span class="no">–</span>محدودة</td><td class="us"><span class="yes">✓</span>لوحة مؤشرات مباشرة</td></tr>
+        <tr><td>التكلفة التشغيلية</td><td>مرتفعة</td><td class="us">أقل بنسبة 35%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="bot"><div class="pg"><b>09</b><span>عنوان العرض التقديمي</span></div><div class="aa"><div class="mono"><svg viewBox="0 0 40 40"><use href="#aa"/></svg></div><div class="t"><b>عبدالله العطاس</b><small>ABDULLAH ALATTAS</small></div></div></div>
+</section>
+
+<!-- ===================== 10 · رسالة رئيسية ===================== -->
+<section class="slide dark quote">
+  <div class="deco"><svg viewBox="0 0 1920 1080">
+    <use href="#cloudFull" x="-260" y="520" width="820" height="600" opacity=".5"/>
+    <g fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="2"><circle cx="150" cy="820" r="460"/><circle cx="150" cy="820" r="600"/></g>
+    <rect x="1560" y="820" width="242" height="132" fill="url(#dotsW)"/>
+  </svg></div>
+  <div class="top"><div class="sec"><i></i>رسالة رئيسية</div><img src="../assets/osarh_white.png" alt="عصارة"></div>
+  <div class="qt">
+    <div class="mk">"</div>
+    <p>جملة واحدة قوية تلخّص <em>جوهر الفكرة</em> وتبقى في ذاكرة الجمهور بعد انتهاء العرض.</p>
+    <div class="by"><i></i><div><b>اسم القائل</b><span>المسمى الوظيفي / الجهة</span></div></div>
+  </div>
+  <div class="bot"><div class="pg"><b>10</b></div><div class="aa"><div class="mono"><svg viewBox="0 0 40 40"><use href="#aa"/></svg></div><div class="t"><b>عبدالله العطاس</b><small>ABDULLAH ALATTAS</small></div></div></div>
+</section>
+
+<!-- ===================== 11 · رسم بياني ===================== -->
+<section class="slide">
+  <div class="top"><div class="sec"><i></i>المؤشرات <em>/ قراءة البيانات</em></div><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+  <div class="body">
+    <div class="kicker">الأداء الربعي</div>
+    <h2 class="title">نمو مستمر على مدار العام</h2>
+    <svg class="stroke" viewBox="0 0 190 22"><use href="#swoosh"/></svg>
+    <div class="c11">
+      <div class="chart">
+        <div class="hd"><b>عدد المخرجات المنجزة لكل ربع</b><div class="lg"><span><i style="background:var(--sky)"></i>2025</span><span><i style="background:var(--indigo)"></i>2026</span></div></div>
+        <div class="bars">
+          <div class="g"><i class="a" style="height:34%"><span>18</span></i><i class="b" style="height:48%"><span>26</span></i></div>
+          <div class="g"><i class="a" style="height:44%"><span>24</span></i><i class="b" style="height:62%"><span>34</span></i></div>
+          <div class="g"><i class="a" style="height:52%"><span>28</span></i><i class="b" style="height:74%"><span>40</span></i></div>
+          <div class="g"><i class="a" style="height:58%"><span>32</span></i><i class="b hi" style="height:88%"><span>48</span></i></div>
+        </div>
+        <div class="xl"><span>الربع الأول</span><span>الربع الثاني</span><span>الربع الثالث</span><span>الربع الرابع</span></div>
+      </div>
+      <div class="ins">
+        <div class="item"><b class="num">+50%</b><span>نمو إجمالي مقارنة بالعام السابق</span></div>
+        <div class="item"><b class="num gd">48</b><span>أعلى إنتاج ربعي — الربع الرابع 2026</span></div>
+        <div class="item"><b class="num">148</b><span>إجمالي المخرجات خلال 2026</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="bot"><div class="pg"><b>11</b><span>عنوان العرض التقديمي</span></div><div class="aa"><div class="mono"><svg viewBox="0 0 40 40"><use href="#aa"/></svg></div><div class="t"><b>عبدالله العطاس</b><small>ABDULLAH ALATTAS</small></div></div></div>
+</section>
+
+<!-- ===================== 12 · خط زمني ===================== -->
+<section class="slide">
+  <div class="deco"><svg viewBox="0 0 1920 1080">
+    <use href="#cloud" x="1500" y="800" width="560" height="409" fill="#eef1fe"/>
+    <rect x="30" y="40" width="220" height="110" fill="url(#dots)"/>
+  </svg></div>
+  <div class="top"><div class="sec"><i></i>الخطة <em>/ المعالم الرئيسية</em></div><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+  <div class="body">
+    <div class="kicker">الخطة الزمنية</div>
+    <h2 class="title">رحلة المشروع خلال 2026</h2>
+    <svg class="stroke" viewBox="0 0 190 22"><use href="#swoosh"/></svg>
+    <div class="tl">
+      <div class="tm"><div class="dot"></div><div class="when">يناير – مارس</div><h4>الانطلاق</h4><p>توقيع العقد وتشكيل الفريق.</p><ul><li>اجتماع الإطلاق</li><li>اعتماد الخطة</li></ul></div>
+      <div class="tm"><div class="dot"></div><div class="when">أبريل – يونيو</div><h4>البناء</h4><p>تطوير النماذج الأولية واعتمادها.</p><ul><li>النموذج الأولي</li><li>الدفعة الأولى</li></ul></div>
+      <div class="tm now"><div class="dot"></div><div class="when">يوليو – سبتمبر · الآن</div><h4>التوسع</h4><p>الإنتاج الكمي على دفعات منتظمة.</p><ul><li>الدفعات 2–5</li><li>تقارير الأداء</li></ul></div>
+      <div class="tm next"><div class="dot"></div><div class="when">أكتوبر – ديسمبر</div><h4>الإغلاق</h4><p>التسليم النهائي ونقل المعرفة.</p><ul><li>الاعتماد النهائي</li><li>التقرير الختامي</li></ul></div>
+    </div>
+  </div>
+  <div class="bot"><div class="pg"><b>12</b><span>عنوان العرض التقديمي</span></div><div class="aa"><div class="mono"><svg viewBox="0 0 40 40"><use href="#aa"/></svg></div><div class="t"><b>عبدالله العطاس</b><small>ABDULLAH ALATTAS</small></div></div></div>
+</section>
+
+<!-- ===================== 13 · الفريق ===================== -->
+<section class="slide">
+  <div class="deco"><svg viewBox="0 0 1920 1080">
+    <rect x="1906" y="150" width="14" height="160" fill="#1c1c9e"/><rect x="1906" y="310" width="14" height="60" fill="#f5b544"/>
+    <rect x="30" y="880" width="220" height="132" fill="url(#dots)"/>
+  </svg></div>
+  <div class="top"><div class="sec"><i></i>الفريق <em>/ الأدوار</em></div><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+  <div class="body">
+    <div class="kicker">من خلف العمل</div>
+    <h2 class="title">فريق العمل</h2>
+    <svg class="stroke" viewBox="0 0 190 22"><use href="#swoosh"/></svg>
+    <div class="team">
+      <div class="mb lead"><div class="av"><div class="ph"><span>صورة</span></div></div><h4>الاسم الكامل</h4><p>مدير المشروع</p><small>نبذة قصيرة عن الخبرة والدور.</small></div>
+      <div class="mb"><div class="av"><div class="ph"><span>صورة</span></div></div><h4>الاسم الكامل</h4><p>المصمم التعليمي</p><small>نبذة قصيرة عن الخبرة والدور.</small></div>
+      <div class="mb"><div class="av"><div class="ph"><span>صورة</span></div></div><h4>الاسم الكامل</h4><p>المصمم البصري</p><small>نبذة قصيرة عن الخبرة والدور.</small></div>
+      <div class="mb"><div class="av"><div class="ph"><span>صورة</span></div></div><h4>الاسم الكامل</h4><p>مسؤول الجودة</p><small>نبذة قصيرة عن الخبرة والدور.</small></div>
+    </div>
+  </div>
+  <div class="bot"><div class="pg"><b>13</b><span>عنوان العرض التقديمي</span></div><div class="aa"><div class="mono"><svg viewBox="0 0 40 40"><use href="#aa"/></svg></div><div class="t"><b>عبدالله العطاس</b><small>ABDULLAH ALATTAS</small></div></div></div>
+</section>
+
+<!-- ===================== 14 · الختام ===================== -->
+<section class="slide dark close" style="background:radial-gradient(1100px 900px at 18% 60%,#1f2fb8 0%,#12127a 45%,#0b0b3f 100%)">
+  <div class="deco"><svg viewBox="0 0 1920 1080">
+    <g fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="2"><circle cx="400" cy="560" r="420"/><circle cx="400" cy="560" r="580"/><circle cx="400" cy="560" r="740"/></g>
+    <use href="#cloudFull" x="60" y="300" width="680" height="497"/>
+    <circle cx="700" cy="300" r="16" fill="#f5b544"/>
+    <rect x="1120" y="1040" width="800" height="12" fill="#f5b544"/><rect x="0" y="1040" width="1120" height="12" fill="#254cef"/>
+  </svg></div>
+  <div class="top"><img src="../assets/osarh_white.png" alt="عصارة"><span class="edition">AA <b>SIGNATURE</b> EDITION</span></div>
+  <div class="ct">
+    <div class="kicker" style="color:#c3cbf5">نهاية العرض</div>
+    <h2>شكراً لكم</h2>
+    <svg class="stroke" viewBox="0 0 190 22" style="width:260px;height:30px"><use href="#swoosh"/></svg>
+    <p>يسعدنا استقبال أسئلتكم وملاحظاتكم.</p>
+    <div class="contacts">
+      <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg><span class="ltr">name@osarh.com</span></div>
+      <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span class="ltr">www.osarh.com</span></div>
+      <div><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span class="ltr">+966 5X XXX XXXX</span></div>
+    </div>
+  </div>
+  <div class="aa" style="position:absolute;left:110px;bottom:120px">
+    <div class="mono" style="width:76px;height:76px;border-radius:38px 38px 8px 38px"><svg viewBox="0 0 40 40" style="width:46px;height:46px"><use href="#aa"/></svg></div>
+    <div class="t"><b style="font-size:24px">بصمة عبدالله العطاس</b><small>DESIGNED BY ABDULLAH ALATTAS</small></div>
+  </div>
+</section>
+
+<!-- ===================== 15 · دليل الهوية ===================== -->
+<section class="slide">
+  <div class="top"><div class="sec"><i></i>دليل القالب <em>/ للاستخدام الداخلي</em></div><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+  <div class="body" style="top:130px">
+    <div class="kicker">OSARH × AA</div>
+    <h2 class="title" style="font-size:56px">هوية عصارة ببصمة عبدالله العطاس</h2>
+    <div class="guide">
+      <div>
+        <h3>الألوان</h3>
+        <div class="sw">
+          <div style="background:#0b0b3f">ليل عصارة<small>#0B0B3F</small></div>
+          <div style="background:#1c1c9e">نيلي عصارة<small>#1C1C9E</small></div>
+          <div style="background:#254cef">أزرق كهربائي<small>#254CEF</small></div>
+          <div style="background:#8fa8ff;color:#0b0b3f">سماوي<small>#8FA8FF</small></div>
+          <div class="lt" style="background:#eef1fe">ضباب<small>#EEF1FE</small></div>
+          <div style="background:#f5b544;color:#0b0b3f">ذهبي AA ★<small>#F5B544</small></div>
+        </div>
+        <div class="sigbox">
+          <div class="aa"><div class="mono" style="background:rgba(255,255,255,.08)"><svg viewBox="0 0 40 40"><use href="#aa"/></svg></div><div class="t"><b style="color:#fff">البصمة</b><small style="color:#aab3e8">ثابتة أسفل كل شريحة</small></div></div>
+          <svg viewBox="0 0 190 22" class="stroke" style="margin:0;width:170px"><use href="#swoosh"/></svg>
+        </div>
+      </div>
+      <div class="ty">
+        <h3>الخطوط</h3>
+        <div><b class="h" style="font-size:64px;line-height:1.2">عنوان رئيسي</b><span>IBM Plex Sans Arabic · Bold · 64–110px</span></div>
+        <div><b class="h" style="font-size:36px;font-weight:600">عنوان فرعي</b><span>IBM Plex Sans Arabic · SemiBold · 30–36px</span></div>
+        <div><span style="font-size:28px;color:var(--text)">نص المحتوى الأساسي للشرائح.</span><span>Osarh Text (IBM Plex Arabic Text) · 24–30px</span></div>
+        <div><b class="num" style="font-size:64px;color:var(--indigo);font-family:'IBM Plex Sans Arabic'">2026 <span style="display:inline;color:var(--gold);font-size:64px">%</span></b><span>الأرقام · Bold · نيلي + ذهبي للتمييز</span></div>
+      </div>
+      <div>
+        <h3>القواعد</h3>
+        <ul class="rules">
+          <li>شكل «الغيمة» بزاوية حادة واحدة هو العنصر المميّز لكل البطاقات والأيقونات.</li>
+          <li>الذهبي للتوقيع والتمييز فقط — لا يتجاوز 10% من الشريحة.</li>
+          <li>ضربة التوقيع الذهبية تحت كل عنوان رئيسي.</li>
+          <li>مونوغرام AA واسم المصمم ثابتان أسفل الشريحة.</li>
+          <li>فكرة واحدة لكل شريحة، و4–5 نقاط كحد أقصى.</li>
+          <li class="x">لا تغيّر ألوان الشعار ولا تمدّده.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="bot"><div class="pg"><b>15</b><span>Signature Slide System v1.0</span></div><div class="aa"><div class="mono"><svg viewBox="0 0 40 40"><use href="#aa"/></svg></div><div class="t"><b>عبدالله العطاس</b><small>ABDULLAH ALATTAS</small></div></div></div>
+</section>
+
+</body>
+</html>

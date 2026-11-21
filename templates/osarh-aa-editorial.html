@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>قوالب عصارة — الاتجاه الثاني · Editorial</title>
+<link rel="stylesheet" href="fonts-aa.css">
+<style>
+/* =====================================================================
+   OSARH × AA — الاتجاه الثاني «تحريري / هندسي»
+   فاتح، مسطّح، أشكال هندسية مشتقة من غيمة عصارة + شريط توقيع عمودي
+   ===================================================================== */
+:root{
+  --night:#0b0b3f; --indigo:#1c1c9e; --electric:#254cef; --sky:#8fa8ff; --mist:#eef1fe;
+  --gold:#f5b544; --ink:#14142e; --text:#3a3c5c; --muted:#80849f; --line:#dfe2ee;
+  --sp:96px;              /* عرض شريط التوقيع */
+}
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#d9dcea}
+body{font-family:"Osarh Text","IBM Plex Sans Arabic",sans-serif;color:var(--text);font-size:30px;line-height:1.7;font-synthesis:weight;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,h4,.h{font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--ink);font-weight:700;line-height:1.22}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.s{width:1920px;height:1080px;position:relative;overflow:hidden;background:#fff;page-break-after:always;margin:0 auto 40px}
+.s:last-child{page-break-after:auto}
+@media print{.s{margin:0}}
+
+/* ---------- شريط التوقيع العمودي (بصمة عبدالله العطاس) ---------- */
+.spine{position:absolute;top:0;right:0;bottom:0;width:var(--sp);background:var(--indigo);display:flex;flex-direction:column;align-items:center;justify-content:space-between;z-index:5}
+.spine .no{width:var(--sp);height:var(--sp);background:var(--gold);display:grid;place-items:center;font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:30px;color:var(--night)}
+.spine .name{writing-mode:vertical-rl;font-family:"IBM Plex Sans Arabic";font-size:17px;letter-spacing:7px;color:rgba(255,255,255,.6);direction:ltr;white-space:nowrap}
+.spine .name b{color:#fff;font-weight:600}
+.spine .name i{font-style:normal;color:var(--gold)}
+.spine .mk{width:var(--sp);height:var(--sp);display:grid;place-items:center;border-top:1px solid rgba(255,255,255,.14)}
+.spine .mk span{font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:28px;color:var(--gold);letter-spacing:-1px}
+.dk .spine{background:var(--gold)}
+.dk .spine .no{background:var(--night);color:var(--gold)}
+.dk .spine .name{color:rgba(11,11,63,.55)}.dk .spine .name b{color:var(--night)}.dk .spine .name i{color:var(--indigo)}
+.dk .spine .mk{border-color:rgba(11,11,63,.15)}.dk .spine .mk span{color:var(--night)}
+
+/* ---------- الإطار ---------- */
+.fr{position:absolute;top:0;bottom:0;right:var(--sp);left:0;padding:0 110px}
+.hd{position:absolute;top:56px;right:110px;left:110px;display:flex;align-items:center;gap:26px}
+.hd .lb{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:22px;color:var(--electric);white-space:nowrap}
+.hd .lb em{font-style:normal;color:var(--muted);font-weight:400}
+.hd hr{flex:1;border:0;height:1px;background:var(--line)}
+.hd img{height:34px}
+.ft{position:absolute;bottom:48px;right:110px;left:110px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:18px;font-size:19px;color:var(--muted);font-family:"IBM Plex Sans Arabic"}
+.ft b{color:var(--ink);font-weight:600}
+.dk .hd hr,.dk .ft{border-color:rgba(255,255,255,.16)}.dk .hd hr{background:rgba(255,255,255,.16)}
+.dk .ft{color:#9aa4e0}.dk .ft b{color:#fff}.dk .hd .lb{color:var(--gold)}
+
+/* ---------- عناصر الطباعة ---------- */
+.k{font-family:"IBM Plex Sans Arabic";font-size:24px;font-weight:600;color:var(--electric);letter-spacing:.3px}
+h2.t{font-size:80px;letter-spacing:-.5px}
+.gd{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--gold);margin-right:.06em;vertical-align:baseline}
+.ld{font-size:30px;color:var(--muted);margin-top:22px;max-width:1150px}
+.n{font-family:"IBM Plex Sans Arabic";font-variant-numeric:tabular-nums}
+
+/* ---------- نظام الأشكال الهندسية (مشتق من غيمة عصارة) ---------- */
+.geo{display:grid;direction:ltr}
+.geo b{display:block;width:var(--u);height:var(--u);position:relative;overflow:hidden}
+.geo i{position:absolute;inset:0;background:var(--k)}
+.geo .q{border-radius:100% 0 0 0}                         /* ربع دائرة */
+.geo .h{clip-path:circle(50% at 50% 100%)}                /* نصف دائرة */
+.geo .o{border-radius:50%}                                /* دائرة */
+.geo .c{border-radius:50% 50% 50% 0}                      /* غيمة بزاوية حادة */
+.geo .sq{border-radius:0}                                  /* مربع */
+.geo .r{border-radius:50%;background:transparent;box-shadow:inset 0 0 0 calc(var(--u)*.17) var(--k)}  /* حلقة */
+.geo .d{background:radial-gradient(circle,var(--k) 22%,transparent 24%) 0 0/calc(var(--u)/4) calc(var(--u)/4)}  /* نقاط */
+.geo .e{background:transparent}
+.geo .r1{transform:rotate(90deg)}.geo .r2{transform:rotate(180deg)}.geo .r3{transform:rotate(270deg)}
+.c-ind{--k:#1c1c9e}.c-ele{--k:#254cef}.c-gld{--k:#f5b544}.c-sky{--k:#8fa8ff}.c-mst{--k:#eef1fe}.c-ngt{--k:#0b0b3f}.c-wht{--k:#ffffff}.c-x{--k:transparent}
+.bg-ind{background:#1c1c9e}.bg-ele{background:#254cef}.bg-gld{background:#f5b544}.bg-sky{background:#8fa8ff}.bg-mst{background:#eef1fe}.bg-ngt{background:#0b0b3f}.bg-wht{background:#fff}
+
+/* ---------- 01 الغلاف ---------- */
+.cv .geo{position:absolute;left:0;top:0}
+.cv .ct{position:absolute;right:206px;left:960px;top:230px}
+.cv h1{font-size:88px;letter-spacing:-1px;line-height:1.15}
+.cv .sub{font-size:30px;color:var(--muted);margin-top:34px}
+.cv .meta{position:absolute;right:206px;left:960px;bottom:96px;display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.cv .meta div{padding-top:20px;line-height:1.4}
+.cv .meta small{display:block;font-size:20px;color:var(--muted)}
+.cv .meta b{font-family:"IBM Plex Sans Arabic";font-size:30px;color:var(--ink);font-weight:600}
+.cv .logo{position:absolute;right:206px;top:70px;height:44px}
+
+/* ---------- 02 المحتويات ---------- */
+.ag{position:absolute;right:110px;left:110px;top:430px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:2px solid var(--ink)}
+.ag div{padding:30px 30px 0 30px;border-left:1px solid var(--line);min-height:380px}
+.ag div:last-child{border-left:0}
+.ag div .n{display:block;font-size:110px;font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:2px var(--electric)}
+.ag div h4{font-size:32px;margin-top:30px}
+.ag div p{font-size:22px;color:var(--muted);margin-top:10px;line-height:1.6}
+.ag div em{display:block;font-style:normal;font-family:"IBM Plex Sans Arabic";font-size:19px;color:var(--electric);margin-top:24px}
+.ag div.on{background:var(--indigo)}
+.ag div.on .n{color:var(--gold);-webkit-text-stroke:0}
+.ag div.on h4{color:#fff}.ag div.on p{color:#b9c2f3}.ag div.on em{color:var(--gold)}
+
+/* ---------- 03 فاصل ---------- */
+.dv{background:var(--electric)}
+.dv .geo{position:absolute;left:0;top:0}
+.dv .ct{position:absolute;right:206px;top:300px;width:820px}
+.dv .big{font-family:"IBM Plex Sans Arabic";font-size:200px;font-weight:700;line-height:1;color:var(--gold)}
+.dv h2{font-size:104px;color:#fff;margin-top:20px}
+.dv p{font-size:30px;color:#d4dcff;margin-top:24px}
+
+/* ---------- 04 نص ونقاط ---------- */
+.g2{position:absolute;right:110px;left:110px;top:200px;display:grid;grid-template-columns:720px 1fr;gap:110px}
+.nl{list-style:none;counter-reset:x;border-top:2px solid var(--ink)}
+.nl li{counter-increment:x;display:grid;grid-template-columns:90px 1fr;padding:26px 0;border-bottom:1px solid var(--line);font-size:28px}
+.nl li:before{content:"0" counter(x);font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:26px;color:var(--electric);padding-top:4px}
+.nl li b{display:block;font-family:"IBM Plex Sans Arabic";color:var(--ink);font-weight:600;font-size:31px;line-height:1.4}
+.nl li span{color:var(--muted);font-size:24px}
+.call{margin-top:60px;display:flex;gap:30px;align-items:stretch}
+.call .geo{flex:none}
+.call p{font-family:"IBM Plex Sans Arabic";font-weight:500;font-size:32px;line-height:1.55;color:var(--ink);border-right:6px solid var(--gold);padding-right:30px;align-self:center}
+
+/* ---------- 05 صورة ---------- */
+.im{position:absolute;left:0;top:0;bottom:0;width:860px}
+.ph{background:repeating-linear-gradient(135deg,#e6e9f8 0 18px,#f0f2fb 18px 36px);display:grid;place-items:center;color:var(--muted);font-size:22px;font-family:"IBM Plex Sans Arabic"}
+.ph span{background:#fff;padding:10px 22px;border-radius:24px;border:1px dashed #c4c9e6}
+.im .ph{position:absolute;inset:0;border-radius:0 0 420px 0}
+.im .geo{position:absolute;right:-1px;bottom:0}
+.tx5{position:absolute;right:206px;left:960px;top:220px}
+.ft5{left:960px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:56px;border-top:2px solid var(--ink)}
+.kv div{padding:26px 0 0;line-height:1.3}
+.kv div+div{border-right:1px solid var(--line);padding-right:36px}
+.kv b{display:block;font-family:"IBM Plex Sans Arabic";font-size:76px;color:var(--indigo)}
+.kv span{font-size:22px;color:var(--muted)}
+
+/* ---------- 06 أرقام ---------- */
+.nums{position:absolute;right:110px;left:110px;top:440px;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.nums div{padding:40px 40px 0 40px;border-left:1px solid var(--line)}
+.nums div:first-child{padding-right:0}
+.nums div:last-child{border-left:0}
+.nums b{display:block;font-family:"IBM Plex Sans Arabic";font-size:150px;line-height:1;font-weight:700;color:var(--ink);letter-spacing:-3px}
+.nums b small{font-size:70px;color:var(--electric)}
+.nums h4{font-size:30px;margin-top:26px}
+.nums p{font-size:22px;color:var(--muted);margin-top:8px;line-height:1.55}
+.hero6 b{color:var(--electric)}
+
+/* ---------- 07 مراحل ---------- */
+.steps{position:absolute;right:110px;left:110px;top:400px;display:grid;grid-template-columns:repeat(5,1fr);gap:40px}
+.steps:before{content:"";position:absolute;top:80px;right:80px;left:80px;height:2px;background:var(--ink)}
+.stp{position:relative}
+.stp .geo{margin-bottom:34px;position:relative;width:160px;z-index:1}
+.stp .geo:after{content:attr(data-n);position:absolute;inset:0;display:grid;place-items:center;font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:40px;color:#fff}
+.stp .geo.dkn:after{color:var(--night)}
+.stp h4{font-size:32px}
+.stp p{font-size:22px;color:var(--muted);margin-top:10px;line-height:1.6}
+.stp em{display:inline-block;margin-top:18px;font-style:normal;font-family:"IBM Plex Sans Arabic";font-size:19px;font-weight:600;color:var(--electric);border:1.5px solid var(--electric);border-radius:20px;padding:2px 16px}
+
+/* ---------- 08 بطاقات ---------- */
+.cards{position:absolute;right:110px;left:110px;top:400px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.cards>div{padding:44px 44px 0;border-left:1px solid var(--line);min-height:470px}
+.cards>div:first-child{padding-right:0}
+.cards>div:last-child{border-left:0}
+.cards h3{font-size:38px;margin-top:34px}
+.cards p{font-size:24px;color:var(--muted);margin-top:14px;line-height:1.65}
+.cards ul{list-style:none;margin-top:22px}
+.cards li{font-size:22px;padding:8px 0;border-bottom:1px dashed var(--line);font-family:"IBM Plex Sans Arabic";color:var(--ink)}
+.cards li:before{content:"";display:inline-block;width:12px;height:12px;border-radius:6px 6px 6px 0;background:var(--gold);margin-left:14px}
+
+/* ---------- 09 قبل/بعد ---------- */
+.ba{position:absolute;right:110px;left:110px;top:400px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.ba>div{padding:44px 50px;min-height:500px}
+.ba .bf{background:var(--mist)}
+.ba .af{background:var(--indigo);color:#fff;position:relative;overflow:hidden}
+.ba .tg{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:22px;color:var(--muted)}
+.ba .af .tg{color:var(--gold)}
+.ba h3{font-size:46px;margin:6px 0 20px}
+.ba .af h3{color:#fff}
+.ba .row{display:flex;justify-content:space-between;padding:18px 0;border-top:1px solid #d3d8ef;font-size:25px}
+.ba .af .row{border-color:rgba(255,255,255,.16)}
+.ba .row span{color:var(--muted)}.ba .af .row span{color:#aeb8ef}
+.ba .row b{font-family:"IBM Plex Sans Arabic";font-weight:600;color:var(--ink)}.ba .af .row b{color:#fff}
+.ba .af .geo{position:absolute;left:0;top:0}
+
+/* ---------- 10 رسالة ---------- */
+.qt{background:var(--night)}
+.qt .geo{position:absolute;left:0;bottom:0}
+.qt .ct{position:absolute;right:206px;left:820px;top:270px}
+.qt .mk{font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:260px;line-height:.55;color:var(--gold);height:120px}
+.qt p{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:70px;line-height:1.35;color:#fff}
+.qt p em{font-style:normal;color:var(--gold)}
+.qt .by{margin-top:56px;border-top:1px solid rgba(255,255,255,.2);padding-top:22px;display:flex;gap:20px;align-items:baseline}
+.qt .by b{font-family:"IBM Plex Sans Arabic";font-size:28px;color:#fff}
+.qt .by span{font-size:22px;color:#9aa4e0}
+
+/* ---------- 11 رسم بياني أفقي ---------- */
+.ch{position:absolute;right:110px;left:110px;top:400px;display:grid;grid-template-columns:1fr 520px;gap:110px}
+.hb{border-top:2px solid var(--ink)}
+.hb .r{display:grid;grid-template-columns:230px 1fr 90px;align-items:center;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.hb .r span{font-family:"IBM Plex Sans Arabic";font-size:24px;color:var(--ink);font-weight:500}
+.hb .r .tr{height:40px;background:var(--mist);position:relative}
+.hb .r .tr i{position:absolute;right:0;top:0;bottom:0;background:var(--indigo);border-radius:0 0 0 20px}
+.hb .r.hi .tr i{background:var(--electric)}
+.hb .r.top .tr i{background:var(--gold)}
+.hb .r b{font-family:"IBM Plex Sans Arabic";font-size:30px;color:var(--ink);text-align:left}
+.ins{border-top:2px solid var(--ink)}
+.ins div{padding:26px 0;border-bottom:1px solid var(--line);line-height:1.3}
+.ins b{display:block;font-family:"IBM Plex Sans Arabic";font-size:72px;color:var(--electric)}
+.ins b.g{color:var(--ink)}
+.ins span{font-size:22px;color:var(--muted)}
+
+/* ---------- 12 خط زمني ---------- */
+.tl{position:absolute;right:110px;left:110px;top:410px;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.tl:before{content:"";position:absolute;right:0;left:0;top:120px;height:2px;background:var(--ink)}
+.tm{padding-left:40px}
+.tm .geo{margin-bottom:40px}
+.tm .w{font-family:"IBM Plex Sans Arabic";font-size:22px;font-weight:600;color:var(--electric)}
+.tm h4{font-size:36px;margin-top:4px}
+.tm p{font-size:23px;color:var(--muted);margin-top:10px;line-height:1.6}
+.tm.now .w{color:#c4850f}
+.tm.nx{opacity:.55}
+
+/* ---------- 13 الفريق ---------- */
+.tmz{position:absolute;right:110px;left:110px;top:380px;display:grid;grid-template-columns:repeat(4,1fr);gap:50px}
+.av{width:280px;height:280px;position:relative;overflow:hidden;margin-bottom:30px}
+.av .ph{position:absolute;inset:0}
+.av.a1{border-radius:100% 0 0 0}.av.a2{border-radius:50%}.av.a3{border-radius:50% 50% 50% 0}.av.a4{border-radius:0 100% 0 0}
+.mb h4{font-size:32px}
+.mb p{font-family:"IBM Plex Sans Arabic";font-size:22px;color:var(--electric);font-weight:500}
+.mb small{display:block;font-size:20px;color:var(--muted);margin-top:8px;border-top:1px solid var(--line);padding-top:12px;line-height:1.5}
+
+/* ---------- 14 الختام ---------- */
+.cl .geo{position:absolute;left:0;top:0}
+.cl .ct{position:absolute;right:206px;left:960px;top:240px}
+.cl h2{font-size:170px;line-height:1;letter-spacing:-2px}
+.cl p{font-size:30px;color:var(--muted);margin-top:30px}
+.ctc{margin-top:70px;border-top:2px solid var(--ink)}
+.ctc div{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line);font-size:26px}
+.ctc div span{color:var(--muted);font-family:"IBM Plex Sans Arabic"}
+.ctc div b{font-family:"IBM Plex Sans Arabic";font-weight:600;color:var(--ink)}
+
+/* ---------- 15 الدليل ---------- */
+.gu{position:absolute;right:110px;left:110px;top:330px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:70px}
+.gu h3{font-size:26px;border-top:2px solid var(--ink);padding-top:16px;margin-bottom:24px}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sw div{height:150px;padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;font-family:"IBM Plex Sans Arabic";font-size:19px;line-height:1.3;color:#fff}
+.sw div small{direction:ltr;text-align:right;opacity:.8;font-size:15px}
+.sw div:nth-child(1){border-radius:100% 0 0 0}.sw div:nth-child(3){border-radius:0 0 0 0}.sw div:nth-child(5){border-radius:50% 50% 50% 0}
+.shp{display:flex;gap:14px;margin-top:22px}
+.ty div{padding:12px 0;border-bottom:1px solid var(--line)}
+.ty span{display:block;font-size:17px;color:var(--muted)}
+.ru{list-style:none}
+.ru li{font-size:21px;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.5;display:grid;grid-template-columns:44px 1fr}
+.ru li:before{content:"";width:16px;height:16px;border-radius:50%;background:var(--gold);margin-top:9px}
+</style>
+</head>
+<body>
+
+<!-- ============ 01 الغلاف ============ -->
+<section class="s cv">
+  <div class="geo" data-u="216" data-cols="4" data-geo="
+    q:ind::0   e         o:gld::0    h:ele::2
+    s:ele      q:ind:mst:2 r:ind::0  c:ngt::0
+    h:ind::0   d:sky::0  q:ele::3    o:sky::0
+    o:ngt      c:gld::1  s:ind       q:mst:ind:1
+    q:gld::3   h:ele:mst:2 e         q:ind::0"></div>
+  <img class="logo" src="../assets/osarh_logo.png" alt="عصارة">
+  <div class="ct">
+    <div class="k">عرض تقديمي — نوفمبر 2026</div>
+    <h1>عنوان العرض التقديمي يُكتب هنا<span class="gd"></span></h1>
+    <div class="sub">سطر تعريفي مختصر يوضح موضوع العرض والجهة المستهدفة والهدف الرئيسي منه.</div>
+  </div>
+  <div class="meta">
+    <div><small>مقدّم إلى</small><b>اسم الجهة / الإدارة</b></div>
+    <div><small>إعداد وتصميم</small><b>عبدالله العطاس</b></div>
+  </div>
+  <aside class="spine"><div class="no">00</div><div class="name"><b>ABDULLAH ALATTAS</b> <i>—</i> DESIGN SIGNATURE</div><div class="mk"><span>AA</span></div></aside>
+</section>
+
+<!-- ============ 02 المحتويات ============ -->
+<section class="s">
+  <div class="fr">
+    <div class="hd"><span class="lb">المحتويات <em>/ جدول الأعمال</em></span><hr><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+    <div style="position:absolute;right:110px;top:190px"><div class="k">خمسة محاور</div><h2 class="t">ما الذي سنتحدث عنه<span class="gd"></span></h2></div>
+    <div class="geo" style="position:absolute;left:110px;top:200px" data-u="90" data-cols="4" data-geo="q:ind::0 o:gld h:ele::2 c:sky::0"></div>
+    <div class="ag">
+      <div class="on"><span class="n">01</span><h4>نظرة عامة</h4><p>الخلفية والأهداف ونطاق العمل.</p><em>صفحة 03</em></div>
+      <div><span class="n">02</span><h4>المنهجية</h4><p>دورة العمل وبوابات الاعتماد.</p><em>صفحة 07</em></div>
+      <div><span class="n">03</span><h4>المؤشرات</h4><p>الأرقام الرئيسية وقراءة البيانات.</p><em>صفحة 11</em></div>
+      <div><span class="n">04</span><h4>الخطة الزمنية</h4><p>المعالم الرئيسية والتسليمات.</p><em>صفحة 14</em></div>
+      <div><span class="n">05</span><h4>الخطوات القادمة</h4><p>الأدوار والمسؤوليات والتواصل.</p><em>صفحة 18</em></div>
+    </div>
+    <div class="ft"><span><b>عنوان العرض التقديمي</b></span><span class="ltr">OSARH × AA</span></div>
+  </div>
+  <aside class="spine"><div class="no">02</div><div class="name"><b>ABDULLAH ALATTAS</b> <i>—</i> DESIGN SIGNATURE</div><div class="mk"><span>AA</span></div></aside>
+</section>
+
+<!-- ============ 03 فاصل قسم ============ -->
+<section class="s dv dk">
+  <div class="geo" data-u="270" data-cols="3" data-geo="
+    q:ind::0   o:wht::0   s:ngt
+    h:gld::0   q:ngt:ind:2 c:sky::0
+    r:wht::0   q:ind::1   o:gld::0
+    s:ind      h:ngt:gld:2 q:wht::3"></div>
+  <div class="ct">
+    <div class="big">01</div>
+    <h2>نظرة عامة على المشروع<span class="gd"></span></h2>
+    <p>الخلفية والأهداف ونطاق العمل والمخرجات المتوقعة.</p>
+  </div>
+  <aside class="spine"><div class="no">03</div><div class="name"><b>ABDULLAH ALATTAS</b> <i>—</i> DESIGN SIGNATURE</div><div class="mk"><span>AA</span></div></aside>
+</section>
+
+<!-- ============ 04 نص ونقاط ============ -->
+<section class="s">
+  <div class="fr">
+    <div class="hd"><span class="lb">01 نظرة عامة <em>/ الخلفية</em></span><hr><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+    <div class="g2">
+      <div>
+        <div class="k">لماذا هذا المشروع؟</div>
+        <h2 class="t" style="font-size:72px">عنوان الشريحة الرئيسي يُكتب هنا<span class="gd"></span></h2>
+        <p class="ld">فقرة تمهيدية قصيرة تضع السياق وتشرح لماذا تهم هذه الشريحة الجمهور.</p>
+        <div class="call">
+          <div class="geo" data-u="110" data-cols="2" data-geo="q:ind::0 o:gld q:ele::2 e"></div>
+          <p>الرسالة الأهم في هذه الشريحة تُكتب هنا بسطرين.</p>
+        </div>
+      </div>
+      <ol class="nl">
+        <li><div><b>النقطة الأولى</b><span>شرح مختصر للفكرة في سطر أو سطرين على الأكثر.</span></div></li>
+        <li><div><b>النقطة الثانية</b><span>معلومة داعمة توضح السياق أو التحدي القائم.</span></div></li>
+        <li><div><b>النقطة الثالثة</b><span>أثر متوقع أو قيمة مضافة قابلة للقياس.</span></div></li>
+        <li><div><b>النقطة الرابعة</b><span>خطوة عملية أو توصية واضحة للمتلقي.</span></div></li>
+      </ol>
+    </div>
+    <div class="ft"><span><b>عنوان العرض التقديمي</b></span><span class="ltr">OSARH × AA</span></div>
+  </div>
+  <aside class="spine"><div class="no">04</div><div class="name"><b>ABDULLAH ALATTAS</b> <i>—</i> DESIGN SIGNATURE</div><div class="mk"><span>AA</span></div></aside>
+</section>
+
+<!-- ============ 05 صورة ونص ============ -->
+<section class="s">
+  <div class="im">
+    <div class="ph"><span>ضع الصورة هنا · 860 × 1080</span></div>
+    <div class="geo" data-u="150" data-cols="2" data-geo="e q:gld::0 q:ind::0 o:ele"></div>
+  </div>
+  <div class="hd" style="right:206px;left:960px"><span class="lb">01 نظرة عامة <em>/ الحل</em></span><hr><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+  <div class="tx5">
+    <div class="k">الحل المقترح</div>
+    <h2 class="t" style="font-size:74px">عنوان يصف الصورة والفكرة معاً<span class="gd"></span></h2>
+    <p class="ld" style="font-size:28px">فقرة قصيرة تشرح الفكرة المعروضة في الصورة، وتربطها بهدف العرض بلغة واضحة ومباشرة.</p>
+    <div class="kv">
+      <div><b class="n">+85%</b><span>رقم داعم أول</span></div>
+      <div><b class="n">3x</b><span>رقم داعم ثانٍ</span></div>
+    </div>
+  </div>
+  <div class="ft" style="right:206px;left:960px"><span><b>عنوان العرض التقديمي</b></span><span class="ltr">OSARH × AA</span></div>
+  <aside class="spine"><div class="no">05</div><div class="name"><b>ABDULLAH ALATTAS</b> <i>—</i> DESIGN SIGNATURE</div><div class="mk"><span>AA</span></div></aside>
+</section>
+
+<!-- ============ 06 أرقام ============ -->
+<section class="s">
+  <div class="fr">
+    <div class="hd"><span class="lb">03 المؤشرات <em>/ بالأرقام</em></span><hr><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+    <div style="position:absolute;right:110px;top:190px"><div class="k">بالأرقام</div><h2 class="t">أرقام تختصر القصة<span class="gd"></span></h2></div>
+    <div class="geo" style="position:absolute;left:110px;top:170px" data-u="110" data-cols="3" data-geo="h:ele::2 q:gld::1 o:ind h:sky::0 c:ind::0 e"></div>
+    <div class="nums">
+      <div class="hero6"><b class="n">132</b><h4>عنصراً منجزاً</h4><p>وصف قصير يشرح دلالة هذا الرقم وأهميته.</p></div>
+      <div><b class="n">98<small>%</small></b><h4>نسبة الرضا</h4><p>وصف قصير يشرح دلالة هذا الرقم وأهميته.</p></div>
+      <div><b class="n">24</b><h4>أسبوع عمل</h4><p>وصف قصير يشرح دلالة هذا الرقم وأهميته.</p></div>
+      <div><b class="n">08</b><h4>مجالات متخصصة</h4><p>وصف قصير يشرح دلالة هذا الرقم وأهميته.</p></div>
+    </div>
+    <div class="ft"><span><b>عنوان العرض التقديمي</b></span><span class="ltr">OSARH × AA</span></div>
+  </div>
+  <aside class="spine"><div class="no">06</div><div class="name"><b>ABDULLAH ALATTAS</b> <i>—</i> DESIGN SIGNATURE</div><div class="mk"><span>AA</span></div></aside>
+</section>
+
+<!-- ============ 07 مراحل ============ -->
+<section class="s">
+  <div class="fr">
+    <div class="hd"><span class="lb">02 المنهجية <em>/ مراحل التنفيذ</em></span><hr><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+    <div style="position:absolute;right:110px;top:190px"><div class="k">كيف نعمل</div><h2 class="t">خمس مراحل من الفكرة إلى التسليم<span class="gd"></span></h2></div>
+    <div class="steps">
+      <div class="stp"><div class="geo" data-n="01" data-u="160" data-cols="1" data-geo="q:ind::0"></div><h4>التحليل</h4><p>فهم الاحتياج وجمع المادة وتحديد الأهداف.</p><em>أسبوع 1–2</em></div>
+      <div class="stp"><div class="geo" data-n="02" data-u="160" data-cols="1" data-geo="o:ele"></div><h4>التصميم</h4><p>بناء التصور والسيناريو واعتماده.</p><em>أسبوع 3–4</em></div>
+      <div class="stp"><div class="geo" data-n="03" data-u="160" data-cols="1" data-geo="c:ind::0"></div><h4>الإنتاج</h4><p>التنفيذ وفق الهوية والمواصفات الفنية.</p><em>أسبوع 5–10</em></div>
+      <div class="stp"><div class="geo" data-n="04" data-u="160" data-cols="1" data-geo="q:ele::1"></div><h4>المراجعة</h4><p>تدقيق علمي ولغوي وفني مزدوج.</p><em>أسبوع 11</em></div>
+      <div class="stp"><div class="geo dkn" data-n="05" data-u="160" data-cols="1" data-geo="s:gld"></div><h4>التسليم</h4><p>الاعتماد النهائي وتسليم الملفات.</p><em>أسبوع 12</em></div>
+    </div>
+    <div class="ft"><span><b>عنوان العرض التقديمي</b></span><span class="ltr">OSARH × AA</span></div>
+  </div>
+  <aside class="spine"><div class="no">07</div><div class="name"><b>ABDULLAH ALATTAS</b> <i>—</i> DESIGN SIGNATURE</div><div class="mk"><span>AA</span></div></aside>
+</section>
+
+<!-- ============ 08 بطاقات ============ -->
+<section class="s">
+  <div class="fr">
+    <div class="hd"><span class="lb">02 المنهجية <em>/ محاور العمل</em></span><hr><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+    <div style="position:absolute;right:110px;top:190px"><div class="k">ما نقدمه</div><h2 class="t">ثلاثة محاور رئيسية<span class="gd"></span></h2></div>
+    <div class="cards">
+      <div><div class="geo" data-u="70" data-cols="2" data-geo="q:ind::0 o:gld"></div><h3>المحور الأول</h3><p>وصف مختصر للمحور يوضح ما يتضمنه والقيمة التي يقدمها.</p><ul><li>عنصر فرعي أول</li><li>عنصر فرعي ثانٍ</li></ul></div>
+      <div><div class="geo" data-u="70" data-cols="2" data-geo="h:ele::2 c:ind::0"></div><h3>المحور الثاني</h3><p>وصف مختصر للمحور يوضح ما يتضمنه والقيمة التي يقدمها.</p><ul><li>عنصر فرعي أول</li><li>عنصر فرعي ثانٍ</li></ul></div>
+      <div><div class="geo" data-u="70" data-cols="2" data-geo="o:ind q:ele::1"></div><h3>المحور الثالث</h3><p>وصف مختصر للمحور يوضح ما يتضمنه والقيمة التي يقدمها.</p><ul><li>عنصر فرعي أول</li><li>عنصر فرعي ثانٍ</li></ul></div>
+    </div>
+    <div class="ft"><span><b>عنوان العرض التقديمي</b></span><span class="ltr">OSARH × AA</span></div>
+  </div>
+  <aside class="spine"><div class="no">08</div><div class="name"><b>ABDULLAH ALATTAS</b> <i>—</i> DESIGN SIGNATURE</div><div class="mk"><span>AA</span></div></aside>
+</section>
+
+<!-- ============ 09 قبل / بعد ============ -->
+<section class="s">
+  <div class="fr">
+    <div class="hd"><span class="lb">02 المنهجية <em>/ المقارنة</em></span><hr><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+    <div style="position:absolute;right:110px;top:190px"><div class="k">قبل وبعد</div><h2 class="t">الفرق الذي نصنعه<span class="gd"></span></h2></div>
+    <div class="ba">
+      <div class="bf"><div class="tg">قبل</div><h3>الوضع الحالي</h3>
+        <div class="row"><span>مدة التنفيذ</span><b>12 شهراً</b></div>
+        <div class="row"><span>التكامل مع الأنظمة</span><b>غير متاح</b></div>
+        <div class="row"><span>قابلية القياس</span><b>محدودة</b></div>
+        <div class="row"><span>التكلفة التشغيلية</span><b>مرتفعة</b></div></div>
+      <div class="af"><div class="geo" data-u="120" data-cols="1" data-geo="q:ele::1"></div><div class="tg">بعد — موصى به</div><h3>الحل المقترح</h3>
+        <div class="row"><span>مدة التنفيذ</span><b>6 أشهر</b></div>
+        <div class="row"><span>التكامل مع الأنظمة</span><b>متكامل بالكامل</b></div>
+        <div class="row"><span>قابلية القياس</span><b>لوحة مؤشرات مباشرة</b></div>
+        <div class="row"><span>التكلفة التشغيلية</span><b>أقل بنسبة 35%</b></div></div>
+    </div>
+    <div class="ft"><span><b>عنوان العرض التقديمي</b></span><span class="ltr">OSARH × AA</span></div>
+  </div>
+  <aside class="spine"><div class="no">09</div><div class="name"><b>ABDULLAH ALATTAS</b> <i>—</i> DESIGN SIGNATURE</div><div class="mk"><span>AA</span></div></aside>
+</section>
+
+<!-- ============ 10 رسالة رئيسية ============ -->
+<section class="s qt dk">
+  <div class="geo" data-u="180" data-cols="4" data-geo="
+    e         e         o:gld     e
+    q:ind::0  h:ele::2  e         r:sky::0
+    s:ind     q:ele::3  c:ind::0  e
+    q:ele::1  o:ind     h:gld::0  q:ind::0"></div>
+  <div class="hd" style="right:206px;left:110px"><span class="lb">رسالة رئيسية</span><hr><img src="../assets/osarh_white.png" alt="عصارة"></div>
+  <div class="ct">
+    <div class="mk">"</div>
+    <p>جملة واحدة قوية تلخّص <em>جوهر الفكرة</em> وتبقى في ذاكرة الجمهور.</p>
+    <div class="by"><b>اسم القائل</b><span>المسمى الوظيفي / الجهة</span></div>
+  </div>
+  <aside class="spine"><div class="no">10</div><div class="name"><b>ABDULLAH ALATTAS</b> <i>—</i> DESIGN SIGNATURE</div><div class="mk"><span>AA</span></div></aside>
+</section>
+
+<!-- ============ 11 رسم بياني ============ -->
+<section class="s">
+  <div class="fr">
+    <div class="hd"><span class="lb">03 المؤشرات <em>/ قراءة البيانات</em></span><hr><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+    <div style="position:absolute;right:110px;top:190px"><div class="k">توزيع المخرجات</div><h2 class="t">أين تركّز العمل هذا العام<span class="gd"></span></h2></div>
+    <div class="ch">
+      <div class="hb">
+        <div class="r top"><span>الفيديوهات التدريبية</span><div class="tr"><i style="width:100%"></i></div><b class="n">40</b></div>
+        <div class="r"><span>الإنفوجرافيك</span><div class="tr"><i style="width:100%"></i></div><b class="n">40</b></div>
+        <div class="r hi"><span>الحالات الدراسية</span><div class="tr"><i style="width:60%"></i></div><b class="n">24</b></div>
+        <div class="r hi"><span>تقارير المراجعة</span><div class="tr"><i style="width:60%"></i></div><b class="n">24</b></div>
+        <div class="r"><span>المنشورات التعريفية</span><div class="tr"><i style="width:10%"></i></div><b class="n">4</b></div>
+      </div>
+      <div class="ins">
+        <div><b class="n">132</b><span>إجمالي العناصر التدريبية</span></div>
+        <div><b class="n g">61%</b><span>من العمل في الفيديو والإنفوجرافيك</span></div>
+        <div><b class="n">5</b><span>أنواع من المخرجات</span></div>
+      </div>
+    </div>
+    <div class="ft"><span><b>عنوان العرض التقديمي</b></span><span class="ltr">OSARH × AA</span></div>
+  </div>
+  <aside class="spine"><div class="no">11</div><div class="name"><b>ABDULLAH ALATTAS</b> <i>—</i> DESIGN SIGNATURE</div><div class="mk"><span>AA</span></div></aside>
+</section>
+
+<!-- ============ 12 خط زمني ============ -->
+<section class="s">
+  <div class="fr">
+    <div class="hd"><span class="lb">04 الخطة الزمنية <em>/ المعالم</em></span><hr><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+    <div style="position:absolute;right:110px;top:190px"><div class="k">الخطة الزمنية</div><h2 class="t">رحلة المشروع خلال 2026<span class="gd"></span></h2></div>
+    <div class="tl">
+      <div class="tm"><div class="geo" data-u="120" data-cols="1" data-geo="h:ind::0"></div><div class="w">يناير – مارس</div><h4>الانطلاق</h4><p>توقيع العقد وتشكيل الفريق واعتماد الخطة.</p></div>
+      <div class="tm"><div class="geo" data-u="120" data-cols="1" data-geo="h:ele::0"></div><div class="w">أبريل – يونيو</div><h4>البناء</h4><p>تطوير النماذج الأولية واعتمادها.</p></div>
+      <div class="tm now"><div class="geo" data-u="120" data-cols="1" data-geo="o:gld"></div><div class="w">يوليو – سبتمبر · الآن</div><h4>التوسع</h4><p>الإنتاج الكمي على دفعات منتظمة.</p></div>
+      <div class="tm nx"><div class="geo" data-u="120" data-cols="1" data-geo="h:sky::0"></div><div class="w">أكتوبر – ديسمبر</div><h4>الإغلاق</h4><p>التسليم النهائي ونقل المعرفة.</p></div>
+    </div>
+    <div class="ft"><span><b>عنوان العرض التقديمي</b></span><span class="ltr">OSARH × AA</span></div>
+  </div>
+  <aside class="spine"><div class="no">12</div><div class="name"><b>ABDULLAH ALATTAS</b> <i>—</i> DESIGN SIGNATURE</div><div class="mk"><span>AA</span></div></aside>
+</section>
+
+<!-- ============ 13 الفريق ============ -->
+<section class="s">
+  <div class="fr">
+    <div class="hd"><span class="lb">05 الخطوات القادمة <em>/ الفريق</em></span><hr><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+    <div style="position:absolute;right:110px;top:190px"><div class="k">من خلف العمل</div><h2 class="t">فريق العمل<span class="gd"></span></h2></div>
+    <div class="tmz">
+      <div class="mb"><div class="av a1"><div class="ph"><span>صورة</span></div></div><h4>الاسم الكامل</h4><p>مدير المشروع</p><small>نبذة قصيرة عن الخبرة والدور.</small></div>
+      <div class="mb"><div class="av a2"><div class="ph"><span>صورة</span></div></div><h4>الاسم الكامل</h4><p>المصمم التعليمي</p><small>نبذة قصيرة عن الخبرة والدور.</small></div>
+      <div class="mb"><div class="av a3"><div class="ph"><span>صورة</span></div></div><h4>الاسم الكامل</h4><p>المصمم البصري</p><small>نبذة قصيرة عن الخبرة والدور.</small></div>
+      <div class="mb"><div class="av a4"><div class="ph"><span>صورة</span></div></div><h4>الاسم الكامل</h4><p>مسؤول الجودة</p><small>نبذة قصيرة عن الخبرة والدور.</small></div>
+    </div>
+    <div class="ft"><span><b>عنوان العرض التقديمي</b></span><span class="ltr">OSARH × AA</span></div>
+  </div>
+  <aside class="spine"><div class="no">13</div><div class="name"><b>ABDULLAH ALATTAS</b> <i>—</i> DESIGN SIGNATURE</div><div class="mk"><span>AA</span></div></aside>
+</section>
+
+<!-- ============ 14 الختام ============ -->
+<section class="s cl">
+  <div class="geo" data-u="216" data-cols="4" data-geo="
+    q:ind::1   h:ele::2  e          o:gld
+    c:sky::0   s:ind     q:gld::2   e
+    o:ele      q:ngt:mst:0 r:ind::0 h:ind::0
+    e          q:ele::3  o:ind      q:mst:ele:0
+    h:gld::2   s:ngt     d:sky::0   q:ind::0"></div>
+  <img src="../assets/osarh_logo.png" alt="عصارة" style="position:absolute;right:206px;top:70px;height:44px">
+  <div class="ct">
+    <div class="k">نهاية العرض</div>
+    <h2>شكراً<span class="gd"></span></h2>
+    <p>يسعدنا استقبال أسئلتكم وملاحظاتكم.</p>
+    <div class="ctc">
+      <div><span>البريد</span><b class="ltr">name@osarh.com</b></div>
+      <div><span>الموقع</span><b class="ltr">www.osarh.com</b></div>
+      <div><span>الجوال</span><b class="ltr">+966 5X XXX XXXX</b></div>
+    </div>
+  </div>
+  <aside class="spine"><div class="no">14</div><div class="name"><b>ABDULLAH ALATTAS</b> <i>—</i> DESIGN SIGNATURE</div><div class="mk"><span>AA</span></div></aside>
+</section>
+
+<!-- ============ 15 دليل الهوية ============ -->
+<section class="s">
+  <div class="fr">
+    <div class="hd"><span class="lb">دليل القالب <em>/ الاتجاه الثاني</em></span><hr><img src="../assets/osarh_logo.png" alt="عصارة"></div>
+    <div style="position:absolute;right:110px;top:170px"><div class="k">OSARH × AA · Editorial</div><h2 class="t" style="font-size:64px">قواعد الاتجاه الهندسي<span class="gd"></span></h2></div>
+    <div class="gu">
+      <div>
+        <h3>الألوان</h3>
+        <div class="sw">
+          <div style="background:#0b0b3f">ليل<small>#0B0B3F</small></div>
+          <div style="background:#1c1c9e">نيلي عصارة<small>#1C1C9E</small></div>
+          <div style="background:#254cef">كهربائي<small>#254CEF</small></div>
+          <div style="background:#8fa8ff;color:#0b0b3f">سماوي<small>#8FA8FF</small></div>
+          <div style="background:#f5b544;color:#0b0b3f">ذهبي AA<small>#F5B544</small></div>
+          <div style="background:#eef1fe;color:#0b0b3f">ضباب<small>#EEF1FE</small></div>
+        </div>
+        <h3 style="margin-top:34px">الأشكال الستة</h3>
+        <div class="geo" data-u="78" data-cols="6" data-geo="q:ind::0 h:ele::0 o:gld c:ind::0 r:ele::0 s:sky"></div>
+      </div>
+      <div class="ty">
+        <h3>الخطوط</h3>
+        <div><b class="h" style="font-size:60px;display:block">عنوان رئيسي<span class="gd"></span></b><span>IBM Plex Sans Arabic · Bold · 72–110px · ينتهي بنقطة ذهبية</span></div>
+        <div><b class="h" style="font-size:34px;font-weight:600">عنوان فرعي</b><span>IBM Plex Sans Arabic · SemiBold · 30–38px</span></div>
+        <div><span style="font-size:27px;color:var(--text)">نص المحتوى الأساسي للشرائح.</span><span>Osarh Text · 22–30px</span></div>
+        <div><b class="n" style="font-size:72px;color:var(--electric);font-weight:700">132</b><span>الأرقام · Bold · 110–150px</span></div>
+      </div>
+      <div>
+        <h3>القواعد</h3>
+        <ul class="ru">
+          <li>شريط التوقيع العمودي (رقم + اسم + AA) ثابت يمين كل شريحة.</li>
+          <li>كل عنوان رئيسي ينتهي بالنقطة الذهبية.</li>
+          <li>الأشكال مسطّحة بلا تدرّجات ولا ظلال، وعلى شبكة مربعة.</li>
+          <li>خط أسود سميك (2px) يفتتح كل جدول أو قائمة أو مجموعة أرقام.</li>
+          <li>مساحة بيضاء واسعة، وفكرة واحدة لكل شريحة.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft"><span><b>Signature Slide System · Direction B</b></span><span class="ltr">OSARH × AA</span></div>
+  </div>
+  <aside class="spine"><div class="no">15</div><div class="name"><b>ABDULLAH ALATTAS</b> <i>—</i> DESIGN SIGNATURE</div><div class="mk"><span>AA</span></div></aside>
+</section>
+
+<script>
+/* يبني شبكات الأشكال من الصيغة المختصرة: شكل:لون:خلفية:دوران */
+document.querySelectorAll('[data-geo]').forEach(g=>{
+  const u=g.dataset.u; g.style.setProperty('--u',u+'px');
+  g.style.gridTemplateColumns=`repeat(${g.dataset.cols},${u}px)`;
+  g.innerHTML=g.dataset.geo.trim().split(/\s+/).map(t=>{
+    const [s,c,b,r]=t.split(':');
+    return `<b class="${b&&b!=='bg'?'bg-'+b:''}"><i class="${s==="s"?"sq":s} c-${c||'x'} r${r||0}"></i></b>`;
+  }).join('');
+});
+</script>
+</body>
+</html>
