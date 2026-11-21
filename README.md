@@ -7,3 +7,9 @@
 - `methodology.html` — المصدر القابل للتعديل (يُصدَّر إلى PDF عبر Chromium/Playwright)
 - `assets/` — الشعارات (عصارة، الهيئة، الأكاديمية)
 - `fonts/` — خط عصارة IBM Plex Arabic Text (مع IBM Plex Sans Arabic كاحتياطي)
+
+## قوالب العروض التقديمية — هوية عصارة ببصمة عبدالله العطاس
+- `templates/osarh-aa-slides.html` — 15 قالب شريحة (16:9، 1920×1080): غلاف، محتويات، فاصل قسم، نص ونقاط، صورة ونص، أرقام، مراحل، بطاقات، مقارنة، رسالة رئيسية، رسم بياني، خط زمني، فريق، ختام، دليل الهوية
+- `templates/aa-slides.css` — نظام التصميم المشترك (الألوان، الخطوط، البصمة AA، ضربة التوقيع الذهبية)
+- `templates/render.js` — التصدير إلى PDF وصور PNG: `node templates/render.js templates/<ملف>.html templates/export`
+- `templates/export/osarh-aa-slides.pdf` — النسخة المصدّرة
