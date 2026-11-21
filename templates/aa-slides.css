@@ -1,0 +1,178 @@
+/* =====================================================================
+   OSARH × AA — نظام قوالب العروض التقديمية
+   هوية عصارة ببصمة عبدالله العطاس  ·  Signature Slide System v1.0
+   مقاس الشريحة: 1920 × 1080 (16:9) — اتجاه RTL
+   ===================================================================== */
+@font-face{
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(../fonts/plex-arabic-300.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face{
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(../fonts/plex-latin-300.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/plex-arabic-400.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face{
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/plex-latin-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/plex-arabic-500.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face{
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/plex-latin-500.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/plex-arabic-600.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face{
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/plex-latin-600.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/plex-arabic-700.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face{
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/plex-latin-700.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{font-family:"Osarh Text";src:url(../fonts/IBMPlexArabic-Text.ttf) format("truetype");font-weight:400;font-style:normal}
+
+:root{
+  /* ألوان عصارة الأساسية */
+  --night:#0b0b3f;      /* ليل عصارة — خلفيات داكنة */
+  --indigo:#1c1c9e;     /* نيلي عصارة — اللون الرئيسي (من الشعار) */
+  --electric:#254cef;   /* أزرق كهربائي — تدرّج الغيمة */
+  --sky:#8fa8ff;        /* سماوي — لون مساند */
+  --mist:#eef1fe;       /* ضباب — خلفيات فاتحة */
+  --paper:#f7f8fc;      /* ورق — خلفية الشرائح */
+  /* بصمة عبدالله العطاس */
+  --gold:#f5b544;       /* ذهبي AA — توقيع، تمييز، رقم */
+  --gold-soft:#fff3dc;
+  /* نصوص وخطوط */
+  --ink:#16163a; --text:#3a3c5c; --muted:#7a7e9c; --line:#e2e5f3;
+  /* ألوان بيانات مساندة */
+  --d1:#1c1c9e; --d2:#254cef; --d3:#8fa8ff; --d4:#f5b544; --d5:#2fbf9b;
+  --grad:linear-gradient(135deg,#254cef 0%,#1c1c9e 55%,#0b0b3f 100%);
+}
+
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#d9dcea}
+body{font-family:"Osarh Text","IBM Plex Sans Arabic",sans-serif;color:var(--text);font-size:30px;line-height:1.7;font-synthesis:weight;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,h4,.h{font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--ink);font-weight:700;line-height:1.3}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.num{font-family:"IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
+
+/* ---------- الشريحة ---------- */
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--paper);page-break-after:always;margin:0 auto 40px}
+.slide:last-child{page-break-after:auto}
+@media print{.slide{margin:0}}
+.slide>*{position:relative;z-index:1}
+.slide>.deco{position:absolute;inset:0;z-index:0;pointer-events:none}
+.slide>.deco svg{width:100%;height:100%;display:block}
+.dark{background:var(--night);color:#d8dcf7}
+.dark h1,.dark h2,.dark h3,.dark h4{color:#fff}
+.grad{background:var(--grad);color:#dfe4ff}
+.grad h1,.grad h2,.grad h3{color:#fff}
+
+/* ---------- الإطار الثابت (Chrome) ---------- */
+.top{position:absolute;top:0;right:0;left:0;height:120px;display:flex;align-items:center;justify-content:space-between;padding:0 110px}
+.sec{display:flex;align-items:center;gap:16px;font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:24px;color:var(--indigo)}
+.sec i{width:14px;height:14px;background:var(--gold);border-radius:7px 7px 7px 0}
+.sec em{font-style:normal;color:var(--muted);font-weight:400}
+.top img{height:38px}
+.dark .sec,.grad .sec{color:#fff}
+
+.bot{position:absolute;bottom:0;right:0;left:0;height:110px;display:flex;align-items:center;justify-content:space-between;padding:0 110px;font-size:20px;color:var(--muted)}
+.pg{display:flex;align-items:center;gap:18px;font-family:"IBM Plex Sans Arabic"}
+.pg b{width:54px;height:54px;display:grid;place-items:center;background:var(--indigo);color:#fff;font-size:22px;font-weight:700;border-radius:27px 27px 27px 6px}
+.pg span{color:var(--muted)}
+.dark .pg b,.grad .pg b{background:#fff;color:var(--indigo)}
+
+/* بصمة AA — توقيع عبدالله العطاس */
+.aa{display:flex;align-items:center;gap:14px;direction:rtl}
+.aa .mono{width:54px;height:54px;flex:none;display:grid;place-items:center;border-radius:27px 27px 6px 27px;background:var(--night);position:relative}
+.aa .mono svg{width:34px;height:34px}
+.aa .t{line-height:1.25;font-family:"IBM Plex Sans Arabic"}
+.aa .t b{display:block;font-size:19px;color:var(--ink);font-weight:600}
+.aa .t small{font-size:15px;color:var(--muted);letter-spacing:.6px}
+.dark .aa .mono,.grad .aa .mono{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
+.dark .aa .t b,.grad .aa .t b{color:#fff}
+.dark .aa .t small,.grad .aa .t small{color:#aab3e8}
+
+/* ضربة التوقيع الذهبية تحت العناوين */
+.stroke{display:block;width:190px;height:22px;margin-top:14px}
+.stroke{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round}
+
+/* ---------- محتوى ---------- */
+.body{position:absolute;top:150px;right:110px;left:110px;bottom:130px}
+.kicker{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:24px;color:var(--electric);display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.kicker:before{content:"";width:36px;height:4px;border-radius:2px;background:var(--gold)}
+h2.title{font-size:64px;letter-spacing:-.3px}
+.lead{font-size:30px;color:var(--muted);max-width:1250px;margin-top:22px}
+
+.bul{list-style:none;margin-top:10px}
+.bul li{position:relative;padding:20px 52px 20px 0;border-bottom:1px solid var(--line);font-size:29px}
+.bul li:last-child{border-bottom:0}
+.bul li:before{content:"";position:absolute;right:0;top:34px;width:22px;height:22px;border-radius:11px 11px 11px 3px;background:var(--indigo)}
+.bul li:nth-child(3n+2):before{background:var(--electric)}
+.bul li:nth-child(3n):before{background:var(--gold)}
+.bul li b{color:var(--ink);font-family:"IBM Plex Sans Arabic";font-weight:600}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:36px 36px 36px 8px;padding:44px 44px 40px;box-shadow:0 20px 50px -30px rgba(28,28,158,.35)}
+.ico{width:88px;height:88px;border-radius:44px 44px 44px 10px;display:grid;place-items:center;background:var(--mist);margin-bottom:28px}
+.ico svg{width:46px;height:46px;stroke:var(--indigo);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tag{display:inline-block;font-family:"IBM Plex Sans Arabic";font-size:19px;font-weight:600;padding:4px 18px;border-radius:20px;background:var(--mist);color:var(--indigo)}
+.tag.g{background:var(--gold-soft);color:#a8680a}
+
+/* placeholder صورة */
+.ph{background:repeating-linear-gradient(135deg,#e6e9f8 0 18px,#eef0fa 18px 36px);display:grid;place-items:center;color:var(--muted);font-size:22px;font-family:"IBM Plex Sans Arabic"}
+.ph span{background:#fff;padding:10px 22px;border-radius:24px;border:1px dashed #c4c9e6}

@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>العرض المالي — أكاديمية ريف السعودية</title>
+<link rel="stylesheet" href="../../templates/fonts-aa.css"><style>
+/* =====================================================================
+   OSARH × AA — الاتجاه الثالث «البناء الهندسي» (Construction)
+   التخطيط نفسه مبني من الدائرة والمربع + خطوط بناء هندسية خفيفة
+   ===================================================================== */
+:root{
+  --night:#0b0b3f; --indigo:#1c1c9e; --electric:#254cef; --sky:#8fa8ff; --mist:#e7eafb;
+  --gold:#f5b544; --paper:#f4f3ee; --ink:#14142e; --text:#3a3c5c; --muted:#7d8099; --line:#d9d8d0;
+}
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#cfd2dd}
+body{font-family:"Osarh Text","IBM Plex Sans Arabic",sans-serif;color:var(--text);font-size:30px;line-height:1.7;font-synthesis:weight;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,h4,.h{font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--ink);font-weight:700;line-height:1.22}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.n{font-family:"IBM Plex Sans Arabic";font-variant-numeric:tabular-nums;font-weight:700}
+.s{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--paper);page-break-after:always;margin:0 auto 40px}
+.s:last-child{page-break-after:auto}
+@media print{.s{margin:0}}
+.s>*{position:absolute}
+.deco{inset:0;pointer-events:none}
+.deco svg{width:1920px;height:1080px;display:block}
+.dk{background:var(--night);color:#cfd5f7}
+.dk h1,.dk h2,.dk h3,.dk h4{color:#fff}
+
+/* خطوط البناء */
+.cl{stroke:#1c1c9e;stroke-opacity:.16;stroke-width:1.5;fill:none}
+.cl.d{stroke-dasharray:8 8}
+.dk .cl{stroke:#fff;stroke-opacity:.14}
+.cx{stroke:#1c1c9e;stroke-width:2;fill:none}
+.dk .cx{stroke:#f5b544}
+
+/* ---------- الإطار المحقون ---------- */
+.hd{top:56px;right:110px;left:110px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.hd .sec{display:flex;align-items:center;gap:14px;font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:22px;color:var(--indigo)}
+.hd .sec svg{width:22px;height:22px}
+.hd .sec em{font-style:normal;font-weight:400;color:var(--muted)}
+.hd img{height:36px}
+.dk .hd .sec{color:#fff}.dk .hd .sec em{color:#9aa4e0}
+.ft{bottom:50px;right:110px;left:110px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.cnt{display:flex;align-items:center;gap:14px;font-family:"IBM Plex Sans Arabic";font-size:20px;color:var(--muted)}
+.cnt b{width:58px;height:58px;border-radius:50%;border:2px solid var(--indigo);display:grid;place-items:center;color:var(--indigo);font-size:21px}
+.dk .cnt b{border-color:var(--gold);color:var(--gold)}.dk .cnt{color:#9aa4e0}
+.sig{display:flex;align-items:center;gap:14px;font-family:"IBM Plex Sans Arabic";line-height:1.25}
+.ft .sig{background:var(--paper);padding:6px 0 6px 14px}.dk .ft .sig{background:var(--night)}
+.sig svg{width:70px;height:48px}
+.sig b{display:block;font-size:19px;color:var(--ink);font-weight:600}
+.sig small{font-size:14px;letter-spacing:2px;color:var(--muted)}
+.dk .sig b{color:#fff}.dk .sig small{color:#9aa4e0}
+
+/* ---------- عناصر مشتركة ---------- */
+.k{font-family:"IBM Plex Sans Arabic";font-size:24px;font-weight:600;color:var(--electric);display:flex;align-items:center;gap:12px}
+.k:before{content:"";width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.dk .k{color:var(--gold)}
+h2.t{font-size:76px;letter-spacing:-.5px;margin-top:10px}
+.ttl{top:170px;right:110px}
+.ph{background:repeating-linear-gradient(135deg,#dfe3f6 0 18px,#eceefa 18px 36px);display:grid;place-items:center;color:var(--muted);font-size:22px;font-family:"IBM Plex Sans Arabic"}
+.ph span{background:#fff;padding:10px 22px;border-radius:24px;border:1px dashed #c4c9e6}
+.circ{border-radius:50%}
+
+/* 01 الغلاف */
+.cv .big{left:40px;top:60px;width:1120px;height:1120px;border-radius:50%;background:var(--indigo)}
+.cv .tt{left:200px;top:300px;width:820px;color:#fff}
+.cv h1{font-size:96px;color:#fff;line-height:1.15;letter-spacing:-1px}
+.cv .tt p{font-size:28px;color:#c3cbf5;margin-top:28px;max-width:700px}
+.cv .gsq{left:960px;top:30px;width:230px;height:230px;background:var(--gold)}
+.cv .ec{left:1100px;top:820px;width:120px;height:120px;border-radius:50%;background:var(--electric)}
+.cv .meta{right:110px;top:430px;width:500px}
+.cv .meta div{border-top:2px solid var(--ink);padding:18px 0 34px;line-height:1.35}
+.cv .meta small{display:block;font-size:20px;color:var(--muted)}
+.cv .meta b{font-family:"IBM Plex Sans Arabic";font-size:32px;color:var(--ink);font-weight:600}
+.cv .date{right:110px;top:180px;font-family:"IBM Plex Sans Arabic";font-size:24px;color:var(--electric);font-weight:600;text-align:right;line-height:1.5}
+.cv .date span{display:block;font-size:84px;color:var(--ink);line-height:1;font-weight:700}
+
+/* 02 المحتويات */
+.ag{right:110px;left:110px;top:430px;display:flex;justify-content:space-between;align-items:flex-start}
+.ag>div{width:280px;text-align:center}
+.ag .o{width:200px;height:200px;margin:0 auto 34px;border-radius:50%;border:3px solid var(--indigo);display:grid;place-items:center;background:var(--paper);font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:64px;color:var(--indigo)}
+.ag .on .o{background:var(--indigo);color:#fff;box-shadow:0 0 0 14px var(--paper),0 0 0 16px var(--gold)}
+.ag .sq .o{border-radius:0}
+.ag h4{font-size:32px}
+.ag p{font-size:22px;color:var(--muted);margin-top:8px;line-height:1.55}
+
+/* 03 فاصل */
+.dv .gc{right:250px;top:200px;width:300px;height:300px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:140px;color:var(--night)}
+.dv .sq{right:550px;top:500px;width:150px;height:150px;background:var(--electric)}
+.dv .tx{left:200px;top:360px;width:900px}
+.dv h2{font-size:110px;line-height:1.12}
+.dv p{font-size:30px;color:#aab3e8;margin-top:26px}
+
+/* 04 نص */
+.c4l{right:110px;top:400px;width:820px}
+.bl{list-style:none}
+.bl li{display:grid;grid-template-columns:70px 1fr;padding:22px 0;border-top:1px solid var(--line);font-size:27px}
+.bl li:before{content:"";width:26px;height:26px;margin-top:12px;background:var(--indigo)}
+.bl li:nth-child(even):before{border-radius:50%;background:var(--electric)}
+.bl li b{display:block;font-family:"IBM Plex Sans Arabic";font-size:31px;color:var(--ink);font-weight:600;line-height:1.4}
+.bl li span{color:var(--muted);font-size:24px}
+.qsq{left:200px;top:300px;width:600px;height:600px;background:var(--indigo);padding:80px 70px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.qsq .mk{font-family:"IBM Plex Sans Arabic";font-size:200px;line-height:.5;color:var(--gold);height:80px}
+.qsq p{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:40px;line-height:1.5}
+.qsq small{font-size:21px;color:#aab3e8;margin-top:24px}
+.qgc{left:110px;top:210px;width:180px;height:180px;border-radius:50%;background:var(--gold)}
+
+/* 05 صورة */
+.imc{left:110px;top:150px;width:780px;height:780px;border-radius:50%;overflow:hidden}
+.imc .ph{position:absolute;inset:0}
+.ims{left:760px;top:740px;width:180px;height:180px;background:var(--gold);display:grid;place-items:center;text-align:center;line-height:1.2}
+.ims b{font-family:"IBM Plex Sans Arabic";font-size:48px;color:var(--night)}
+.ims span{display:block;font-size:17px;color:var(--night)}
+.tx5{right:110px;top:220px;width:760px}
+.tx5 p.ld{font-size:28px;color:var(--muted);margin-top:24px}
+.chk{list-style:none;margin-top:40px}
+.chk li{display:flex;gap:22px;align-items:center;font-size:28px;padding:14px 0;border-top:1px solid var(--line)}
+.chk li i{width:22px;height:22px;border-radius:50%;border:5px solid var(--electric);flex:none}
+
+/* 06 أرقام = فقاعات */
+.bub{inset:0}
+.bb{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15}
+.bb b{font-family:"IBM Plex Sans Arabic";font-weight:700;letter-spacing:-2px}
+.bb span{font-family:"IBM Plex Sans Arabic";font-weight:500;margin-top:10px}
+.bb small{font-size:19px;opacity:.75;margin-top:6px;max-width:70%}
+
+/* 07 مراحل */
+.pr{right:110px;left:110px;top:440px;display:flex;justify-content:space-between}
+.pr>div{width:270px;text-align:center}
+.pr .sh{width:170px;height:170px;margin:0 auto 32px;display:grid;place-items:center;font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:54px;color:#fff;background:var(--indigo)}
+.pr .c .sh{border-radius:50%;background:var(--electric)}
+.pr .g .sh{background:var(--gold);color:var(--night);border-radius:50%}
+.pr h4{font-size:32px}
+.pr p{font-size:22px;color:var(--muted);margin-top:8px;line-height:1.55}
+.pr em{display:inline-block;margin-top:16px;font-style:normal;font-family:"IBM Plex Sans Arabic";font-size:19px;font-weight:600;color:var(--indigo)}
+
+/* 08 مربعات */
+.sqs{right:110px;left:110px;top:400px;display:flex;justify-content:space-between}
+.sqx{width:500px;height:500px;background:#fff;position:relative;padding:150px 50px 40px}
+.sqx .ic{position:absolute;top:-50px;right:50px;width:150px;height:150px;border-radius:50%;background:var(--indigo);display:grid;place-items:center}
+.sqx .ic svg{width:64px;height:64px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sqx h3{font-size:40px}
+.sqx p{font-size:24px;color:var(--muted);margin-top:14px;line-height:1.65}
+.sqx .nm{position:absolute;left:40px;bottom:30px;font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:90px;color:var(--mist);line-height:1}
+.sqx.f{background:var(--indigo)}
+.sqx.f h3{color:#fff}.sqx.f p{color:#b9c2f3}.sqx.f .ic{background:var(--gold)}.sqx.f .ic svg{stroke:var(--night)}.sqx.f .nm{color:rgba(255,255,255,.1)}
+
+/* 09 فن (Venn) */
+.vn{inset:0}
+.vc{position:absolute;width:720px;height:720px;border-radius:50%;top:300px}
+.vc.a{right:330px;background:var(--mist)}
+.vc.b{left:310px;background:var(--indigo);mix-blend-mode:multiply;opacity:.94}
+.vt{position:absolute;top:470px;width:380px;line-height:1.4}
+.vt h4{font-size:38px;margin-bottom:18px}
+.vt li{list-style:none;font-size:24px;padding:8px 0}
+.vt li:before{content:"";display:inline-block;width:12px;height:12px;margin-left:14px;vertical-align:middle}
+.vt.a{right:440px}.vt.a li:before{background:var(--indigo)}
+.vt.b{left:420px;color:#dfe4ff}.vt.b h4{color:#fff}.vt.b li:before{background:var(--gold);border-radius:50%}
+.vm{position:absolute;left:880px;top:560px;width:160px;text-align:center;font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:22px;color:#fff;line-height:1.4}
+.vm b{display:block;width:70px;height:70px;margin:0 auto 10px;border-radius:50%;background:var(--gold);color:var(--night);display:grid;place-items:center;font-size:30px}
+
+/* 10 رسالة */
+.qt .ring{left:-260px;top:-160px;width:1000px;height:1000px;border-radius:50%;background:var(--indigo)}
+.qt .gc{left:520px;top:620px;width:260px;height:260px;border-radius:50%;background:var(--gold)}
+.qt .es{left:180px;top:780px;width:160px;height:160px;background:var(--electric)}
+.qt .mk{left:180px;top:200px;font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:520px;line-height:1;color:var(--gold)}
+.qt .tx{right:150px;top:300px;width:900px}
+.qt .tx p{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:66px;line-height:1.4;color:#fff}
+.qt .tx p em{font-style:normal;color:var(--gold)}
+.qt .by{margin-top:50px;display:flex;align-items:center;gap:20px}
+.qt .by i{width:46px;height:46px;border-radius:50%;background:var(--gold)}
+.qt .by b{font-family:"IBM Plex Sans Arabic";font-size:28px;color:#fff;display:block;line-height:1.3}
+.qt .by span{font-size:21px;color:#9aa4e0}
+
+/* 11 دونات */
+.dn{left:200px;top:300px;width:620px;height:620px}
+.dn .ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.dn .ctr b{font-family:"IBM Plex Sans Arabic";font-size:130px;color:var(--ink);letter-spacing:-3px}
+.dn .ctr span{font-size:24px;color:var(--muted)}
+.lgd{right:110px;top:400px;width:760px}
+.lgd div{display:grid;grid-template-columns:50px 1fr auto;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.lgd i{width:28px;height:28px;border-radius:50%}
+.lgd i.sq{border-radius:0}
+.lgd span{font-family:"IBM Plex Sans Arabic";font-size:28px;color:var(--ink);font-weight:500}
+.lgd b{font-family:"IBM Plex Sans Arabic";font-size:36px;color:var(--ink)}
+.lgd b small{font-size:20px;color:var(--muted);font-weight:400;margin-right:10px}
+
+/* 12 قوس زمني */
+.ms{position:absolute;width:300px;text-align:center;line-height:1.4}
+.ms .w{font-family:"IBM Plex Sans Arabic";font-size:21px;font-weight:600;color:var(--electric)}
+.ms h4{font-size:34px}
+.ms p{font-size:21px;color:var(--muted);margin-top:6px}
+.ms.now .w{color:#c4850f}
+
+/* 13 الفريق */
+.tm{right:110px;left:110px;top:380px;display:flex;justify-content:space-between}
+.mb{width:330px;text-align:center}
+.mb .av{width:280px;height:280px;margin:0 auto 34px;border-radius:50%;overflow:hidden;position:relative}
+.mb .av .ph{position:absolute;inset:0}
+.mb .wrap{position:relative;width:280px;margin:0 auto}
+.mb .wrap i{position:absolute;width:70px;height:70px;bottom:20px;left:0;background:var(--gold);z-index:2}
+.mb:nth-child(2) .wrap i{border-radius:50%;background:var(--electric)}
+.mb:nth-child(3) .wrap i{background:var(--indigo)}
+.mb:nth-child(4) .wrap i{border-radius:50%;background:var(--gold)}
+.mb h4{font-size:32px}
+.mb p{font-family:"IBM Plex Sans Arabic";font-size:22px;color:var(--electric);font-weight:500}
+.mb small{display:block;font-size:20px;color:var(--muted);margin-top:8px}
+
+/* 14 الختام */
+.end .big{right:-120px;top:-40px;width:1160px;height:1160px;border-radius:50%;background:var(--indigo)}
+.end .tx{right:260px;top:320px;width:700px;color:#fff}
+.end h2{font-size:170px;color:#fff;line-height:1}
+.end .tx p{font-size:30px;color:#c3cbf5;margin-top:26px}
+.end .gsq{right:900px;top:780px;width:200px;height:200px;background:var(--gold)}
+.end .ct{left:110px;top:400px;width:560px}
+.end .ct div{border-top:2px solid var(--ink);padding:16px 0 26px;line-height:1.35}
+.end .ct small{display:block;font-size:20px;color:var(--muted)}
+.end .ct b{font-family:"IBM Plex Sans Arabic";font-size:30px;color:var(--ink);font-weight:600}
+
+/* 15 الدليل */
+.gu{right:110px;left:110px;top:330px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:80px}
+.gu h3{font-size:26px;margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.gu h3:before{content:"";width:16px;height:16px;background:var(--indigo)}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sw div{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"IBM Plex Sans Arabic";font-size:18px;line-height:1.3;color:#fff;text-align:center}
+.sw div:nth-child(odd){border-radius:50%}
+.sw small{font-size:14px;opacity:.8;direction:ltr}
+.ru{list-style:none}
+.ru li{font-size:22px;padding:13px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:40px 1fr;line-height:1.5}
+.ru li:before{content:"";width:16px;height:16px;margin-top:10px;background:var(--indigo)}
+.ru li:nth-child(even):before{border-radius:50%;background:var(--gold)}
+
+/* إضافات العرض — بنفس نظام القالب */
+.hd .lg{display:flex;align-items:center;gap:22px}
+.hd .lg i{width:2px;height:34px;background:var(--line)}
+.hd .lg img.rf{height:50px}
+.lead{font-size:30px;color:var(--text);line-height:1.75}
+.lead b{color:var(--ink);font-family:"IBM Plex Sans Arabic";font-weight:600}
+.tb{right:110px;left:110px;top:340px}
+.tb table{width:100%;border-collapse:collapse;font-size:23px;line-height:1.5}
+.tb th{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:21px;color:var(--indigo);text-align:right;padding:0 18px 14px;border-bottom:3px solid var(--ink);vertical-align:bottom}
+.tb td{padding:15px 18px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--text)}
+.tb td.h{font-family:"IBM Plex Sans Arabic";font-weight:600;color:var(--ink)}
+.tb td.c,.tb th.c{text-align:center}
+.tb td small{display:block;font-size:18px;color:var(--muted);line-height:1.45}
+.tb tr.tot td{background:var(--indigo);color:#fff;font-family:"IBM Plex Sans Arabic";font-weight:700;border:0}
+.tb tr.tot2 td{background:#fff;color:var(--ink);font-family:"IBM Plex Sans Arabic";font-weight:600}
+.tb .mk{display:inline-block;width:16px;height:16px;background:var(--indigo);margin-left:12px;vertical-align:middle}
+.tb .mk.o{border-radius:50%;background:var(--electric)}
+.tb .mk.g{border-radius:50%;background:var(--gold)}
+.tb.sm table{font-size:20px}.tb.sm td{padding:9px 16px}
+.tb.xs table{font-size:18px;line-height:1.35}.tb.xs td{padding:6px 14px}.tb.xs th{font-size:18px;padding-bottom:8px}
+.tb.gt table{table-layout:fixed}.tb.gt td{padding:11px 4px}.tb.gt td.h{padding-right:16px}.tb.gt th{padding:0 4px 12px}
+.tb .bar{height:26px;background:var(--indigo)}
+.tb .bar.e{background:var(--electric);border-radius:13px}
+.tb .bar.g{background:var(--gold)}
+.tb .bar.sk{background:var(--sky)}
+.gal{right:110px;left:110px;top:330px;display:grid;gap:34px}
+.gi{background:#fff;padding:14px 14px 18px;position:relative;display:block;text-decoration:none;color:inherit}
+.gi img{width:100%;display:block;object-fit:cover;background:var(--mist)}
+.gi h4{font-size:24px;margin-top:14px;line-height:1.35}
+.gi span{font-family:"IBM Plex Sans Arabic";font-size:18px;font-weight:600;color:var(--electric)}
+.gi:after{content:"";position:absolute;top:-12px;left:-12px;width:24px;height:24px;background:var(--gold);border-radius:50%}
+.gi.sq:after{border-radius:0;background:var(--indigo)}
+.doc{background:#fff;padding:18px;display:flex;flex-direction:column;align-items:center}
+.doc img{max-width:100%;max-height:100%;object-fit:contain}
+.doc b{font-family:"IBM Plex Sans Arabic";font-size:22px;color:var(--ink);margin-top:10px;font-weight:600}
+.pr.six>div{width:230px}.pr.six .sh{width:150px;height:150px;font-size:46px}.pr.six h4{font-size:28px}.pr.six p{font-size:21px}
+.pr.three>div{width:420px}.pr.three .sh{font-size:42px}
+.ph.lk{text-decoration:none}
+.letter{right:110px;left:110px;top:300px}
+.letter p{font-size:29px;line-height:1.85;color:var(--text);margin-bottom:22px}
+.letter p b{font-family:"IBM Plex Sans Arabic";color:var(--ink);font-weight:600}
+.stamp{left:150px;top:720px;width:230px;opacity:.95}
+</style></head>
+<body>
+<section class="s cv" data-nochrome>
+  <div class="deco"><svg viewBox="0 0 1920 1080">
+    <line class="cl" x1="0" y1="620" x2="1920" y2="620"/><line class="cl" x1="600" y1="0" x2="600" y2="1080"/>
+    <circle class="cl d" cx="600" cy="620" r="700"/><circle class="cl" cx="600" cy="620" r="760"/>
+    <line class="cl d" x1="1075" y1="0" x2="1075" y2="1080"/>
+  </svg></div>
+  <div class="big"></div><div class="gsq"></div><div class="ec"></div>
+  <div class="deco" style="z-index:2"><svg viewBox="0 0 1920 1080"><g class="cx" style="stroke:#f5b544"><line x1="585" y1="620" x2="615" y2="620"/><line x1="600" y1="605" x2="600" y2="635"/></g></svg></div>
+  <div class="tt" style="z-index:3;top:270px">
+    <div class="k" style="color:var(--gold)">العرض المالي</div>
+    <h1 style="font-size:84px">اتفاقية إطارية لتطوير المحتوى التعليمي</h1>
+    <p>جدول الكميات والأسعار بسعر ثابت للدقيقة المقبولة طوال مدة الاتفاقية.</p>
+  </div>
+  <img src="../../assets/osarh_logo.png" alt="عصارة" style="right:110px;top:70px;height:44px">
+  <div class="date">نوفمبر<span class="n">2026</span></div>
+  <div class="meta" style="top:400px">
+    <div><small>مقدّم إلى</small><img src="img/reef_h.png" alt="أكاديمية ريف السعودية" style="height:92px;margin-top:10px"></div>
+    <div><small>مقدّم من</small><b>شركة عصارة العالمية</b></div>
+    <div><small>إعداد</small><b>عبدالله العطاس</b></div>
+  </div>
+  <div class="ft" style="left:auto"><div class="sig"></div></div>
+</section>
+<section class="s " data-sec="المحتويات" data-sub="جدول الأعمال"><div class="deco"><svg viewBox="0 0 1920 1080"><line class="cl" x1="0" y1="530" x2="1920" y2="530"/><circle class="cl d" cx="1600" cy="530" r="160"/><line class="cl d" x1="1600" y1="0" x2="1600" y2="1080"/></svg></div><div class="ttl"><div class="k">خمسة محاور</div><h2 class="t">محاور العرض المالي</h2></div><div class="ag"><div class="on"><div class="o">01</div><h4>الخطاب</h4><p>خطاب تقديم العرض المالي</p></div><div class="sq"><div class="o">02</div><h4>جدول الأسعار</h4><p>13 بنداً بسعر الدقيقة</p></div><div class=""><div class="o">03</div><h4>المقارنة المالية</h4><p>الإجمالي والضريبة</p></div><div class="sq"><div class="o">04</div><h4>جدول الدفعات</h4><p>المستخلصات لكل أمر عمل</p></div><div class=""><div class="o">05</div><h4>الشروط</h4><p>ما يشمله السعر والحقوق</p></div></div></section>
+<section class="s " data-sec="العرض المالي" data-sub="الخطاب"><div class="deco"><svg viewBox="0 0 1920 1080"><line class="cl" x1="0" y1="300" x2="1920" y2="300"/><line class="cl d" x1="1810" y1="0" x2="1810" y2="1080"/></svg></div><div class="ttl"><div class="k">خطاب العرض المالي</div><h2 class="t" style="font-size:50px">السادة / أكاديمية ريف السعودية   سلمهم الله</h2></div>
+<div class="letter"><p>السلام عليكم ورحمة الله وبركاته، وبعد،</p>
+<p>بالإشارة إلى طلب تقديم العروض الخاص بمشروع <b>(اتفاقية إطارية لتطوير المحتوى التعليمي)</b>، يسعدنا نحن في <b>شركة عصارة العالمية</b> أن نرفق لكم طيه عرضنا المالي، ونؤكد التزامنا التام بإنجاز كافة المتطلبات بحسب شروط الكراسة وجدول الكميات والأسعار المعتمد دون أي تعديل أو تحفظ.</p>
+<p>وقد سُعّرت جميع البنود من 01 إلى 13 بسعر ثابت للدقيقة المقبولة طوال مدة الاتفاقية، ويبلغ إجمالي أسعار بنود المقارنة <b>(3,938.75 ريال)</b> شاملاً ضريبة القيمة المضافة، وتُحتسب المستحقات الفعلية بضرب الدقائق المقبولة في سعر الدقيقة لكل بند وفق أوامر العمل المنفذة والمقبولة.</p>
+<p>آملين أن ينال عرضنا استحسانكم، وتقبلوا فائق التحية والتقدير.</p></div>
+<img class="stamp" src="img/stamp.png" alt="ختم عصارة"></section>
+<section class="s " data-sec="العرض المالي" data-sub="جدول الأسعار 1/2"><div class="deco"><svg viewBox="0 0 1920 1080"><line class="cl" x1="0" y1="300" x2="1920" y2="300"/><line class="cl d" x1="1810" y1="0" x2="1810" y2="1080"/></svg></div><div class="ttl"><div class="k">جدول الكميات والأسعار</div><h2 class="t" style="font-size:60px">البنود 01 – 07</h2></div><div class="tb sm" style="top:310px"><table><tr><th class="c" style="width:5%">#</th><th>فئة الخدمة والوصف</th><th class="c" style="width:15%">الوحدة</th><th class="c" style="width:8%">الكمية</th><th class="c" style="width:15%">سعر الدقيقة (ريال)</th></tr><tr class=""><td class="c">01</td><td>وحدة رقمية أساسية<small>تنظيم وتحرير وتصميم شاشات ونصوص ورسوم ثابتة ووسائط متاحة، وتعليق صوتي أساسي، وتقييم ختامي، وتغليف وتتبع</small></td><td class="c">دقيقة تعلم مرجعية</td><td class="c">1</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">95</b></td></tr><tr class=""><td class="c">02</td><td>وحدة تفاعلية<small>متطلبات الرقمنة + نشاطان مستقلان في كل دقيقة مرجعية مع تغذية راجعة</small></td><td class="c">دقيقة تعلم مرجعية</td><td class="c">1</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">140</b></td></tr><tr class=""><td class="c">03</td><td>سيناريو محاكاة<small>نقطة قرار لكل دقيقة، وثلاثة بدائل لكل قرار، ومستويان من التفرع مع جميع الفروع والنتائج</small></td><td class="c">دقيقة تعلم مرجعية</td><td class="c">1</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">220</b></td></tr><tr class=""><td class="c">04</td><td>وحدة تكيفية<small>تصميم وتشخيص وتقييم وتهيئة بالمحرك: 10 مفاهيم و40 سؤالاً و10 موارد لكل 60 دقيقة</small></td><td class="c">دقيقة تعلم مرجعية</td><td class="c">1</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">260</b></td></tr><tr class=""><td class="c">05</td><td>تحديث محتوى رقمي قائم<small>تحرير النصوص أو التصميم أو الوسائط بالجزء المحدد مع الاختبار وتسليم المصادر</small></td><td class="c">دقيقة محدَّثة</td><td class="c">1</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">70</b></td></tr><tr class=""><td class="c">06</td><td>فيديو تصوير داخلي<small>متحدث أو عرض عملي في موقع واحد داخل المملكة، شامل التجهيزات والمونتاج والعناوين والترجمة النصية</small></td><td class="c">دقيقة منتجة</td><td class="c">1</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">450</b></td></tr><tr class=""><td class="c">07</td><td>فيديو ميداني زراعي أو ريفي<small>موقع واحد داخل المملكة، شامل الفريق والمعدات والسفر والإقامة والتصاريح والمونتاج والترجمة النصية</small></td><td class="c">دقيقة منتجة</td><td class="c">1</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">750</b></td></tr></table></div></section>
+<section class="s " data-sec="العرض المالي" data-sub="جدول الأسعار 2/2"><div class="deco"><svg viewBox="0 0 1920 1080"><line class="cl" x1="0" y1="300" x2="1920" y2="300"/><line class="cl d" x1="1810" y1="0" x2="1810" y2="1080"/></svg></div><div class="ttl"><div class="k">جدول الكميات والأسعار</div><h2 class="t" style="font-size:60px">البنود 08 – 13</h2></div><div class="tb sm" style="top:310px"><table><tr><th class="c" style="width:5%">#</th><th>فئة الخدمة والوصف</th><th class="c" style="width:15%">الوحدة</th><th class="c" style="width:8%">الكمية</th><th class="c" style="width:15%">سعر الدقيقة (ريال)</th></tr><tr class=""><td class="c">08</td><td>فيديو تسجيل شاشة تعليمي<small>سيناريو وتعليق صوتي عربي وتسجيل ومونتاج وإبراز الخطوات والعناوين والترجمة النصية</small></td><td class="c">دقيقة منتجة</td><td class="c">1</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">180</b></td></tr><tr class=""><td class="c">09</td><td>فيديو رسوم متحركة ثنائية الأبعاد<small>سيناريو ورسوم أصلية وتحريك وتعليق صوتي ومؤثرات وعناوين وترجمة نصية</small></td><td class="c">دقيقة منتجة</td><td class="c">1</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">370</b></td></tr><tr class=""><td class="c">10</td><td>تسجيل صوتي تعليمي عربي<small>تحرير النص والتسجيل الاحترافي والمعالجة والمونتاج والتفريغ النصي والملف النهائي والمصدر</small></td><td class="c">دقيقة منتجة</td><td class="c">1</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">60</b></td></tr><tr class=""><td class="c">11</td><td>وحدة تفاعلية متقدمة<small>متطلبات البند 02 وبما يزيد على نشاطين وحتى أربعة أنشطة مستقلة لكل دقيقة</small></td><td class="c">دقيقة تعلم مرجعية</td><td class="c">1</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">190</b></td></tr><tr class=""><td class="c">12</td><td>سيناريو محاكاة متقدمة<small>حتى نقطتي قرار لكل دقيقة، وخمسة بدائل لكل قرار، وأربعة مستويات تفرع</small></td><td class="c">دقيقة تعلم مرجعية</td><td class="c">1</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">300</b></td></tr><tr class=""><td class="c">13</td><td>وحدة تكيفية متقدمة<small>حتى 20 مفهوماً و100 سؤال و20 مورداً علاجياً أو إثرائياً لكل 60 دقيقة</small></td><td class="c">دقيقة تعلم مرجعية</td><td class="c">1</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">340</b></td></tr></table><p style="font-size:21px;color:var(--muted);margin-top:18px;line-height:1.6">الأسعار بالريال السعودي قبل الضريبة، ثابتة طوال الاتفاقية، وتشمل التحليل والتصميم والتنفيذ والإدارة والتنقل والتصاريح والمعدات والعمالة والمراجعات والتسليم وملفات المصدر والحقوق والضمان.</p></div></section>
+<section class="s " data-sec="العرض المالي" data-sub="المقارنة المالية"><div class="deco"><svg viewBox="0 0 1920 1080"><line class="cl" x1="0" y1="700" x2="1920" y2="700"/><line class="cl d" x1="1500" y1="0" x2="1500" y2="1080"/><line class="cl d" x1="1010" y1="0" x2="1010" y2="1080"/><line class="cl d" x1="620" y1="0" x2="620" y2="1080"/><line class="cl d" x1="300" y1="0" x2="300" y2="1080"/></svg></div><div class="ttl"><div class="k">ملخص المقارنة المالية</div><h2 class="t">إجمالي بنود المقارنة</h2></div><div class="bub"><div class="bb" style="left:1280px;top:450px;width:460px;height:460px;background:var(--indigo);color:#fff"><b style="font-size:84px">3,938.75</b><span style="font-size:30px">ريال شامل الضريبة</span><small>البنود 01 – 13</small></div><div class="bb" style="left:830px;top:520px;width:350px;height:350px;background:var(--gold);color:var(--night)"><b style="font-size:70px">3,425</b><span style="font-size:26px">ريال قبل الضريبة</span></div><div class="bb" style="left:480px;top:560px;width:270px;height:270px;background:var(--electric);color:#fff;border-radius:0"><b style="font-size:50px">513.75</b><span style="font-size:23px">ضريبة 15%</span></div><div class="bb" style="left:180px;top:590px;width:220px;height:220px;border:3px solid var(--indigo);color:var(--indigo)"><b style="font-size:60px">13</b><span style="font-size:21px">بنداً</span></div></div></section>
+<section class="s " data-sec="العرض المالي" data-sub="أمثلة توضيحية"><div class="deco"><svg viewBox="0 0 1920 1080"><line class="cl" x1="0" y1="300" x2="1920" y2="300"/><line class="cl d" x1="1810" y1="0" x2="1810" y2="1080"/></svg></div><div class="ttl"><div class="k">قيمة الوحدة عند حدها المرجعي</div><h2 class="t">أمثلة لقيمة وحدة كاملة</h2></div><div class="tb "><table><tr><th>البند</th><th class="c" style="width:14%">الدقائق</th><th class="c" style="width:16%">سعر الدقيقة</th><th class="c" style="width:24%">قيمة الوحدة قبل الضريبة</th></tr><tr class=""><td class="h">01 — وحدة رقمية أساسية</td><td class="c">30</td><td class="c">95</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">2,850</b></td></tr><tr class=""><td class="h">02 — وحدة تفاعلية</td><td class="c">30</td><td class="c">140</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">4,200</b></td></tr><tr class=""><td class="h">04 — وحدة تكيفية</td><td class="c">60</td><td class="c">260</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">15,600</b></td></tr><tr class=""><td class="h">07 — فيديو ميداني زراعي أو ريفي</td><td class="c">5</td><td class="c">750</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">3,750</b></td></tr><tr class=""><td class="h">09 — فيديو رسوم متحركة ثنائية الأبعاد</td><td class="c">3</td><td class="c">370</td><td class="c"><b class="n" style="font-size:28px;color:var(--ink)">1,110</b></td></tr><tr class="tot"><td class="h" colspan="4">يُحتسب إجمالي كل بند بضرب الكمية المقبولة في سعر الدقيقة المعتمد للبند</td></tr></table><p style="font-size:21px;color:var(--muted);margin-top:18px;line-height:1.6">أمثلة للإيضاح فقط؛ يستند الاستحقاق المالي حصرياً إلى الدقائق المقبولة في أوامر العمل المنفذة.</p></div></section>
+<section class="s " data-sec="العرض المالي" data-sub="جدول الدفعات"><div class="deco"><svg viewBox="0 0 1920 1080"><line x1="200" y1="525" x2="1720" y2="525" stroke="#14142e" stroke-width="2"/><line class="cl d" x1="0" y1="440" x2="1920" y2="440"/><line class="cl d" x1="0" y1="610" x2="1920" y2="610"/></svg></div><div class="ttl"><div class="k">لكل أمر عمل</div><h2 class="t">جدول الدفعات</h2></div><div class="pr three"><div class=""><div class="sh">25%</div><h4>المستخلص الأول</h4><p>اعتماد خطة التحويل والسيناريو والنموذج الأولي.</p></div><div class="c"><div class="sh">37.5%</div><h4>المستخلص الثاني</h4><p>قبول 50% من دقائق أمر العمل.</p></div><div class="g"><div class="sh">37.5%</div><h4>المستخلص الثالث</h4><p>تسليم كامل المخرجات واعتمادها وكشف الدقائق النهائي.</p></div></div></section>
+<section class="s " data-sec="العرض المالي" data-sub="حقوق الحفظ والنشر"><div class="deco"><svg viewBox="0 0 1920 1080"><line class="cl" x1="0" y1="300" x2="1920" y2="300"/><line class="cl" x1="800" y1="0" x2="800" y2="1080"/><circle class="cl d" cx="200" cy="300" r="250"/><line class="cl d" x1="200" y1="0" x2="200" y2="1080"/></svg></div><div class="ttl"><div class="k">حقوق الملكية الفكرية</div><h2 class="t" style="font-size:64px">حقوق الحفظ والنشر</h2></div><div class="c4l" style="top:360px;width:880px"><ul class="bl"><li><div><b>احترام الحقوق</b><span>نلتزم بحقوق الملكية الفكرية في كل ما ننتجه أو ننشره.</span></div></li><li><div><b>تعهد المدربين</b><span>توقيع تعهد بإعداد محتوى يحترم قوانين الملكية والنشر في المملكة.</span></div></li><li><div><b>توثيق المراجع</b><span>الإشارة إلى جميع المراجع والمصادر المستخدمة في المحتوى.</span></div></li><li><div><b>المصادر المفتوحة</b><span>احترام رخص الموارد مفتوحة المصدر عند استخدامها.</span></div></li></ul></div><div class="qsq"><div class="mk">"</div><p style="font-size:36px">جميع المخرجات المطورة خصيصاً ملك لأكاديمية ريف السعودية.</p><small>— الملكية</small></div><div class="qgc"></div></section>
+<section class="s end" data-nochrome>
+  <div class="deco"><svg viewBox="0 0 1920 1080"><line class="cl" x1="0" y1="540" x2="1920" y2="540"/><line class="cl" x1="1460" y1="0" x2="1460" y2="1080"/><circle class="cl d" cx="1460" cy="540" r="660"/><circle class="cl" cx="1460" cy="540" r="720"/></svg></div>
+  <div class="big"></div><div class="gsq"></div>
+  <div class="tx"><div class="k" style="color:var(--gold)">نهاية العرض</div><h2>شكراً</h2><p>نتطلع إلى شراكة ممتدة مع أكاديمية ريف السعودية.</p></div>
+  <img src="../../assets/osarh_logo.png" alt="عصارة" style="left:110px;top:70px;height:44px">
+  <div class="ct">
+    <div><small>مقدّم إلى</small><img src="img/reef_h.png" alt="أكاديمية ريف السعودية" style="height:86px;margin-top:8px"></div>
+    <div><small>المشروع</small><b>اتفاقية إطارية لتطوير المحتوى التعليمي</b></div>
+    <div><small>مقدّم من</small><b>شركة عصارة العالمية</b></div>
+  </div>
+  <div class="ft" style="right:auto"><div class="sig"></div></div>
+</section>
+
+<script>
+const LOGO='../../assets/osarh_logo.png', LOGOW='../../assets/osarh_white.png', REEF='img/reef_h.png';
+const SIG=`<svg viewBox="0 0 70 48"><rect x="24" y="4" width="42" height="42" fill="#1c1c9e"/><circle cx="17" cy="25" r="15" fill="#f5b544"/><text x="46" y="30.5" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-weight="700" font-size="17" fill="#fff">AA</text></svg><div><b>عبدالله العطاس</b><small>ABDULLAH ALATTAS</small></div>`;
+const CROSS=c=>`<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="none" stroke="${c}" stroke-width="2"/><path d="M11 0v22M0 11h22" stroke="${c}" stroke-width="2"/></svg>`;
+document.querySelectorAll('.sig').forEach(e=>e.innerHTML=SIG);
+const all=[...document.querySelectorAll('section.s')]; const total=all.length;
+all.forEach((s,i)=>{
+  if(s.hasAttribute('data-nochrome'))return;
+  const dk=s.classList.contains('dk'); const n=String(i+1).padStart(2,'0');
+  const lg = dk ? `<img src="${LOGOW}" alt="عصارة">` : `<span class="lg"><img class="rf" src="${REEF}" alt="أكاديمية ريف السعودية"><i></i><img src="${LOGO}" alt="عصارة"></span>`;
+  s.insertAdjacentHTML('beforeend',
+   `<div class="hd"><span class="sec">${CROSS(dk?'#f5b544':'#1c1c9e')}${s.dataset.sec||''}${s.dataset.sub?' <em>/ '+s.dataset.sub+'</em>':''}</span>${lg}</div>
+    <div class="ft"><span class="cnt"><b>${n}</b>من ${String(total).padStart(2,'0')}</span><div class="sig">${SIG}</div></div>`);
+});
+</script>
+</body></html>
