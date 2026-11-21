@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>منهجية تنفيذ المخرجات التدريبية</title>
 <link rel="stylesheet" href="fonts/fonts.css">
+<style>@font-face{font-family:"Osarh Text";src:url(fonts/IBMPlexArabic-Text.ttf) format("truetype");font-weight:400;font-style:normal}</style>
 <style>
 :root{
   --p:#4c3d8f; --p2:#3a2e70; --p3:#2a2155; --pl:#ece9f6; --pll:#f6f5fb;
@@ -13,7 +14,7 @@
 @page{size:A4;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#fff}
-body{font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--txt);font-size:9.4pt;line-height:1.65;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-synthesis:weight;font-family:"Osarh Text","IBM Plex Sans Arabic",sans-serif;color:var(--txt);font-size:9.4pt;line-height:1.65;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}
 .page:last-child{page-break-after:auto}
 .inner{padding:24mm 15mm 18mm}
@@ -35,14 +36,15 @@ body{font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--txt);font-size:9.
 /* type */
 h2.t{font-size:17pt;line-height:1.3;color:var(--p);font-weight:700;margin-bottom:2mm;display:flex;align-items:center;gap:8px}
 h2.t .n{font-size:9pt;color:#fff;background:var(--p);padding:1px 8px;border-radius:3px;font-weight:600}
-.lead{color:var(--muted);font-size:9.4pt;margin-bottom:5mm;max-width:165mm}
+.lead{color:var(--muted);font-size:9.4pt;margin-bottom:4mm;max-width:165mm}
 h3.st{font-size:11.5pt;color:var(--p);font-weight:700;margin:0 0 2.5mm;display:flex;align-items:center;gap:7px}
 h3.st:before{content:"";width:4px;height:13px;background:var(--pink);border-radius:2px}
 .sp{height:5.5mm}
 
 /* cover */
 .cover{background:#fff}
-.cover .top{height:34mm;display:flex;align-items:center;justify-content:space-between;padding:0 15mm}
+.cover .top,.cover .stats,.cover .meta,.cover .cbot{z-index:1}
+.cover .top{position:relative;height:34mm;display:flex;align-items:center;justify-content:space-between;padding:0 15mm}
 .cover .top img.etec{height:17mm}
 .cover .top img.acad{height:15mm}
 .cover .band{position:absolute;top:34mm;right:0;left:0;height:158mm;background:var(--p);overflow:hidden}
@@ -68,7 +70,7 @@ h3.st:before{content:"";width:4px;height:13px;background:var(--pink);border-radi
 
 /* about */
 .about{display:grid;grid-template-columns:1.35fr 1fr;gap:7mm;align-items:start}
-.about p{margin-bottom:2.5mm;text-align:justify}
+.about p{margin-bottom:2mm;text-align:justify}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:3mm}
 .chip{font-size:8pt;background:var(--pl);color:var(--p);padding:2px 9px;border-radius:20px;font-weight:500}
 .aboutbox{background:var(--pll);border:1px solid var(--line);border-radius:4px;padding:5mm}
@@ -80,8 +82,8 @@ h3.st:before{content:"";width:4px;height:13px;background:var(--pink);border-radi
 
 /* table */
 table.dl{width:100%;border-collapse:collapse;font-size:9pt}
-table.dl th{background:var(--p);color:#fff;font-weight:600;padding:2.6mm 3mm;text-align:right}
-table.dl td{padding:2mm 3mm;border-bottom:1px solid var(--line);vertical-align:middle}
+table.dl th{background:var(--p);color:#fff;font-weight:600;padding:2mm 3mm;text-align:right}
+table.dl td{padding:1.7mm 3mm;border-bottom:1px solid var(--line);vertical-align:middle}
 table.dl tr:nth-child(even) td{background:var(--pll)}
 table.dl td.q{font-weight:700;color:var(--p);text-align:center;width:20mm;font-size:11pt}
 table.dl th.q{text-align:center}
@@ -185,12 +187,23 @@ table.risk td:first-child{width:36mm}
 .closing p b{color:#fff;font-size:11.5pt;display:block;margin-bottom:1mm}
 .closing img{height:10mm;flex:none}
 .closing .cb{position:absolute;left:0;bottom:0;display:flex}
+
+/* background decoration */
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.bg svg{width:210mm;height:297mm;display:block}
+.page>.inner,.page>.hdr,.page>.ftr{position:relative;z-index:1}
+.dv,.pr div,.team div,.aboutbox,.kick div,table.dl,table.qa,table.gantt,.gate{background-color:#fff}
+.aboutbox,.kick div,.gate{background-color:var(--pll)}
+table.qa td,table.dl td{background:#fff}
+table.dl tr:nth-child(even) td{background:var(--pll)}
+.gantt td{background:#fff}
+.hdr{background:rgba(255,255,255,.92)}
 </style>
 </head>
 <body>
 
 <!-- ============ PAGE 1 : COVER ============ -->
-<section class="page cover">
+<section class="page cover"><div class="bg" style="z-index:0"><svg viewBox="0 0 210 297"><defs><pattern id="dt" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".42" fill="#c9c1e6"/></pattern><pattern id="dt2" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r=".5" fill="#ffc2cc"/></pattern></defs><rect x="8" y="232" width="40" height="10" fill="url(#dt)"/><polygon points="87,250 109,250 102,263 80,263" fill="#ece9f6" opacity="1"/><polygon points="107,250 129,250 122,263 100,263" fill="#ff7186" opacity="0.22"/><polygon points="97,263 119,263 112,276 90,276" fill="#f3f1fa" opacity="1"/><polygon points="119,263 141,263 134,276 112,276" fill="none" stroke="#b9aee0" stroke-width=".35" opacity="0.9"/></svg></div>
   <div class="top">
     <img class="etec" src="assets/etec_logo.png" alt="هيئة تقويم التعليم والتدريب">
     <img class="acad" src="assets/academy_logo.png" alt="الأكاديمية الوطنية للتقويم والقياس والاعتماد">
@@ -237,7 +250,7 @@ table.risk td:first-child{width:36mm}
 </section>
 
 <!-- ============ PAGE 2 : ABOUT + SCOPE ============ -->
-<section class="page">
+<section class="page"><div class="bg"><svg viewBox="0 0 210 297"><defs><pattern id="dt" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".42" fill="#c9c1e6"/></pattern><pattern id="dt2" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r=".5" fill="#ffc2cc"/></pattern></defs><rect x="206.5" y="34" width="3.5" height="46" fill="#4c3d8f"/><rect x="206.5" y="80" width="3.5" height="16" fill="#ff7186"/><rect x="206.5" y="96" width="3.5" height="9" fill="#70b8ff"/><rect x="6" y="20" width="44" height="30" fill="url(#dt)"/><polygon points="4,250 30,250 22,266 -4,266" fill="#ece9f6" opacity="1"/><polygon points="26,250 52,250 44,266 18,266" fill="#f3f1fa" opacity="1"/><polygon points="14,268 40,268 32,284 6,284" fill="#e4dff3" opacity="1"/><polygon points="36,268 62,268 54,284 28,284" fill="#ff7186" opacity="0.18"/><polygon points="46,232 66,232 60,244 40,244" fill="none" stroke="#b9aee0" stroke-width=".35" opacity="0.9"/><polygon points="4,232 18,232 12,244 -2,244" fill="#70b8ff" opacity="0.16"/><rect x="168" y="196" width="34" height="34" fill="none" stroke="#e2dfee" stroke-width=".35" transform="rotate(12 185 213)"/><rect x="176" y="204" width="18" height="18" fill="#f6f5fb" transform="rotate(12 185 213)"/><rect x="160" y="268" width="40" height="18" fill="url(#dt2)"/></svg></div>
   <div class="hdr"><div class="sec"><i></i>نبذة ونطاق العمل</div><div class="logos"><img class="osa" src="assets/osarh_logo.png"><span class="sep"></span><img src="assets/academy_logo.png"></div></div>
   <div class="inner">
     <h2 class="t">من نحن</h2>
@@ -290,7 +303,7 @@ table.risk td:first-child{width:36mm}
 </section>
 
 <!-- ============ PAGE 3 : FRAMEWORK + POSTS ============ -->
-<section class="page">
+<section class="page"><div class="bg"><svg viewBox="0 0 210 297"><defs><pattern id="dt" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".42" fill="#c9c1e6"/></pattern><pattern id="dt2" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r=".5" fill="#ffc2cc"/></pattern></defs><rect x="0" y="40" width="3.5" height="46" fill="#4c3d8f"/><rect x="0" y="86" width="3.5" height="16" fill="#ff7186"/><rect x="0" y="102" width="3.5" height="9" fill="#70b8ff"/><rect x="160" y="20" width="44" height="26" fill="url(#dt)"/><polygon points="178,252 204,252 196,268 170,268" fill="#ece9f6" opacity="1"/><polygon points="200,252 226,252 218,268 192,268" fill="#f3f1fa" opacity="1"/><polygon points="168,270 194,270 186,286 160,286" fill="#e4dff3" opacity="1"/><polygon points="190,270 216,270 208,286 182,286" fill="#70b8ff" opacity="0.18"/><polygon points="156,234 176,234 170,246 150,246" fill="none" stroke="#b9aee0" stroke-width=".35" opacity="0.9"/><polygon points="202,234 216,234 210,246 196,246" fill="#ff7186" opacity="0.16"/><rect x="8" y="150" width="30" height="30" fill="none" stroke="#e2dfee" stroke-width=".35" transform="rotate(-10 23 165)"/><rect x="15" y="157" width="16" height="16" fill="#f6f5fb" transform="rotate(-10 23 165)"/><rect x="8" y="270" width="40" height="16" fill="url(#dt2)"/></svg></div>
   <div class="hdr"><div class="sec"><i></i>الإطار العام للتنفيذ</div><div class="logos"><img class="osa" src="assets/osarh_logo.png"><span class="sep"></span><img src="assets/academy_logo.png"></div></div>
   <div class="inner">
     <h2 class="t">الإطار العام للتنفيذ</h2>
@@ -338,7 +351,7 @@ table.risk td:first-child{width:36mm}
 </section>
 
 <!-- ============ PAGE 4 : INFOGRAPHICS + VIDEOS ============ -->
-<section class="page">
+<section class="page"><div class="bg"><svg viewBox="0 0 210 297"><defs><pattern id="dt" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".42" fill="#c9c1e6"/></pattern><pattern id="dt2" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r=".5" fill="#ffc2cc"/></pattern></defs><rect x="206.5" y="34" width="3.5" height="46" fill="#4c3d8f"/><rect x="206.5" y="80" width="3.5" height="16" fill="#ff7186"/><rect x="206.5" y="96" width="3.5" height="9" fill="#70b8ff"/><rect x="6" y="20" width="44" height="30" fill="url(#dt)"/><polygon points="4,250 30,250 22,266 -4,266" fill="#ece9f6" opacity="1"/><polygon points="26,250 52,250 44,266 18,266" fill="#f3f1fa" opacity="1"/><polygon points="14,268 40,268 32,284 6,284" fill="#e4dff3" opacity="1"/><polygon points="36,268 62,268 54,284 28,284" fill="#ff7186" opacity="0.18"/><polygon points="46,232 66,232 60,244 40,244" fill="none" stroke="#b9aee0" stroke-width=".35" opacity="0.9"/><polygon points="4,232 18,232 12,244 -2,244" fill="#70b8ff" opacity="0.16"/><rect x="168" y="196" width="34" height="34" fill="none" stroke="#e2dfee" stroke-width=".35" transform="rotate(12 185 213)"/><rect x="176" y="204" width="18" height="18" fill="#f6f5fb" transform="rotate(12 185 213)"/><rect x="160" y="268" width="40" height="18" fill="url(#dt2)"/></svg></div>
   <div class="hdr"><div class="sec"><i></i>منهجية العمل التفصيلية</div><div class="logos"><img class="osa" src="assets/osarh_logo.png"><span class="sep"></span><img src="assets/academy_logo.png"></div></div>
   <div class="inner">
     <div class="dv">
@@ -377,7 +390,7 @@ table.risk td:first-child{width:36mm}
 </section>
 
 <!-- ============ PAGE 5 : CASES + REPORTS ============ -->
-<section class="page">
+<section class="page"><div class="bg"><svg viewBox="0 0 210 297"><defs><pattern id="dt" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".42" fill="#c9c1e6"/></pattern><pattern id="dt2" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r=".5" fill="#ffc2cc"/></pattern></defs><rect x="0" y="40" width="3.5" height="46" fill="#4c3d8f"/><rect x="0" y="86" width="3.5" height="16" fill="#ff7186"/><rect x="0" y="102" width="3.5" height="9" fill="#70b8ff"/><rect x="160" y="20" width="44" height="26" fill="url(#dt)"/><polygon points="178,252 204,252 196,268 170,268" fill="#ece9f6" opacity="1"/><polygon points="200,252 226,252 218,268 192,268" fill="#f3f1fa" opacity="1"/><polygon points="168,270 194,270 186,286 160,286" fill="#e4dff3" opacity="1"/><polygon points="190,270 216,270 208,286 182,286" fill="#70b8ff" opacity="0.18"/><polygon points="156,234 176,234 170,246 150,246" fill="none" stroke="#b9aee0" stroke-width=".35" opacity="0.9"/><polygon points="202,234 216,234 210,246 196,246" fill="#ff7186" opacity="0.16"/><rect x="8" y="150" width="30" height="30" fill="none" stroke="#e2dfee" stroke-width=".35" transform="rotate(-10 23 165)"/><rect x="15" y="157" width="16" height="16" fill="#f6f5fb" transform="rotate(-10 23 165)"/><rect x="8" y="270" width="40" height="16" fill="url(#dt2)"/></svg></div>
   <div class="hdr"><div class="sec"><i></i>منهجية العمل التفصيلية</div><div class="logos"><img class="osa" src="assets/osarh_logo.png"><span class="sep"></span><img src="assets/academy_logo.png"></div></div>
   <div class="inner">
     <div class="dv">
@@ -414,7 +427,7 @@ table.risk td:first-child{width:36mm}
 </section>
 
 <!-- ============ PAGE 6 : TIMELINE + GOVERNANCE ============ -->
-<section class="page">
+<section class="page"><div class="bg"><svg viewBox="0 0 210 297"><defs><pattern id="dt" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".42" fill="#c9c1e6"/></pattern><pattern id="dt2" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r=".5" fill="#ffc2cc"/></pattern></defs><rect x="206.5" y="34" width="3.5" height="46" fill="#4c3d8f"/><rect x="206.5" y="80" width="3.5" height="16" fill="#ff7186"/><rect x="206.5" y="96" width="3.5" height="9" fill="#70b8ff"/><rect x="6" y="20" width="44" height="30" fill="url(#dt)"/><polygon points="4,250 30,250 22,266 -4,266" fill="#ece9f6" opacity="1"/><polygon points="26,250 52,250 44,266 18,266" fill="#f3f1fa" opacity="1"/><polygon points="14,268 40,268 32,284 6,284" fill="#e4dff3" opacity="1"/><polygon points="36,268 62,268 54,284 28,284" fill="#ff7186" opacity="0.18"/><polygon points="46,232 66,232 60,244 40,244" fill="none" stroke="#b9aee0" stroke-width=".35" opacity="0.9"/><polygon points="4,232 18,232 12,244 -2,244" fill="#70b8ff" opacity="0.16"/><rect x="168" y="196" width="34" height="34" fill="none" stroke="#e2dfee" stroke-width=".35" transform="rotate(12 185 213)"/><rect x="176" y="204" width="18" height="18" fill="#f6f5fb" transform="rotate(12 185 213)"/><rect x="160" y="268" width="40" height="18" fill="url(#dt2)"/></svg></div>
   <div class="hdr"><div class="sec"><i></i>الخطة الزمنية والحوكمة</div><div class="logos"><img class="osa" src="assets/osarh_logo.png"><span class="sep"></span><img src="assets/academy_logo.png"></div></div>
   <div class="inner">
     <h2 class="t">الانضباط الزمني وتدفق الأعمال</h2>
@@ -474,7 +487,7 @@ table.risk td:first-child{width:36mm}
 </section>
 
 <!-- ============ PAGE 7 : QUALITY + RISKS + TEAM ============ -->
-<section class="page">
+<section class="page"><div class="bg"><svg viewBox="0 0 210 297"><defs><pattern id="dt" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".42" fill="#c9c1e6"/></pattern><pattern id="dt2" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r=".5" fill="#ffc2cc"/></pattern></defs><rect x="0" y="40" width="3.5" height="46" fill="#4c3d8f"/><rect x="0" y="86" width="3.5" height="16" fill="#ff7186"/><rect x="0" y="102" width="3.5" height="9" fill="#70b8ff"/><rect x="160" y="20" width="44" height="26" fill="url(#dt)"/><polygon points="178,252 204,252 196,268 170,268" fill="#ece9f6" opacity="1"/><polygon points="200,252 226,252 218,268 192,268" fill="#f3f1fa" opacity="1"/><polygon points="168,270 194,270 186,286 160,286" fill="#e4dff3" opacity="1"/><polygon points="190,270 216,270 208,286 182,286" fill="#70b8ff" opacity="0.18"/><polygon points="156,234 176,234 170,246 150,246" fill="none" stroke="#b9aee0" stroke-width=".35" opacity="0.9"/><polygon points="202,234 216,234 210,246 196,246" fill="#ff7186" opacity="0.16"/><rect x="8" y="150" width="30" height="30" fill="none" stroke="#e2dfee" stroke-width=".35" transform="rotate(-10 23 165)"/><rect x="15" y="157" width="16" height="16" fill="#f6f5fb" transform="rotate(-10 23 165)"/><rect x="8" y="270" width="40" height="16" fill="url(#dt2)"/></svg></div>
   <div class="hdr"><div class="sec"><i></i>الجودة وإدارة المخاطر</div><div class="logos"><img class="osa" src="assets/osarh_logo.png"><span class="sep"></span><img src="assets/academy_logo.png"></div></div>
   <div class="inner">
     <h2 class="t">معايير ضبط الجودة</h2>
