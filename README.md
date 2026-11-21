@@ -13,3 +13,8 @@
 - `templates/aa-slides.css` — نظام التصميم المشترك (الألوان، الخطوط، البصمة AA، ضربة التوقيع الذهبية)
 - `templates/render.js` — التصدير إلى PDF وصور PNG: `node templates/render.js templates/<ملف>.html templates/export`
 - `templates/export/osarh-aa-slides.pdf` — النسخة المصدّرة
+
+### الاتجاه الثاني — تحريري / هندسي (Direction B)
+- `templates/osarh-aa-editorial.html` — 15 قالباً بأسلوب فاتح ومسطّح: أشكال هندسية مشتقة من غيمة عصارة (ربع دائرة، نصف دائرة، دائرة، حلقة، مربع، غيمة)، شريط توقيع عمودي ثابت (رقم الشريحة + ABDULLAH ALATTAS + AA)، ونقطة ذهبية في نهاية كل عنوان
+- `templates/fonts-aa.css` — تعريف الخطوط المشترك
+- `templates/export/osarh-aa-editorial.pdf` — النسخة المصدّرة

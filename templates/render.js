@@ -17,7 +17,7 @@ const fs = require('fs');
 
   await page.pdf({ path: path.join(out, name + '.pdf'), width: '1920px', height: '1080px', printBackground: true, preferCSSPageSize: true });
 
-  const slides = await page.$$('section.slide');
+  const slides = await page.$$('section.slide, section.s');
   for (let i = 0; i < slides.length; i++) {
     await slides[i].screenshot({ path: path.join(out, `${name}-${String(i + 1).padStart(2, '0')}.png`) });
   }
