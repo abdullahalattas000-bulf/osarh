@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>منهجية تنفيذ المخرجات التدريبية</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --p:#4c3d8f; --p2:#3a2e70; --p3:#2a2155; --pl:#ece9f6; --pll:#f6f5fb;
+  --pink:#ff7186; --sky:#70b8ff; --blue:#40a1da; --teal:#52b5c3; --green:#46ae53; --orange:#f5a053; --indigo:#5c79ba;
+  --ink:#23212f; --txt:#3d3b4d; --muted:#76738a; --line:#e2dfee;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--txt);font-size:9.4pt;line-height:1.65;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+.page:last-child{page-break-after:auto}
+.inner{padding:24mm 15mm 18mm}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* header / footer */
+.hdr{position:absolute;top:0;right:0;left:0;height:16mm;display:flex;align-items:center;justify-content:space-between;padding:0 15mm;border-bottom:1px solid var(--line)}
+.hdr .sec{font-weight:600;color:var(--p);font-size:8.6pt;display:flex;align-items:center;gap:6px}
+.hdr .sec i{display:inline-block;width:14px;height:5px;background:var(--pink);transform:skewX(-30deg)}
+.hdr .logos{display:flex;align-items:center;gap:10px}
+.hdr .logos img{height:8.5mm}
+.hdr .logos .osa{height:5mm}
+.hdr .logos .sep{width:1px;height:7mm;background:var(--line)}
+.ftr{position:absolute;bottom:0;right:0;left:0;height:12mm;display:flex;align-items:center;justify-content:space-between;padding:0 15mm;font-size:7.4pt;color:var(--muted)}
+.ftr .pg{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--p)}
+.ftr .pg b{display:inline-grid;place-items:center;width:7mm;height:7mm;background:var(--p);color:#fff;font-size:8pt;transform:skewX(-14deg)}
+.ftr .pg b span{transform:skewX(14deg)}
+
+/* type */
+h2.t{font-size:17pt;line-height:1.3;color:var(--p);font-weight:700;margin-bottom:2mm;display:flex;align-items:center;gap:8px}
+h2.t .n{font-size:9pt;color:#fff;background:var(--p);padding:1px 8px;border-radius:3px;font-weight:600}
+.lead{color:var(--muted);font-size:9.4pt;margin-bottom:5mm;max-width:165mm}
+h3.st{font-size:11.5pt;color:var(--p);font-weight:700;margin:0 0 2.5mm;display:flex;align-items:center;gap:7px}
+h3.st:before{content:"";width:4px;height:13px;background:var(--pink);border-radius:2px}
+.sp{height:5.5mm}
+
+/* cover */
+.cover{background:#fff}
+.cover .top{height:34mm;display:flex;align-items:center;justify-content:space-between;padding:0 15mm}
+.cover .top img.etec{height:17mm}
+.cover .top img.acad{height:15mm}
+.cover .band{position:absolute;top:34mm;right:0;left:0;height:158mm;background:var(--p);overflow:hidden}
+.cover .band svg.pat{position:absolute;left:-6mm;top:-4mm;width:120mm;height:170mm;opacity:1}
+.cover .bandtxt{position:absolute;right:15mm;top:30mm;width:120mm;color:#fff}
+.cover .kicker{font-size:10pt;font-weight:500;color:#d9d3f3;letter-spacing:.2px;margin-bottom:5mm;display:flex;align-items:center;gap:8px}
+.cover .kicker i{width:22px;height:2px;background:var(--pink);display:inline-block}
+.cover h1{font-size:33pt;line-height:1.28;font-weight:700;margin-bottom:6mm}
+.cover .sub{font-size:11.5pt;line-height:1.75;color:#e6e2f7;font-weight:400;max-width:112mm}
+.cover .bars{position:absolute;right:0;bottom:22mm}
+.cover .bars div{height:7mm}
+.cover .stats{position:absolute;right:15mm;left:15mm;top:200mm;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cover .stat{padding:4.5mm 4mm;border-left:1px solid var(--line)}
+.cover .stat:last-child{border-left:0}
+.cover .stat b{display:block;font-size:22pt;line-height:1.15;color:var(--p);font-weight:700}
+.cover .stat span{font-size:8.6pt;color:var(--muted)}
+.cover .meta{position:absolute;right:15mm;left:15mm;top:236mm;display:flex;justify-content:space-between;align-items:flex-end}
+.cover .meta .prep span{display:block;font-size:8pt;color:var(--muted);margin-bottom:2.5mm}
+.cover .meta .prep img{height:11mm}
+.cover .meta .doc{font-size:8.2pt;color:var(--muted);text-align:left;line-height:1.9}
+.cover .meta .doc b{color:var(--ink);font-weight:600}
+.cover .cbot{position:absolute;bottom:0;right:0;left:0;height:12mm;background:var(--pll);display:flex;align-items:center;justify-content:space-between;padding:0 15mm;font-size:7.6pt;color:var(--muted)}
+
+/* about */
+.about{display:grid;grid-template-columns:1.35fr 1fr;gap:7mm;align-items:start}
+.about p{margin-bottom:2.5mm;text-align:justify}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:3mm}
+.chip{font-size:8pt;background:var(--pl);color:var(--p);padding:2px 9px;border-radius:20px;font-weight:500}
+.aboutbox{background:var(--pll);border:1px solid var(--line);border-radius:4px;padding:5mm}
+.aboutbox img{height:9mm;margin-bottom:3mm}
+.aboutbox ul{list-style:none}
+.aboutbox li{padding:2mm 0;border-bottom:1px dashed var(--line);font-size:8.8pt;display:flex;gap:8px}
+.aboutbox li:last-child{border-bottom:0}
+.aboutbox li b{color:var(--p);min-width:22mm;font-weight:600}
+
+/* table */
+table.dl{width:100%;border-collapse:collapse;font-size:9pt}
+table.dl th{background:var(--p);color:#fff;font-weight:600;padding:2.6mm 3mm;text-align:right}
+table.dl td{padding:2mm 3mm;border-bottom:1px solid var(--line);vertical-align:middle}
+table.dl tr:nth-child(even) td{background:var(--pll)}
+table.dl td.q{font-weight:700;color:var(--p);text-align:center;width:20mm;font-size:11pt}
+table.dl th.q{text-align:center}
+table.dl td.k{color:var(--muted);font-size:8.3pt}
+table.dl tfoot td{background:var(--pl)!important;font-weight:700;color:var(--p);border-bottom:0}
+.sw{display:inline-block;width:8px;height:8px;border-radius:2px;margin-left:7px;transform:skewX(-20deg)}
+
+/* principles */
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm}
+.pr div{border:1px solid var(--line);border-top:3px solid var(--p);padding:2.6mm 3.5mm;border-radius:0 0 4px 4px}
+.pr div:nth-child(2){border-top-color:var(--pink)}.pr div:nth-child(3){border-top-color:var(--blue)}
+.pr div:nth-child(4){border-top-color:var(--green)}.pr div:nth-child(5){border-top-color:var(--orange)}.pr div:nth-child(6){border-top-color:var(--teal)}
+.pr b{display:block;color:var(--ink);font-size:9.4pt;font-weight:600;margin-bottom:1mm}
+.pr span{font-size:8.4pt;color:var(--muted);line-height:1.6;display:block}
+
+/* cycle */
+.cycle{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:2mm;position:relative}
+.cyc{position:relative;padding:0 2mm}
+.cyc .hd{height:15mm;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:9.6pt;clip-path:polygon(100% 0,8% 0,0 50%,8% 100%,100% 100%,92% 50%);padding:0 6mm;text-align:center;line-height:1.3}
+.cyc:first-child .hd{clip-path:polygon(100% 0,8% 0,0 50%,8% 100%,100% 100%)}
+.cyc .bd{padding:3mm 1mm 0;font-size:8.4pt;line-height:1.6}
+.cyc .bd .who{display:inline-block;font-size:7.4pt;font-weight:600;padding:0 6px;border-radius:3px;margin-bottom:1.5mm}
+.cyc ul{padding-right:3.5mm}
+.cyc li{margin-bottom:.8mm}
+.gate b{white-space:nowrap}
+.gate{display:flex;align-items:center;gap:6px;margin-top:4mm;background:var(--pll);border:1px dashed #c9c2e6;border-radius:4px;padding:2.5mm 4mm;font-size:8.6pt}
+.gate b{color:var(--p)}
+
+.kick{display:grid;grid-template-columns:repeat(5,1fr);gap:2.5mm;margin-top:1mm}
+.kick div{background:var(--pll);border-radius:4px;padding:2.8mm 3mm;font-size:8.3pt;line-height:1.55;position:relative}
+.kick div em{font-style:normal;font-weight:700;color:var(--pink);font-size:10pt;display:block;line-height:1.2}
+
+/* deliverable card */
+.dv{border:1px solid var(--line);border-radius:5px;overflow:hidden;margin-bottom:5mm;break-inside:avoid}
+.dv .dh{display:flex;align-items:center;gap:4mm;padding:3mm 4mm;background:var(--pll);border-bottom:1px solid var(--line)}
+.dv .dh .no{width:10mm;height:10mm;display:grid;place-items:center;background:var(--p);color:#fff;font-weight:700;font-size:11pt;transform:skewX(-12deg);flex:none}
+.dv .dh .no span{transform:skewX(12deg)}
+.dv .dh h4{font-size:12pt;color:var(--ink);font-weight:700;line-height:1.3}
+.dv .dh .sub{font-size:8.2pt;color:var(--muted)}
+.dv .dh .qty{margin-right:auto;text-align:center;background:#fff;border:1px solid var(--line);border-radius:4px;padding:1mm 4mm;line-height:1.25}
+.dv .dh .qty b{display:block;font-size:14pt;color:var(--p);font-weight:700}
+.dv .dh .qty span{font-size:7.4pt;color:var(--muted)}
+.dv .goal{padding:2.6mm 4mm 0;font-size:8.6pt;color:var(--txt)}
+.dv .goal b{color:var(--p)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:3mm 2mm 3.5mm}
+.step{padding:0 2.2mm;position:relative;border-left:1px solid var(--line)}
+.step:last-child{border-left:0}
+.step .sh{display:flex;align-items:center;gap:5px;margin-bottom:1.5mm}
+.step .sh i{font-style:normal;width:5.5mm;height:5.5mm;border-radius:50%;display:grid;place-items:center;font-size:7.6pt;font-weight:700;color:#fff;flex:none}
+.step .sh b{font-size:9pt;color:var(--ink);font-weight:600;line-height:1.3}
+.step p{font-size:8.1pt;line-height:1.58;color:var(--txt)}
+.step ul{padding-right:3.2mm;margin-top:1mm}
+.step li{font-size:7.9pt;line-height:1.55;color:var(--muted);margin-bottom:.6mm}
+.s1 i{background:var(--orange)}.s2 i{background:var(--indigo)}.s3 i{background:var(--green)}.s4 i{background:var(--p)}
+.dv .note{margin:0 4mm 3mm;font-size:8pt;background:#fff4f6;border-right:3px solid var(--pink);padding:1.8mm 3mm;color:var(--txt)}
+.dv .spec{display:flex;flex-wrap:wrap;gap:4px;padding:0 4mm 3.2mm}
+.dv .spec span{font-size:7.5pt;border:1px solid var(--line);border-radius:3px;padding:0 6px;color:var(--muted)}
+
+/* gantt */
+.gantt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:7.6pt}
+.gantt th,.gantt td{border:1px solid var(--line);height:6.6mm;text-align:center;padding:0}
+.gantt th{background:var(--p);color:#fff;font-weight:500;font-size:7.2pt}
+.gantt th.grp{background:var(--p2);font-size:7.4pt}
+.gantt td.lb{text-align:right;padding:0 2.5mm;font-weight:600;color:var(--ink);background:var(--pll);font-size:8pt;width:30mm}
+.gantt td.cnt{width:15mm;color:var(--muted);font-size:7.4pt;background:var(--pll)}
+.gantt td.bar{padding:1.3mm .6mm}
+.gantt .seg{display:flex;height:100%;border-radius:3px;overflow:hidden}
+.gantt .seg span{flex:1}
+.gantt .fin{height:100%;border-radius:3px;background:var(--pink);color:#fff;font-weight:600;display:grid;place-items:center;font-size:7.4pt}
+.legend{display:flex;flex-wrap:wrap;gap:5mm;margin-top:3mm;font-size:8pt;color:var(--txt)}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:12px;height:8px;border-radius:2px;display:inline-block}
+
+/* two col */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.list{list-style:none}
+.list li{position:relative;padding:1.2mm 5mm 1.2mm 0;border-bottom:1px dashed var(--line);font-size:8.7pt}
+.list li:last-child{border-bottom:0}
+.list li:before{content:"";position:absolute;right:0;top:3.6mm;width:7px;height:7px;background:var(--p);transform:skewX(-20deg)}
+.list li b{color:var(--ink);font-weight:600}
+
+.flow{display:flex;align-items:stretch;gap:0;margin:1mm 0 4mm}
+.flow div{flex:1;text-align:center;font-size:8.2pt;padding:2.4mm 1mm;background:var(--pl);color:var(--p);font-weight:600;position:relative;clip-path:polygon(100% 0,10% 0,0 50%,10% 100%,100% 100%,90% 50%);line-height:1.35}
+.flow div:first-child{clip-path:polygon(100% 0,10% 0,0 50%,10% 100%,100% 100%)}
+.flow div:nth-child(even){background:#dcd6f0}
+.flow div:last-child{background:var(--p);color:#fff}
+
+table.qa{width:100%;border-collapse:collapse;font-size:8.4pt}
+table.qa th{background:var(--pl);color:var(--p);font-weight:600;text-align:right;padding:2mm 3mm;border-bottom:2px solid var(--p)}
+table.qa td{padding:2mm 3mm;border-bottom:1px solid var(--line);vertical-align:top}
+table.qa td:first-child{font-weight:600;color:var(--ink);width:30mm}
+table.qa td.lv{color:var(--muted);width:34mm;font-size:7.9pt}
+
+table.risk td:first-child{width:36mm}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}
+.team div{border:1px solid var(--line);border-radius:4px;padding:2.6mm 3mm;font-size:7.9pt;color:var(--muted);line-height:1.5}
+.team div b{display:block;color:var(--p);font-size:8.8pt;font-weight:600;margin-bottom:.6mm}
+
+.closing{margin-top:8mm;background:var(--p);color:#fff;border-radius:5px;padding:6mm 7mm;display:flex;align-items:center;justify-content:space-between;gap:8mm;position:relative;overflow:hidden}
+.closing p{font-size:9.6pt;line-height:1.8;color:#ebe8f8;max-width:120mm}
+.closing p b{color:#fff;font-size:11.5pt;display:block;margin-bottom:1mm}
+.closing img{height:10mm;flex:none}
+.closing .cb{position:absolute;left:0;bottom:0;display:flex}
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 : COVER ============ -->
+<section class="page cover">
+  <div class="top">
+    <img class="etec" src="assets/etec_logo.png" alt="هيئة تقويم التعليم والتدريب">
+    <img class="acad" src="assets/academy_logo.png" alt="الأكاديمية الوطنية للتقويم والقياس والاعتماد">
+  </div>
+  <div class="band">
+    <svg class="pat" viewBox="0 0 120 170" preserveAspectRatio="xMidYMid slice">
+      <g fill="#ffffff">
+        <polygon points="20,10 48,10 36,34 8,34" opacity=".07"/>
+        <polygon points="52,10 80,10 68,34 40,34" opacity=".12"/>
+        <polygon points="36,40 64,40 52,64 24,64" opacity=".16"/>
+        <polygon points="68,40 96,40 84,64 56,64" opacity=".06"/>
+        <polygon points="20,70 48,70 36,94 8,94" opacity=".10"/>
+        <polygon points="52,70 80,70 68,94 40,94" opacity=".20"/>
+        <polygon points="84,70 112,70 100,94 72,94" opacity=".05"/>
+        <polygon points="36,100 64,100 52,124 24,124" opacity=".08"/>
+        <polygon points="68,100 96,100 84,124 56,124" opacity=".14"/>
+        <polygon points="20,130 48,130 36,154 8,154" opacity=".05"/>
+        <polygon points="52,130 80,130 68,154 40,154" opacity=".09"/>
+      </g>
+      <polygon points="52,70 80,70 68,94 40,94" fill="#ff7186" opacity=".9"/>
+      <polygon points="36,40 64,40 52,64 24,64" fill="#70b8ff" opacity=".55"/>
+    </svg>
+    <div class="bandtxt">
+      <div class="kicker"><i></i>وثيقة فنية مقدمة إلى الأكاديمية الوطنية للتقويم والقياس والاعتماد</div>
+      <h1>منهجية تنفيذ<br>وإنجاز المخرجات<br>التدريبية المساندة</h1>
+      <div class="sub">الإطار المنهجي ومراحل العمل وضوابط الجودة والخطة الزمنية لتطوير العناصر التدريبية الرقمية المساندة للبرامج التدريبية في مجالات التقويم والاعتماد.</div>
+    </div>
+    <div class="bars">
+      <div style="width:132mm;background:var(--p3)"></div>
+      <div style="width:92mm;background:var(--pink)"></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>132</b><span>عنصراً تدريبياً مسانداً</span></div>
+    <div class="stat"><b>5</b><span>أنواع من المخرجات</span></div>
+    <div class="stat"><b>8</b><span>مجالات تدريبية متخصصة</span></div>
+    <div class="stat"><b>7</b><span>دفعات إنتاج منتظمة</span></div>
+  </div>
+  <div class="meta">
+    <div class="prep"><span>إعداد وتنفيذ</span><img src="assets/osarh_logo.png" alt="عصارة"></div>
+    <div class="doc">نوع الوثيقة: <b>منهجية تنفيذ</b><br>الإصدار: <b>1.0</b><br>التاريخ: <b>نوفمبر 2026م</b></div>
+  </div>
+  <div class="cbot"><span>وثيقة مخصصة للأكاديمية الوطنية للتقويم والقياس والاعتماد — يُراعى عدم تداولها خارج نطاق المشروع</span><span class="ltr">www.osarh.com</span></div>
+</section>
+
+<!-- ============ PAGE 2 : ABOUT + SCOPE ============ -->
+<section class="page">
+  <div class="hdr"><div class="sec"><i></i>نبذة ونطاق العمل</div><div class="logos"><img class="osa" src="assets/osarh_logo.png"><span class="sep"></span><img src="assets/academy_logo.png"></div></div>
+  <div class="inner">
+    <h2 class="t">من نحن</h2>
+    <div class="about">
+      <div>
+        <p><b style="color:var(--p)">عصارة (OSARH)</b> شركة سعودية متخصصة في تقنيات التعليم الإلكتروني وصناعة المحتوى التدريبي الرقمي. نعمل مع الجهات الحكومية والخاصة على تحويل المعرفة المتخصصة إلى تجارب تعلّم واضحة ومؤثرة وقابلة للقياس، تجمع بين الدقة العلمية وجودة التصميم وسهولة الاستخدام.</p>
+        <p>يضم فريقنا خبراء في التصميم التعليمي، وإعداد المادة العلمية، والتدقيق اللغوي، والتصميم البصري، والإنتاج المرئي والرسوم المتحركة، وتطوير حلول التعلم الإلكتروني المتوافقة مع المعايير المعتمدة؛ ونعمل وفق منهجية مرحلية تقوم على الاعتماد المسبق والمراجعة المزدوجة قبل أي تسليم.</p>
+        <div class="chips">
+          <span class="chip">تصميم الحقائب التدريبية</span><span class="chip">المحتوى التفاعلي</span><span class="chip">الإنفوجرافيك التعليمي</span>
+          <span class="chip">الإنتاج المرئي والرسوم المتحركة</span><span class="chip">الحالات الدراسية والمحاكاة</span><span class="chip">منصات إدارة التعلم</span>
+        </div>
+      </div>
+      <div class="aboutbox">
+        <img src="assets/osarh_logo.png" alt="عصارة">
+        <ul>
+          <li><b>رسالتنا</b><span>رحلة تعلّم إلكتروني لا تُنسى، بمحتوى دقيق وتجربة سلسة.</span></li>
+          <li><b>منهجنا</b><span>تصميم يبدأ من الاحتياج التدريبي وينتهي بأثر قابل للقياس.</span></li>
+          <li><b>التزامنا</b><span>الهوية البصرية للجهة، والدقة العلمية، والانضباط الزمني.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sp"></div>
+    <h2 class="t">نطاق المشروع والمخرجات المطلوبة</h2>
+    <p class="lead">يشمل المشروع تطوير (132) عنصراً تدريبياً رقمياً مسانداً للبرامج التدريبية للأكاديمية، موزعة على خمسة أنواع من المخرجات، يُغطي بعضها ثمانية مجالات تدريبية متخصصة في التقويم والاعتماد.</p>
+    <table class="dl">
+      <thead><tr><th style="width:8mm">#</th><th>المخرج التدريبي</th><th>الصيغ / الملاحظات</th><th class="q">الكمية</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><span class="sw" style="background:var(--pink)"></span>المنشورات التعريفية التفاعلية</td><td class="k">PDF تفاعلي بمقاس A4، قابل للطباعة والعرض الرقمي</td><td class="q">4</td></tr>
+        <tr><td>2</td><td><span class="sw" style="background:var(--blue)"></span>الإنفوجرافيك التعليمي</td><td class="k">ثابت / متحرك / تفاعلي</td><td class="q">40</td></tr>
+        <tr><td>3</td><td><span class="sw" style="background:var(--green)"></span>الفيديوهات التدريبية</td><td class="k">رسوم متحركة (2D/3D) / تصوير حي، بدقة Full HD</td><td class="q">40</td></tr>
+        <tr><td>4</td><td><span class="sw" style="background:var(--orange)"></span>الحالات الدراسية ونماذج المحاكاة</td><td class="k">8 مجالات تدريبية، بواقع 3 حالات لكل مجال</td><td class="q">24</td></tr>
+        <tr><td>5</td><td><span class="sw" style="background:var(--p)"></span>نماذج تقارير المراجعة التفاعلية</td><td class="k">8 مجالات، تقرير مقابل لكل حالة دراسية</td><td class="q">24</td></tr>
+      </tbody>
+      <tfoot><tr><td></td><td colspan="2">إجمالي العناصر التدريبية المساندة</td><td class="q">132</td></tr></tfoot>
+    </table>
+
+    <div class="sp"></div>
+    <h2 class="t">المبادئ الحاكمة للمنهجية</h2>
+    <div class="pr">
+      <div><b>الاعتماد المرحلي</b><span>لا يُنتقل إلى مرحلة لاحقة إلا بعد اعتماد الأكاديمية لمخرجات المرحلة السابقة.</span></div>
+      <div><b>النموذج الأولي أولاً</b><span>عينة معتمدة لكل نوع من المخرجات قبل البدء في الإنتاج الكمي.</span></div>
+      <div><b>الدقة العلمية</b><span>مراجعة المحتوى من خبير متخصص في التقويم والاعتماد قبل التصميم وبعده.</span></div>
+      <div><b>الالتزام بالهوية</b><span>تطبيق دليل الهوية البصرية للهيئة والأكاديمية في جميع المخرجات.</span></div>
+      <div><b>الإنتاج على دفعات</b><span>سبع دفعات متساوية تمنع التكدس وتتيح التصحيح المبكر.</span></div>
+      <div><b>التوافق التقني</b><span>مخرجات متوافقة مع معايير التعلم الإلكتروني (SCORM / xAPI).</span></div>
+    </div>
+  </div>
+  <div class="ftr"><span>منهجية تنفيذ وإنجاز المخرجات التدريبية المساندة</span><span class="pg"><b><span>2</span></b></span></div>
+</section>
+
+<!-- ============ PAGE 3 : FRAMEWORK + POSTS ============ -->
+<section class="page">
+  <div class="hdr"><div class="sec"><i></i>الإطار العام للتنفيذ</div><div class="logos"><img class="osa" src="assets/osarh_logo.png"><span class="sep"></span><img src="assets/academy_logo.png"></div></div>
+  <div class="inner">
+    <h2 class="t">الإطار العام للتنفيذ</h2>
+    <p class="lead">تمر جميع المخرجات بدورة عمل موحدة من أربع مراحل، تفصل بينها بوابات اعتماد واضحة، بما يضمن وضوح الأدوار وإمكانية التتبع وجودة المخرج النهائي.</p>
+
+    <div class="cycle">
+      <div class="cyc"><div class="hd" style="background:var(--orange)">1. التخطيط والتحليل</div>
+        <div class="bd"><span class="who" style="background:#fdeedd;color:#b86a1f">عصارة + الأكاديمية</span>
+          <ul><li>تحليل المادة العلمية والاحتياج.</li><li>إعداد البطاقة التعريفية والمسودة أو السيناريو.</li><li>الاعتماد المبدئي للتصور.</li></ul></div></div>
+      <div class="cyc"><div class="hd" style="background:var(--indigo)">2. الإنتاج والتطوير</div>
+        <div class="bd"><span class="who" style="background:#e3e9f6;color:var(--indigo)">عصارة</span>
+          <ul><li>التصميم والإنتاج وفق الهوية البصرية.</li><li>بناء التفاعل والحركة والصوت.</li><li>تطبيق المواصفات الفنية.</li></ul></div></div>
+      <div class="cyc"><div class="hd" style="background:var(--green)">3. المراجعة وضبط الجودة</div>
+        <div class="bd"><span class="who" style="background:#e2f3e4;color:#2f7c3a">عصارة (داخلياً)</span>
+          <ul><li>مراجعة علمية ولغوية وفنية مزدوجة.</li><li>الفحص التقني والتوافق.</li><li>قائمة تحقق الجودة لكل عنصر.</li></ul></div></div>
+      <div class="cyc"><div class="hd" style="background:var(--p)">4. الاعتماد والتسليم</div>
+        <div class="bd"><span class="who" style="background:var(--pl);color:var(--p)">الأكاديمية</span>
+          <ul><li>مراجعة الأكاديمية وإبداء الملاحظات.</li><li>معالجة الملاحظات وإعادة التقديم.</li><li>الاعتماد النهائي وتسليم الملفات.</li></ul></div></div>
+    </div>
+    <div class="gate"><b>بوابات الاعتماد:</b> اعتماد التصور (المسودة / السيناريو / لوحة القصة) قبل الإنتاج، ثم اعتماد المخرج النهائي قبل التسليم؛ وتُوثَّق جميع الملاحظات في سجل موحد يُتابع حالة كل عنصر حتى إغلاقه.</div>
+
+    <div class="sp"></div>
+    <h3 class="st">مرحلة الإطلاق والتهيئة (بداية الدفعة الأولى)</h3>
+    <div class="kick">
+      <div><em>01</em>اجتماع انطلاق المشروع وتحديد نقاط الاتصال لدى الطرفين.</div>
+      <div><em>02</em>استلام المادة العلمية والأدلة والقوالب الرسمية المعتمدة.</div>
+      <div><em>03</em>اعتماد خطة المشروع وتوزيع المخرجات على الدفعات.</div>
+      <div><em>04</em>اعتماد القوالب البصرية وفق هوية الهيئة والأكاديمية.</div>
+      <div><em>05</em>إنتاج نموذج أولي لكل نوع من المخرجات واعتماده.</div>
+    </div>
+
+    <div class="sp"></div>
+    <h2 class="t">منهجية العمل التفصيلية لكل مخرج</h2>
+    <div class="dv">
+      <div class="dh"><div class="no"><span>1</span></div><div><h4>المنشورات التعريفية التفاعلية</h4><div class="sub">مرجع تفاعلي يعرّف بالأكاديمية ومجالاتها التدريبية ويرافق البرامج</div></div><div class="qty"><b>4</b><span>منشورات</span></div></div>
+      <div class="steps">
+        <div class="step s1"><div class="sh"><i>1</i><b>إعداد المسودة</b></div><p>صياغة مسودة نصية مبسطة ومباشرة للمنشور.</p><ul><li>تعريف بالأكاديمية والمجال التدريبي.</li><li>مراجعة الخبير الفني لدقة المصطلحات واعتمادها مبدئياً.</li></ul></div>
+        <div class="step s2"><div class="sh"><i>2</i><b>التصميم التفاعلي</b></div><p>تصميم بمقاس A4 مع التطبيق الصارم للهوية البصرية (4 ألوان كحد أقصى).</p><ul><li>روابط داخلية، أزرار انتقال، إشارات مرجعية.</li><li>تصدير بصيغة PDF تفاعلي.</li></ul></div>
+        <div class="step s3"><div class="sh"><i>3</i><b>ضبط الجودة</b></div><p>ضبط دقة العرض للطباعة والرقمي مع فحص تقني شامل.</p><ul><li>300 dpi للطباعة، 72–150 dpi للعرض الرقمي.</li><li>دعم كامل للعربية واتجاه (RTL) وفحص الروابط.</li></ul></div>
+        <div class="step s4"><div class="sh"><i>4</i><b>الاعتماد النهائي</b></div><p>اعتماد الأكاديمية وتسليم المخرج كمرجع تفاعلي مساند للبرامج التدريبية.</p><ul><li>تسليم النسخة النهائية والملفات المصدرية.</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="ftr"><span>منهجية تنفيذ وإنجاز المخرجات التدريبية المساندة</span><span class="pg"><b><span>3</span></b></span></div>
+</section>
+
+<!-- ============ PAGE 4 : INFOGRAPHICS + VIDEOS ============ -->
+<section class="page">
+  <div class="hdr"><div class="sec"><i></i>منهجية العمل التفصيلية</div><div class="logos"><img class="osa" src="assets/osarh_logo.png"><span class="sep"></span><img src="assets/academy_logo.png"></div></div>
+  <div class="inner">
+    <div class="dv">
+      <div class="dh"><div class="no"><span>2</span></div><div><h4>الإنفوجرافيك التعليمي</h4><div class="sub">تبسيط بصري للمفاهيم والمعايير والإجراءات (ثابت / متحرك / تفاعلي)</div></div><div class="qty"><b>40</b><span>إنفوجرافيك</span></div></div>
+      <div class="steps">
+        <div class="step s1"><div class="sh"><i>1</i><b>التحليل والتصور</b></div><p>إعداد تصور مبدئي (Storyboard) ومراجعته علمياً، ثم أخذ الموافقة المبدئية.</p><ul><li>تحليل المحتوى وتحديد الأفكار والمعايير التي تحتاج تبسيطاً بصرياً.</li><li>تصور أولي يوضح تسلسل المعلومات قبل التصميم.</li></ul></div>
+        <div class="step s2"><div class="sh"><i>2</i><b>التنفيذ البصري</b></div><p>تصميم المخططات بحد أقصى (4) ألوان للحفاظ على الهوية.</p><ul><li>الاعتماد على الرموز والمخططات وتجنب ازدحام الشاشة.</li><li>إضافة الحركة والتفاعل للنسخ المتحركة والتفاعلية.</li></ul></div>
+        <div class="step s3"><div class="sh"><i>3</i><b>المراجعة المزدوجة</b></div><p>فحص داخلي مزدوج (فني ولغوي) لسلامة العرض وسهولة قراءة البيانات.</p><ul><li>صيغ تفاعلية متوافقة مع معايير التعلم الإلكتروني.</li><li>خلو التصميم من الأخطاء اللغوية والفنية.</li></ul></div>
+        <div class="step s4"><div class="sh"><i>4</i><b>الاعتماد النهائي</b></div><p>اعتماد الأكاديمية للمطابقة، وتسليم الإنفوجرافيك كداعم بصري متكامل للحقائب التدريبية.</p><ul><li>تسليم بالصيغ المتفق عليها مع الملفات المصدرية.</li></ul></div>
+      </div>
+      <div class="spec"><span>PNG / PDF للثابت</span><span>MP4 للمتحرك</span><span>HTML5 للتفاعلي</span><span>4 ألوان كحد أقصى</span></div>
+    </div>
+
+    <div class="dv">
+      <div class="dh"><div class="no"><span>3</span></div><div><h4>الفيديوهات التدريبية</h4><div class="sub">فيديوهات تحاكي الواقع المهني بالرسوم المتحركة أو التصوير الحي</div></div><div class="qty"><b>40</b><span>فيديو</span></div></div>
+      <div class="steps">
+        <div class="step s1"><div class="sh"><i>1</i><b>السيناريو والقصة</b></div><p>كتابة السيناريو ورسم لوحة القصة، ومراجعتها داخلياً ثم إرسالها للاعتماد.</p><ul><li>إعداد بطاقة تعريفية لكل فيديو وكتابة السيناريو الكامل.</li><li>لوحة القصة المصورة (Storyboard) واعتمادها مبكراً.</li></ul></div>
+        <div class="step s2"><div class="sh"><i>2</i><b>المونتاج والإخراج</b></div><p>التصوير أو التحريك وتسجيل التعليق الصوتي ودمج المؤثرات والترجمة النصية.</p><ul><li>تصوير حي أو رسوم متحركة (2D/3D).</li><li>تعليق صوتي احترافي بأصوات مؤدين سعوديين.</li><li>مؤثرات بصرية وصوتية وترجمة نصية مدمجة.</li></ul></div>
+        <div class="step s3"><div class="sh"><i>3</i><b>التوافق التقني</b></div><p>فحص الجودة الفنية واختبار التوافق التقني لدعم تتبع أداء المتدرب عبر المنصة.</p><ul><li>دقة لا تقل عن Full HD (1080p).</li><li>اختبار التوافق مع معايير (SCORM / xAPI).</li></ul></div>
+        <div class="step s4"><div class="sh"><i>4</i><b>الاعتماد النهائي</b></div><p>الاعتماد النهائي من الأكاديمية لتأكيد المطابقة، وتسليم الفيديو كأداة تحاكي الواقع المهني.</p><ul><li>تسليم النسخة النهائية وملف الترجمة والملفات المصدرية.</li></ul></div>
+      </div>
+      <div class="note"><b>عينات أولية:</b> تُرسل عينات أولية لكل نمط إنتاج (رسوم متحركة / تصوير حي) للاعتماد قبل البدء في الإنتاج الكامل، لضمان توحيد الأسلوب البصري والصوتي في جميع الفيديوهات.</div>
+    </div>
+
+    <div class="dv" style="margin-bottom:0">
+      <div class="dh" style="background:#fff"><div><h4 style="font-size:10.5pt;color:var(--p)">ما الذي تحصل عليه الأكاديمية في كل مرحلة؟</h4></div></div>
+      <div class="steps" style="padding-top:2.5mm">
+        <div class="step s1"><div class="sh"><i>1</i><b>للاعتماد المبدئي</b></div><p>المسودة النصية، أو التصور الأولي، أو السيناريو ولوحة القصة.</p></div>
+        <div class="step s2"><div class="sh"><i>2</i><b>للاطلاع</b></div><p>تقرير تقدم الدفعة وحالة كل عنصر في سجل المتابعة.</p></div>
+        <div class="step s3"><div class="sh"><i>3</i><b>للمراجعة</b></div><p>النسخة الأولى من المخرج بعد اجتيازه المراجعة الداخلية وقائمة التحقق.</p></div>
+        <div class="step s4"><div class="sh"><i>4</i><b>للاعتماد النهائي</b></div><p>النسخة النهائية بعد معالجة الملاحظات، مع الملفات المصدرية.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="ftr"><span>منهجية تنفيذ وإنجاز المخرجات التدريبية المساندة</span><span class="pg"><b><span>4</span></b></span></div>
+</section>
+
+<!-- ============ PAGE 5 : CASES + REPORTS ============ -->
+<section class="page">
+  <div class="hdr"><div class="sec"><i></i>منهجية العمل التفصيلية</div><div class="logos"><img class="osa" src="assets/osarh_logo.png"><span class="sep"></span><img src="assets/academy_logo.png"></div></div>
+  <div class="inner">
+    <div class="dv">
+      <div class="dh"><div class="no"><span>4</span></div><div><h4>الحالات الدراسية ونماذج المحاكاة (إعداد المادة العلمية)</h4><div class="sub">حالات تطبيقية مستمدة من واقع عمل التقويم والاعتماد في 8 مجالات — بواقع 3 حالات لكل مجال</div></div><div class="qty"><b>24</b><span>حالة</span></div></div>
+      <div class="steps">
+        <div class="step s1"><div class="sh"><i>1</i><b>تحليل الاحتياج</b></div><p>دراسة الفجوة المهارية للفئة المستهدفة، وتحديد الأهداف السلوكية والمعرفية بما يتوافق مع التوجهات الاستراتيجية واحتياجات بيئة العمل.</p><ul><li>ورش عمل مع المعنيين.</li><li>تحليل استبانات قياس الأداء.</li><li>مصفوفة الجدارات والأهداف التفصيلية لكل مجال.</li></ul></div>
+        <div class="step s2"><div class="sh"><i>2</i><b>التصميم والبناء</b></div><p>هيكلة المحتوى العلمي في مسارات تطبيقية تركز على حالات المحاكاة لضمان نقل أثر التعلم.</p><ul><li>مكونات الحقيبة: دليل المدرب، دليل المتدرب، العرض التقديمي.</li><li>بناء الأنشطة والحالات الدراسية.</li><li>أدوات القياس القبلي والبعدي.</li></ul></div>
+        <div class="step s3"><div class="sh"><i>3</i><b>التحكيم العلمي والمراجعة</b></div><p>فحص المخرجات الأولية من مقيمين مختصين للتأكد من الرصانة العلمية والتسلسل المنطقي وخلوها من الفجوات.</p><ul><li>مراجعة علمية وتربوية وفق المعايير المعتمدة.</li><li>التدرج في الصعوبة وتوزيع الوقت الإرشادي لكل نشاط.</li><li>عكس توصيات لجان التحكيم فوراً.</li></ul></div>
+        <div class="step s4"><div class="sh"><i>4</i><b>الاعتماد النهائي</b></div><p>حوكمة المخرجات النهائية لتصبح جاهزة للإطلاق والتنفيذ الحضوري أو الرقمي.</p><ul><li>المطابقة النهائية مع متطلبات المشروع والمعايير ذات الصلة.</li><li>اعتماد الأكاديمية أو الإدارة المختصة.</li><li>تسليم الملفات المصدرية القابلة للتحرير.</li></ul></div>
+      </div>
+    </div>
+
+    <div class="dv">
+      <div class="dh"><div class="no"><span>5</span></div><div><h4>نماذج تقارير المراجعة التفاعلية</h4><div class="sub">تقرير مراجعة مقابل لكل حالة دراسية، مبني على القالب الرسمي للهيئة — 8 مجالات</div></div><div class="qty"><b>24</b><span>نموذج</span></div></div>
+      <div class="steps">
+        <div class="step s1"><div class="sh"><i>1</i><b>التوحيد المعياري</b></div><p>اعتماد قالب تقرير المراجعة الرسمي للهيئة وتعبئته وفق نتائج الحالة الدراسية المقابلة.</p><ul><li>نقاط القوة والأدلة الداعمة.</li><li>التوصيات والقرار النهائي بما يحاكي الواقع.</li></ul></div>
+        <div class="step s2"><div class="sh"><i>2</i><b>الرقمنة التفاعلية</b></div><p>تحويل النموذج إلى صيغة تفاعلية قابلة للطباعة والتعبئة الرقمية.</p><ul><li>حقول إدخال منظمة وقوائم اختيار.</li><li>تفعيل خصائص حفظ التقدم والتصدير.</li></ul></div>
+        <div class="step s3"><div class="sh"><i>3</i><b>ضبط الجودة</b></div><p>فحص الاتساق المنطقي بين التقرير والحالة المقابلة، واختبار حقول الإدخال.</p><ul><li>خلو الحقول التفاعلية من الأخطاء البرمجية.</li><li>التوافق مع بنية النموذج الرسمي ومصطلحاته.</li></ul></div>
+        <div class="step s4"><div class="sh"><i>4</i><b>الاعتماد النهائي</b></div><p>الاعتماد النهائي لتأكيد وضوح المنهجية، والتسليم كأداة تختم دورة التدريب العملي بكفاءة.</p></div>
+      </div>
+    </div>
+
+    <h3 class="st">الترابط بين الحالة الدراسية وتقرير المراجعة</h3>
+    <div class="flow">
+      <div>الحالة الدراسية<br>(سيناريو واقعي)</div>
+      <div>تحليل المتدرب<br>للأدلة والشواهد</div>
+      <div>تعبئة تقرير<br>المراجعة التفاعلي</div>
+      <div>مقارنة بالنموذج<br>المرجعي المعتمد</div>
+      <div>تغذية راجعة<br>وقياس الأثر</div>
+    </div>
+    <p style="font-size:8.6pt;color:var(--muted)">صُممت الحالات الدراسية والتقارير كمنظومة واحدة: تُبنى كل حالة مع تقرير مراجعة مقابل ونموذج إجابة مرجعي، بحيث يمارس المتدرب دورة المراجعة كاملة كما تجري في الواقع المهني، ويتمكن المدرب من تقييم الأداء بمعايير موحدة.</p>
+  </div>
+  <div class="ftr"><span>منهجية تنفيذ وإنجاز المخرجات التدريبية المساندة</span><span class="pg"><b><span>5</span></b></span></div>
+</section>
+
+<!-- ============ PAGE 6 : TIMELINE + GOVERNANCE ============ -->
+<section class="page">
+  <div class="hdr"><div class="sec"><i></i>الخطة الزمنية والحوكمة</div><div class="logos"><img class="osa" src="assets/osarh_logo.png"><span class="sep"></span><img src="assets/academy_logo.png"></div></div>
+  <div class="inner">
+    <h2 class="t">الانضباط الزمني وتدفق الأعمال</h2>
+    <p class="lead">لتفادي تحدي كثرة العناصر (132 مخرجاً) وضغط التسليم في نهاية المشروع، وُزعت دورة الإنتاج على <b style="color:var(--p)">7 دفعات متساوية</b> (نحو 19 عنصراً لكل دفعة)، تستغرق كل منها قرابة شهرين، وتُختتم بورشة مراجعة تراكمية لتقييم الجودة وتصحيح أي انحراف مبكراً، تليها مرحلة ختامية للدمج والمراجعة الشاملة والتسليم النهائي.</p>
+
+    <table class="gantt">
+      <thead>
+        <tr><th rowspan="2" style="width:30mm;background:var(--p)">مسار العمل</th><th rowspan="2" style="width:15mm">العناصر</th>
+          <th class="grp" colspan="2">ش 1–2</th><th class="grp" colspan="2">ش 3–4</th><th class="grp" colspan="2">ش 5–6</th><th class="grp" colspan="2">ش 7–8</th><th class="grp" colspan="2">ش 9–10</th><th class="grp" colspan="2">ش 11–12</th><th class="grp" colspan="2">ش 13–14</th><th class="grp" colspan="5">ش 15–19</th></tr>
+        <tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th></tr>
+      </thead>
+      <tbody id="gb"></tbody>
+    </table>
+    <div class="legend">
+      <span><i style="background:var(--orange)"></i>التخطيط والاعتماد المبدئي (بداية الدفعة)</span>
+      <span><i style="background:var(--indigo)"></i>الإنتاج والتطوير الفني (منتصف الدفعة)</span>
+      <span><i style="background:var(--green)"></i>المراجعة والامتثال (نهاية الدفعة)</span>
+      <span><i style="background:var(--pink)"></i>المرحلة الختامية: الدمج والمراجعة الشاملة والتسليم</span>
+    </div>
+    <p style="font-size:7.9pt;color:var(--muted);margin-top:2mm">* تُحتسب المدد من تاريخ إشعار البدء، ويُعتمد التوزيع التفصيلي للعناصر على الدفعات في خطة المشروع المعتمدة بحسب أولويات الأكاديمية.</p>
+
+    <div class="sp"></div>
+    <div class="g2">
+      <div>
+        <h3 class="st">الحوكمة والتواصل</h3>
+        <ul class="list">
+          <li><b>مدير مشروع مخصص</b> من عصارة كنقطة اتصال موحدة مع الأكاديمية.</li>
+          <li><b>اجتماعات متابعة دورية</b> (كل أسبوعين) لاستعراض التقدم والمعوقات.</li>
+          <li><b>تقرير إنجاز شهري</b> يوضح حالة كل عنصر ونسب الإنجاز.</li>
+          <li><b>ورشة مراجعة</b> في نهاية كل دفعة لتقييم الجودة واستخلاص الدروس.</li>
+          <li><b>سجل ملاحظات موحد</b> لتتبع الملاحظات والتعديلات وحالات الاعتماد.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="st">دورة معالجة الملاحظات</h3>
+        <div class="flow" style="margin-top:2mm">
+          <div>تقديم<br>المخرج</div><div>ملاحظات<br>الأكاديمية</div><div>معالجة<br>الملاحظات</div><div>الاعتماد<br>النهائي</div>
+        </div>
+        <p style="font-size:8.5pt">تُجمع الملاحظات في نموذج موحد لكل عنصر، وتُعالج ويُعاد تقديم المخرج مع بيان بما تم تعديله، ولا يُعد العنصر منجزاً إلا بعد اعتماده النهائي من الأكاديمية. ونقترح الاتفاق في بداية المشروع على مدد زمنية محددة للمراجعة والاعتماد لكل دفعة، بما يحافظ على انتظام الخطة الزمنية.</p>
+      </div>
+    </div>
+    <div class="sp"></div>
+    <h3 class="st">فريق العمل</h3>
+    <div class="team">
+      <div><b>مدير المشروع</b>التخطيط والمتابعة والتواصل مع الأكاديمية.</div>
+      <div><b>خبير التقويم والاعتماد</b>الإشراف العلمي ومراجعة المحتوى.</div>
+      <div><b>المصمم التعليمي</b>هيكلة المحتوى والأنشطة وأدوات القياس.</div>
+      <div><b>المدقق اللغوي</b>سلامة النصوص والسيناريوهات.</div>
+      <div><b>فريق التصميم البصري</b>المنشورات والإنفوجرافيك والقوالب.</div>
+      <div><b>فريق الإنتاج المرئي</b>الإخراج والتصوير والتحريك والتعليق الصوتي.</div>
+      <div><b>مطور التعلم الإلكتروني</b>التفاعل والتوافق التقني (SCORM / xAPI).</div>
+      <div><b>مسؤول ضبط الجودة</b>قوائم التحقق والفحص قبل التسليم.</div>
+    </div>
+
+  </div>
+  <div class="ftr"><span>منهجية تنفيذ وإنجاز المخرجات التدريبية المساندة</span><span class="pg"><b><span>6</span></b></span></div>
+</section>
+
+<!-- ============ PAGE 7 : QUALITY + RISKS + TEAM ============ -->
+<section class="page">
+  <div class="hdr"><div class="sec"><i></i>الجودة وإدارة المخاطر</div><div class="logos"><img class="osa" src="assets/osarh_logo.png"><span class="sep"></span><img src="assets/academy_logo.png"></div></div>
+  <div class="inner">
+    <h2 class="t">معايير ضبط الجودة</h2>
+    <p class="lead">يخضع كل عنصر لقائمة تحقق موحدة قبل تقديمه للأكاديمية، تغطي الجوانب العلمية واللغوية والبصرية والتقنية.</p>
+    <table class="qa">
+      <thead><tr><th>المحور</th><th>معيار القبول</th><th>المسؤول عن التحقق</th></tr></thead>
+      <tbody>
+        <tr><td>الدقة العلمية</td><td>سلامة المفاهيم والمصطلحات وتوافقها مع معايير وأدلة التقويم والاعتماد المعتمدة.</td><td class="lv">خبير المحتوى / المحكّم العلمي</td></tr>
+        <tr><td>السلامة اللغوية</td><td>خلو النصوص والتعليق الصوتي والترجمة النصية من الأخطاء اللغوية والإملائية.</td><td class="lv">المدقق اللغوي</td></tr>
+        <tr><td>الهوية البصرية</td><td>الالتزام بدليل الهوية (الألوان، الخطوط، الشعارات، المساحات) و4 ألوان كحد أقصى.</td><td class="lv">قائد التصميم</td></tr>
+        <tr><td>المواصفات الفنية</td><td>Full HD للفيديو، 300 dpi للطباعة، صيغ PDF / HTML5 / MP4، وتوافق SCORM / xAPI.</td><td class="lv">مطور التعلم الإلكتروني</td></tr>
+        <tr><td>التفاعل وسهولة الاستخدام</td><td>عمل جميع الروابط والأزرار والحقول، ودعم العربية واتجاه RTL، ووضوح التنقل.</td><td class="lv">مسؤول ضبط الجودة</td></tr>
+        <tr><td>إمكانية الوصول</td><td>ترجمة نصية للفيديوهات، وتباين لوني كافٍ، وأحجام خطوط مقروءة على الشاشات المختلفة.</td><td class="lv">مسؤول ضبط الجودة</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sp"></div>
+    <h2 class="t">إدارة المخاطر</h2>
+    <table class="qa risk">
+      <thead><tr><th>الخطر المحتمل</th><th>الإجراء الوقائي / المعالجة</th></tr></thead>
+      <tbody>
+        <tr><td>تأخر الاعتمادات</td><td>جدولة مواعيد المراجعة مسبقاً لكل دفعة، والعمل بالتوازي على العناصر المعتمدة دون انتظار بقية الدفعة.</td></tr>
+        <tr><td>تغير المتطلبات</td><td>اعتماد البطاقات التعريفية والسيناريوهات قبل الإنتاج، وتوثيق أي تغيير في سجل الملاحظات وأثره على الخطة.</td></tr>
+        <tr><td>تكدس المخرجات</td><td>الإنتاج على 7 دفعات متساوية، مع ورش مراجعة تراكمية في نهاية كل دفعة.</td></tr>
+        <tr><td>تباين جودة المخرجات</td><td>نماذج أولية معتمدة لكل نوع تمثل مرجعاً إلزامياً، وقائمة تحقق موحدة لجميع العناصر.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="closing">
+      <p><b>التسليم والملكية</b>تُسلَّم جميع المخرجات بصيغها النهائية مع الملفات المصدرية القابلة للتحرير، وتؤول حقوقها للأكاديمية وفق ما ينص عليه العقد، مع الالتزام التام بسرية البيانات والمعلومات طوال مدة المشروع وبعده.</p>
+      <img src="assets/osarh_white.png" alt="عصارة">
+      <div class="cb"><div style="width:30mm;height:2.2mm;background:var(--pink)"></div><div style="width:18mm;height:2.2mm;background:var(--sky)"></div></div>
+    </div>
+  </div>
+  <div class="ftr"><span>منهجية تنفيذ وإنجاز المخرجات التدريبية المساندة</span><span class="pg"><b><span>7</span></b></span></div>
+</section>
+
+<script>
+const rows=[["الدفعة الأولى",1],["الدفعة الثانية",3],["الدفعة الثالثة",5],["الدفعة الرابعة",7],["الدفعة الخامسة",9],["الدفعة السادسة",11],["الدفعة السابعة",13]];
+const cnt=["19","19","19","19","19","19","18"];
+const gb=document.getElementById('gb');
+rows.forEach(([n,s],i)=>{let h=`<tr><td class="lb">${n}</td><td class="cnt">${cnt[i]} عنصراً</td>`;
+  for(let m=1;m<=19;m++){ if(m===s){h+=`<td class="bar" colspan="2"><div class="seg"><span style="background:var(--orange)"></span><span style="background:var(--indigo);flex:1.6"></span><span style="background:var(--green)"></span></div></td>`;m++;} else h+='<td></td>'; }
+  gb.insertAdjacentHTML('beforeend',h+'</tr>');});
+let f='<tr><td class="lb">التسليم النهائي</td><td class="cnt">132</td>';for(let m=1;m<=14;m++)f+='<td></td>';
+f+='<td class="bar" colspan="5"><div class="fin">دمج · مراجعة شاملة · تسليم</div></td></tr>';gb.insertAdjacentHTML('beforeend',f);
+</script>
+</body>
+</html>
