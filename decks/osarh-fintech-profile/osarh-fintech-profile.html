@@ -316,7 +316,7 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:23px;bac
 
 /* الدورات والمدربون */
 .trn{right:150px;left:150px;top:290px;display:grid;grid-template-columns:1fr 1fr;gap:24px 30px;z-index:2}
-.trn .card{display:grid;grid-template-columns:1fr 200px;height:196px;overflow:hidden;padding:0}
+.trn .card{display:grid;grid-template-columns:1fr 230px;height:196px;overflow:hidden;padding:0}
 .trn .tx{padding:22px 34px 20px 10px;display:flex;flex-direction:column;justify-content:center}
 .trn .nm{font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:17px;color:var(--blue);background:#e8efff;border-radius:20px;padding:1px 12px;align-self:flex-start}
 .trn h4{font-size:25px;color:var(--ink);margin-top:8px;line-height:1.35}
@@ -324,7 +324,7 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:23px;bac
 .trn .who:before{content:"";width:22px;height:3px;border-radius:2px;background:var(--gold)}
 .trn .pic{position:relative;background:linear-gradient(160deg,#dcefff 0%,#eef4ff 55%,#c9d8ff 100%);overflow:hidden;order:2}
 .trn .pic .cl{position:absolute;left:-30px;bottom:-30px;width:250px;opacity:.9}
-.trn .pic img{position:absolute;inset:auto 0 0 0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.trn .pic img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:96%;width:auto;max-width:none}
 .trn .pic .sil{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:150px}
 .trn .pic .sil+small{position:absolute;top:10px;left:0;right:0;text-align:center;font-size:13px;color:var(--muted);font-family:"IBM Plex Sans Arabic"}
 .trn .tx{order:1}
@@ -333,6 +333,9 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:23px;bac
 .ab.pr .shot{width:800px;height:600px;top:230px}
 .ab.pr .vids{width:780px}
 .ab.pr .vids .th{height:300px}
+
+.sig i svg{width:28px;height:21px;fill:#fff}
+.dk .sig i svg{fill:var(--indigo)}
 
 /* الشركاء */
 .cli .panel{display:block;padding:36px 50px}
@@ -543,11 +546,11 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:23px;bac
 <section class="s" data-n="13">
   <div class="ttl" style="top:90px"><span class="k">أعمالنا لقطاع المدفوعات</span><h2>دورات أنتجناها مع نخبة من الخبراء</h2><span class="bar"></span></div>
   <div class="trn">
-    <div class="card"><div class="tx"><span class="nm">01</span><h4>مكافحة غسل الأموال وتمويل الإرهاب في شركات المدفوعات</h4><div class="who">قاسم حسن</div></div><div class="pic"><svg class="cl" viewBox="0 0 346 253"><use href="#cloud" fill="#fff" opacity=".7"/></svg><svg class="sil" viewBox="0 0 150 170"><circle cx="75" cy="52" r="34" fill="#a9bcf2"/><path d="M8,170 C12,118 40,96 75,96 C110,96 138,118 142,170 Z" fill="#a9bcf2"/></svg><small>صورة المدرب</small></div></div>
-    <div class="card"><div class="tx"><span class="nm">02</span><h4>قواعد حماية البيانات الشخصية والأمن السيبراني للعاملين في قطاع المدفوعات</h4><div class="who">فدوى البواردي</div></div><div class="pic"><svg class="cl" viewBox="0 0 346 253"><use href="#cloud" fill="#fff" opacity=".7"/></svg><svg class="sil" viewBox="0 0 150 170"><circle cx="75" cy="52" r="34" fill="#a9bcf2"/><path d="M8,170 C12,118 40,96 75,96 C110,96 138,118 142,170 Z" fill="#a9bcf2"/></svg><small>صورة المدرب</small></div></div>
-    <div class="card"><div class="tx"><span class="nm">03</span><h4>كشف ومكافحة الاحتيال في شركات المدفوعات</h4><div class="who">محمد عفانه</div></div><div class="pic"><svg class="cl" viewBox="0 0 346 253"><use href="#cloud" fill="#fff" opacity=".7"/></svg><svg class="sil" viewBox="0 0 150 170"><circle cx="75" cy="52" r="34" fill="#a9bcf2"/><path d="M8,170 C12,118 40,96 75,96 C110,96 138,118 142,170 Z" fill="#a9bcf2"/></svg><small>صورة المدرب</small></div></div>
-    <div class="card"><div class="tx"><span class="nm">04</span><h4>كشف التزوير والتزييف للوثائق والمستندات</h4><div class="who">محمد البيز</div></div><div class="pic"><svg class="cl" viewBox="0 0 346 253"><use href="#cloud" fill="#fff" opacity=".7"/></svg><svg class="sil" viewBox="0 0 150 170"><circle cx="75" cy="52" r="34" fill="#a9bcf2"/><path d="M8,170 C12,118 40,96 75,96 C110,96 138,118 142,170 Z" fill="#a9bcf2"/></svg><small>صورة المدرب</small></div></div>
-    <div class="card"><div class="tx"><span class="nm">05</span><h4>استمرارية الأعمال والجاهزية المؤسسية</h4><div class="who">علاء عادل</div></div><div class="pic"><svg class="cl" viewBox="0 0 346 253"><use href="#cloud" fill="#fff" opacity=".7"/></svg><svg class="sil" viewBox="0 0 150 170"><circle cx="75" cy="52" r="34" fill="#a9bcf2"/><path d="M8,170 C12,118 40,96 75,96 C110,96 138,118 142,170 Z" fill="#a9bcf2"/></svg><small>صورة المدرب</small></div></div>
+    <div class="card"><div class="tx"><span class="nm">01</span><h4>مكافحة غسل الأموال وتمويل الإرهاب في شركات المدفوعات</h4><div class="who">قاسم حسن</div></div><div class="pic"><svg class="cl" viewBox="0 0 346 253"><use href="#cloud" fill="#fff" opacity=".7"/></svg><img src="img/trainer-qasim.png" alt=""></div></div>
+    <div class="card"><div class="tx"><span class="nm">02</span><h4>قواعد حماية البيانات الشخصية والأمن السيبراني للعاملين في قطاع المدفوعات</h4><div class="who">فدوى البواردي</div></div><div class="pic"><svg class="cl" viewBox="0 0 346 253"><use href="#cloud" fill="#fff" opacity=".7"/></svg><img src="img/trainer-fadwa.png" alt=""></div></div>
+    <div class="card"><div class="tx"><span class="nm">03</span><h4>كشف ومكافحة الاحتيال في شركات المدفوعات</h4><div class="who">محمد عفانه</div></div><div class="pic"><svg class="cl" viewBox="0 0 346 253"><use href="#cloud" fill="#fff" opacity=".7"/></svg><img src="img/trainer-afaneh.png" alt=""></div></div>
+    <div class="card"><div class="tx"><span class="nm">04</span><h4>كشف التزوير والتزييف للوثائق والمستندات</h4><div class="who">محمد البيز</div></div><div class="pic"><svg class="cl" viewBox="0 0 346 253"><use href="#cloud" fill="#fff" opacity=".7"/></svg><img src="img/trainer-albaiz.png" alt=""></div></div>
+    <div class="card"><div class="tx"><span class="nm">05</span><h4>استمرارية الأعمال والجاهزية المؤسسية</h4><div class="who">علاء عادل</div></div><div class="pic"><svg class="cl" viewBox="0 0 346 253"><use href="#cloud" fill="#fff" opacity=".7"/></svg><img src="img/trainer-alaa.png" alt=""></div></div>
     <div class="card"><div class="tx"><span class="nm">06</span><h4>إدارة المخاطر وبناء الجاهزية المؤسسية</h4><div class="who">متعب التميمي</div></div><div class="pic"><svg class="cl" viewBox="0 0 346 253"><use href="#cloud" fill="#fff" opacity=".7"/></svg><svg class="sil" viewBox="0 0 150 170"><circle cx="75" cy="52" r="34" fill="#a9bcf2"/><path d="M8,170 C12,118 40,96 75,96 C110,96 138,118 142,170 Z" fill="#a9bcf2"/></svg><small>صورة المدرب</small></div></div>
   </div>
 </section>
@@ -569,9 +572,9 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:23px;bac
 const total=document.querySelectorAll('section.s').length;
 document.querySelectorAll('section.s').forEach(s=>{
   const dk=s.classList.contains('dk');
-  s.insertAdjacentHTML('afterbegin',`<div class="wv"><svg viewBox="0 0 1920 1080"><use href="#${dk?'waveD':'waveL'}"/></svg></div>`);
+  s.style.background=`url(img/${dk?'bg-dark':'bg-light'}.jpg) center/1920px 1080px no-repeat`;
   if(!s.hasAttribute('data-nologo')) s.insertAdjacentHTML('beforeend',`<img class="logo" src="../../assets/${dk?'osarh_white':'osarh_logo'}.png" alt="عصارة">`);
-  s.insertAdjacentHTML('beforeend',`<div class="ft"><span class="pg"><b>${s.dataset.n}</b>من ${String(total).padStart(2,'0')}</span><div class="sig"><i>AA</i><div><b>عبدالله العطاس</b><small>ABDULLAH ALATTAS</small></div></div></div>`);
+  s.insertAdjacentHTML('beforeend',`<div class="ft"><span class="pg"><b>${s.dataset.n}</b>من ${String(total).padStart(2,'0')}</span><div class="sig"><i><svg viewBox="0 0 346 253"><use href="#cloud"/></svg></i><div><b>شركة عصارة العالمية</b><small>OSARH INTERNATIONAL</small></div></div></div>`);
 });
 </script>
 </body>
