@@ -1696,3 +1696,8 @@ body {
 .stage-nav-btn{white-space:nowrap}
 @media (max-width:900px){.header-title-wrap{flex-direction:column-reverse;align-items:flex-start}.nav-stages{flex-wrap:nowrap;overflow-x:auto}}
 .char-avatar{width:50px!important;height:50px!important;min-width:50px;flex:none;align-self:flex-start;font-size:1.25rem!important;margin-bottom:.6rem}
+#conflict-missing{background:#fff0f3;border:1px solid #f6c2cc;color:#8a2338;border-radius:10px;padding:12px 18px;margin-top:1rem}
+#conflict-missing ul{margin:.4rem 1.2rem 0 0}
+.btn.is-incomplete{opacity:.75}
+.char-quote p{margin:0 0 .45rem;line-height:1.75}
+.doc-box p{margin-bottom:.55rem;line-height:1.8}
