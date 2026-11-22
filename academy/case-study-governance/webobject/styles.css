@@ -1691,6 +1691,7 @@ body {
 .header-title{font-size:1.15rem;line-height:1.4}
 .header-subtitle{font-size:.82rem;margin:0}
 .brand-logos img{height:36px}
+.brand-logos img[src*="academy"]{height:40px}
 .header-controls{width:100%;justify-content:space-between}
 .nav-stages{flex-wrap:nowrap}
 .stage-nav-btn{white-space:nowrap}
