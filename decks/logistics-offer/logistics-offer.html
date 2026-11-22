@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>عرض فني ومالي — لوجستي</title>
+<link rel="stylesheet" href="../../templates/fonts-aa.css">
+<style>
+@font-face{font-family:'Osarh Text';src:url(../../fonts/IBMPlexArabic-Text.ttf) format('truetype');font-weight:400 700;}
+@page{size:1920px 1080px;margin:0}
+:root{
+  --night:#0B0B3F; --indigo:#1C1C9E; --electric:#254CEF; --sky:#8FA8FF; --gold:#F5B544;
+  --navy:#0B2870; --ink:#24304F; --muted:#6B7591; --line:#DCE6F8; --zebra:#F1F6FE; --soft:#E8EFFE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:'Osarh Text','IBM Plex Sans Arabic',sans-serif;color:var(--ink)}
+.s{width:1920px;height:1080px;position:relative;overflow:hidden;page-break-after:always;break-after:page;
+   background:url(img/bg_light.jpg) center/cover no-repeat}
+.s.dark{background:url(img/bg_dark.jpg) center/cover no-repeat;color:#fff}
+.logo{position:absolute;top:44px;left:52px;width:190px}
+.h{font-family:'IBM Plex Sans Arabic';font-weight:700;color:var(--navy);font-size:72px;line-height:1.25;text-align:center;position:absolute;left:0;right:0;top:44px}
+.sub{font-family:'Osarh Text';font-weight:500;color:var(--muted);font-size:30px;text-align:center;position:absolute;left:0;right:0}
+.plex{font-family:'IBM Plex Sans Arabic'}
+.abs{position:absolute}
+.center{display:flex;align-items:center;justify-content:center;text-align:center}
+
+/* ---------- unified table ---------- */
+table.tbl{position:absolute;border-collapse:separate;border-spacing:0;border:1.5px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+.tbl th{background:var(--electric);color:#fff;font-family:'IBM Plex Sans Arabic';font-weight:600;font-size:31px;padding:20px 24px;text-align:center;border-left:1.5px solid rgba(255,255,255,.22)}
+.tbl th:last-child{border-left:none}
+.tbl td{font-family:'Osarh Text';font-weight:500;font-size:30px;color:var(--navy);padding:20px 28px;text-align:center;line-height:1.45;border-top:1.5px solid var(--line);border-left:1.5px solid var(--line)}
+.tbl td:last-child{border-left:none}
+.tbl tr:nth-child(odd) td{background:var(--zebra)}
+.tbl td.k{font-family:'IBM Plex Sans Arabic';font-weight:600}
+.tbl td.r{text-align:right}
+.tbl tr.hl td{background:var(--soft);font-family:'IBM Plex Sans Arabic';font-weight:700;font-size:32px}
+.tbl tr.tot td{background:var(--indigo);color:#fff;font-family:'IBM Plex Sans Arabic';font-weight:700;font-size:33px;border-color:rgba(255,255,255,.2)}
+.num{font-family:'IBM Plex Sans Arabic';font-weight:600;direction:ltr;unicode-bidi:isolate}
+.tbl td.old,.old{color:#8A93A8;text-decoration:line-through;text-decoration-thickness:2px}
+.tbl td.disc,.disc{color:#C8401B}
+
+/* ---------- components ---------- */
+.card{position:absolute;background:#fff;border:1.5px solid #E1E9FA;border-radius:24px}
+.pill{position:absolute;background:var(--electric);color:#fff;font-family:'IBM Plex Sans Arabic';font-weight:600;border-radius:60px;display:flex;align-items:center;justify-content:center;text-align:center}
+.note{position:absolute;background:#E6EEFD;color:var(--navy);font-family:'IBM Plex Sans Arabic';font-weight:600;border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center}
+.badge{width:76px;height:76px;border-radius:50%;background:#fff;border:4px solid var(--electric);color:var(--navy);font-family:'IBM Plex Sans Arabic';font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center}
+.ic{width:120px;height:120px;border-radius:50%;background:var(--electric);border:12px solid #E3ECFD;background-clip:padding-box;display:flex;align-items:center;justify-content:center}
+.ic svg{width:56px;height:56px}
+.ct{font-family:'IBM Plex Sans Arabic';font-weight:700;color:var(--electric);font-size:34px;line-height:1.3}
+.cb{font-family:'Osarh Text';color:var(--muted);font-size:25px;line-height:1.6}
+.dash{position:absolute;height:0;border-top:2.5px dashed #9DB3F5}
+ul.b{list-style:none}
+ul.b li{position:relative;padding-right:26px;margin-bottom:12px}
+ul.b li:before{content:"";position:absolute;right:0;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--electric)}
+
+/* divider */
+.div-t{position:absolute;left:0;right:0;top:470px;display:flex;align-items:center;justify-content:center;gap:34px}
+.div-t h2{font-family:'IBM Plex Sans Arabic';font-weight:700;font-size:96px;color:#fff}
+.div-t img{width:120px}
+.accent{display:inline-block;width:46px;height:46px;background:#1A73E8;border-radius:6px}
+a{color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+
+<!-- 01 cover -->
+<section class="s" style="background:url(img/cover.jpg) center/cover"></section>
+
+<!-- 02 agenda -->
+<section class="s">
+  <img class="logo" src="img/osarh_logo.png">
+  <div class="abs plex" style="right:120px;top:380px;width:520px;font-weight:700;font-size:92px;line-height:1.25;color:var(--navy)">أجندة العرض<br>الفني والمالي</div>
+  <div class="abs" style="right:140px;top:640px;width:170px;height:6px;background:var(--electric);border-radius:6px"></div>
+  <div class="abs" style="right:760px;top:230px;width:1000px;display:grid;grid-template-columns:1fr 1fr;column-gap:70px;row-gap:64px">
+    <div class="ag"><div class="agn">01</div><div><b>المقدمة والملخص التنفيذي</b><p>الهدف من المشروع والاتجاه الاستراتيجي</p></div></div>
+    <div class="ag"><div class="agn">02</div><div><b>منهجية إنجاز الأعمال</b><p>منهجية العمل المتبعة لتنفيذ نطاق العمل والجدول الزمني</p></div></div>
+    <div class="ag"><div class="agn">03</div><div><b>الاعتمادات والشهادات</b><p>الرخص والاعتمادات الخاصة بالشركة</p></div></div>
+    <div class="ag"><div class="agn">04</div><div><b>الخبرات السابقة</b><p>منصة عصارة وفريق العمل والخبرات السابقة وتجارب شركائنا</p></div></div>
+    <div class="ag"><div class="agn">05</div><div><b>العرض المالي</b><p>التكلفة الشهرية وإجمالي العقد لمدة 6 أشهر وجدول الدفعات</p></div></div>
+  </div>
+  <style>.ag{display:flex;gap:24px;align-items:flex-start}.agn{flex:none;width:64px;height:64px;border-radius:18px;background:var(--electric);color:#fff;font-family:'IBM Plex Sans Arabic';font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center}.ag b{display:block;font-family:'IBM Plex Sans Arabic';font-weight:700;font-size:32px;color:var(--navy);margin-bottom:8px}.ag p{font-size:25px;color:var(--muted);line-height:1.55}</style>
+</section>
+
+<!-- 03 divider -->
+<section class="s dark"><img class="logo" src="img/osarh_white.png"><div class="div-t"><img src="img/cloud_dark.png"><h2>نبذة عنا</h2></div></section>
+
+<!-- 04 about -->
+<section class="s">
+  <img class="logo" src="img/osarh_logo.png">
+  <div class="abs plex" style="right:110px;top:140px;font-weight:700;font-size:76px;color:var(--navy)">من نحن؟</div>
+  <img class="abs" src="img/laptop.png" style="left:40px;top:250px;width:760px">
+  <div class="abs" style="right:110px;top:290px;width:1000px;font-size:28px;line-height:1.75;color:var(--ink)">
+    <p><b class="plex" style="color:var(--navy)">عصارة</b> شركة سعودية رائدة في تصميم وتشغيل حلول التعلم والتطوير المهني، تأسست عام 2020 بعد أن رصدنا عن قرب التحديات التي تواجهها الأكاديميات التدريبية والجهات التعليمية في الالتزام باشتراطات التعليم الإلكتروني الوطنية، رغم امتلاكها للمحتوى والخبرة.</p>
+    <p style="margin-top:26px">نحن لا نقدم مجرد محتوى أو منصة، بل نبني منظومة متكاملة تمكّن الجهات الحكومية والشركات ومزودي التعليم من:</p>
+    <ul class="b" style="margin-top:14px">
+      <li><b class="plex" style="color:var(--navy)">الحصول على الترخيص الرسمي</b> من المركز الوطني للتعليم الإلكتروني كمزوّد معتمد.</li>
+      <li><b class="plex" style="color:var(--navy)">الالتزام التام</b> بالأنظمة والمعايير الوطنية.</li>
+      <li><b class="plex" style="color:var(--navy)">تصميم وتشغيل تجارب تعليمية احترافية</b> قابلة للنمو، مدعومة بالذكاء الاصطناعي والتقنيات الحديثة.</li>
+      <li><b class="plex" style="color:var(--navy)">تحويل المعرفة إلى أثر عملي مستدام</b> عبر أربع خدمات مترابطة: ترخيص الأكاديميات، تشغيل المنصات، تطوير المحتوى، وتحليلات الأداء.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 05 strategic partner -->
+<section class="s">
+  <div class="h" style="top:70px">شريك استراتيجي لا منفّذ محتوى</div>
+  <div class="sub" style="top:180px;font-size:34px;color:var(--navy);font-family:'IBM Plex Sans Arabic';font-weight:600">منظومة تسويقية متكاملة تبدأ بالفهم وتنتهي بالأثر</div>
+  <div class="abs" style="left:150px;right:150px;top:330px;display:flex;justify-content:space-between;align-items:flex-start">
+    <div class="stp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 14.5h7M9 18h4"/></svg></div><b>دراسة الواقع</b></div>
+    <div class="arr">‹</div>
+    <div class="stp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div><b>رسم الاتجاه</b></div>
+    <div class="arr">‹</div>
+    <div class="stp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.5 14.6c2.6-.4 5 1 5.8 4.4"/></svg></div><b>بناء الصورة الذهنية</b></div>
+    <div class="arr">‹</div>
+    <div class="stp"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="12" width="3" height="5.5" rx=".8"/><rect x="10.5" y="8" width="3" height="9.5" rx=".8"/><path d="M15.5 13l3-4.5M18.5 8.5h-3M18.5 8.5v3"/></svg></div><b>التنفيذ والقياس<br>والتحسين شهرياً</b></div>
+  </div>
+  <style>.stp{width:300px;display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center}.stp .ic{width:160px;height:160px;border-width:16px}.stp .ic svg{width:70px;height:70px}.stp b{font-family:'IBM Plex Sans Arabic';font-weight:700;font-size:36px;color:var(--navy);line-height:1.35}.arr{font-family:'IBM Plex Sans Arabic';font-weight:700;font-size:90px;color:var(--electric);margin-top:30px;direction:ltr;unicode-bidi:bidi-override}</style>
+  <div class="pill" style="left:610px;width:700px;top:790px;height:96px;font-size:38px">فريق كامل بتكلفة وظيفة واحدة</div>
+</section>
+
+<!-- 06 team value -->
+<section class="s">
+  <div class="h">القيمة المضافة: فريق متكامل</div>
+  <table class="tbl" style="left:190px;width:1540px;top:200px">
+    <tr><th style="width:40%">التخصص</th><th style="width:30%">موظف تسويق داخلي</th><th>فريق عصارة</th></tr>
+    <tr><td class="k">استراتيجية وتحليل احتياج</td><td>غالباً غير متوفر</td><td>مختص استراتيجية مستقل</td></tr>
+    <tr><td class="k">إدارة الحسابات والمجتمع</td><td>—</td><td>مدير حساب مخصص</td></tr>
+    <tr><td class="k">كتابة محتوى متخصص بالقيادة والتطوير</td><td>غير متوفر</td><td>متوفر</td></tr>
+    <tr><td class="k">تصميم جرافيك وموشن</td><td>يُستعان به بشكل منفصل</td><td>ضمن الفريق</td></tr>
+    <tr><td class="k">إنتاج فيديو ومونتاج</td><td>يُستعان به بشكل منفصل</td><td>ضمن الفريق</td></tr>
+    <tr><td class="k">تحليل الأداء والإعلانات الممولة</td><td>غالباً غير متوفر</td><td>ضمن الفريق</td></tr>
+  </table>
+  <div class="note" style="left:560px;width:800px;top:880px;height:86px;font-size:34px">تخصصات متعددة ضمن شراكة واحدة</div>
+</section>
+
+<!-- 07 what you get -->
+<section class="s">
+  <div class="h" style="top:150px">ما تحصل عليه الجهة فوق إدارة الحسابات</div>
+  <div class="abs" style="left:110px;right:110px;top:340px;display:flex;gap:28px">
+    <div class="gc"><b>أصول تبقى<br>ملكاً للجهة</b><p>دليل الهوية والقوالب ومكتبة المحتوى ودليل نبرة الصوت.</p></div>
+    <div class="gc"><b>تقارير أداء<br>شهرية</b><p>تُثبت العائد من الاستثمار.</p></div>
+    <div class="gc"><b>صورة بصرية<br>موحّدة</b><p>تليق بجهة تُعنى بصناعة القادة.</p></div>
+    <div class="gc"><b>اتجاه واضح<br>لستة أشهر</b><p>مرتبط بأهداف قابلة للقياس.</p></div>
+    <div class="gc"><b>فهم موثّق<br>للواقع الرقمي</b><p>عبر تحليل احتياج شامل.</p></div>
+  </div>
+  <style>.gc{flex:1;height:380px;background:#fff;border:1.5px solid #E1E9FA;border-radius:24px;padding:44px 26px;text-align:center}.gc b{display:block;font-family:'IBM Plex Sans Arabic';font-weight:700;font-size:38px;line-height:1.3;color:var(--electric)}.gc p{margin-top:26px;font-size:27px;line-height:1.6;color:var(--muted)}</style>
+</section>
+
+<!-- 08 needs analysis -->
+<section class="s">
+  <div class="h" style="top:36px">تحليل الاحتياج قبل بدء التنفيذ</div>
+  <div class="sub" style="top:146px;font-size:30px;color:var(--navy)">يتم التحليل قبل توقيع العقد، وتُعرض النتائج في اجتماع العرض، لنبدأ التنفيذ من أول يوم بعد التوقيع</div>
+  <table class="tbl" style="left:150px;width:1620px;top:226px">
+    <tr><th style="width:30%">الأداة</th><th style="width:38%">ماذا نفحص</th><th>المخرج</th></tr>
+    <tr><td class="k">تدقيق الحسابات الرقمية</td><td>أداء آخر 6 أشهر: النمو والتفاعل، أفضل وأضعف المنشورات، انتظام النشر</td><td>خط أساس نقيس عليه التحسن</td></tr>
+    <tr><td class="k">مقابلات أصحاب المصلحة</td><td>3–5 مقابلات مع القيادة ومسؤولي البرامج والاتصال</td><td>الأهداف والرسائل المؤسسية</td></tr>
+    <tr><td class="k">تحليل الجمهور</td><td>المتابعون الحاليون والجمهور المستهدف والفجوة</td><td>شخصيات الجمهور</td></tr>
+    <tr><td class="k">تحليل المنافسين والنظراء</td><td>4–5 جهات مماثلة محلياً وإقليمياً</td><td>ما ينجح والمساحة التي يمكن شغلها</td></tr>
+    <tr><td class="k">تدقيق الهوية البصرية</td><td>اتساق الألوان والخطوط والقوالب</td><td>ملاحظات مرتبة حسب الأولوية</td></tr>
+    <tr><td class="k">استبيان المستفيدين</td><td>عينة من الملتحقين والخريجين</td><td>رؤى مباشرة من الجمهور</td></tr>
+  </table>
+</section>
+
+<!-- 09 SWOT -->
+<section class="s">
+  <div class="h">قراءة أولية للمشهد: تحليل SWOT</div>
+  <div class="abs" style="left:110px;right:110px;top:210px;display:flex;gap:28px">
+    <div class="sw"><div class="swh">نقاط القوة</div><ul class="b"><li>موضوع ملهم هو القيادة</li><li>قصص نجاح حقيقية للخريجين</li><li>برامج وفعاليات مستمرة تولّد محتوى</li></ul></div>
+    <div class="sw"><div class="swh">نقاط الضعف المحتملة</div><ul class="b"><li>نشر غير منتظم</li><li>محتوى إعلاني أكثر من المعرفي</li><li>هوية غير موحّدة بين المنصات</li></ul></div>
+    <div class="sw"><div class="swh">الفرص</div><ul class="b"><li>اهتمام رؤية 2030 بتنمية القدرات البشرية</li><li>نمو لينكدإن وإنستقرام في المملكة</li><li>الطلب على المحتوى المهني القصير</li></ul></div>
+    <div class="sw"><div class="swh">التحديات</div><ul class="b"><li>كثرة مزودي التدريب القيادي</li><li>تشبّع الجمهور بالمحتوى التحفيزي العام</li></ul></div>
+  </div>
+  <style>.sw{flex:1;height:500px;background:#fff;border:1.5px solid #E1E9FA;border-radius:24px;padding:26px}.swh{background:var(--electric);color:#fff;font-family:'IBM Plex Sans Arabic';font-weight:700;font-size:32px;border-radius:16px;padding:16px;text-align:center;margin-bottom:34px}.sw li{font-size:28px;line-height:1.5;color:var(--ink);margin-bottom:26px}</style>
+  <div class="note" style="left:510px;width:900px;top:860px;height:80px;font-size:30px">فرضيات أولية تُراجع وتُثبت بعد التدقيق</div>
+</section>
+
+<!-- 10 gaps -->
+<section class="s">
+  <div class="h">الفجوات المتوقعة والمعالجة</div>
+  <table class="tbl" style="left:190px;width:1540px;top:210px">
+    <tr><th style="width:38%">الفجوة</th><th>المعالجة المقترحة</th></tr>
+    <tr><td class="k r">غياب رسالة محورية واضحة</td><td class="r">صياغة التموضع والرسائل المحورية ضمن الخطة الاستراتيجية</td></tr>
+    <tr><td class="k r">انتهاء أثر محتوى الفعاليات بعد النشر</td><td class="r">تحويل كل فعالية إلى 3–5 محتويات: مقاطع قصيرة واقتباسات وملخص</td></tr>
+    <tr><td class="k r">ضعف حضور الخريجين كسفراء</td><td class="r">سلسلة قصص الخريجين ومحتوى يشاركونه من حساباتهم</td></tr>
+    <tr><td class="k r">غياب القياس</td><td class="r">لوحة مؤشرات شهرية وتقرير للإدارة</td></tr>
+    <tr><td class="k r">عدم اتساق الهوية</td><td class="r">حزمة تحسين الهوية البصرية وقوالب جاهزة</td></tr>
+  </table>
+</section>
+
+<!-- 11 strategic plan -->
+<section class="s">
+  <div class="h">الخطة الاستراتيجية: اتجاه واضح لستة أشهر</div>
+  <div class="card" style="left:110px;right:110px;top:220px;height:250px;background:#EAF1FE;border-color:#D6E3FC;padding:40px 54px">
+    <div class="ct" style="font-size:40px;color:var(--navy)">الهدف الاستراتيجي</div>
+    <p style="font-size:31px;line-height:1.65;margin-top:16px;color:var(--ink)">أن تصبح تنمية القيادات المرجع الرقمي الأول للمحتوى القيادي العربي لدى جمهورها المستهدف، وأن يتحول الحضور الرقمي من قناة إعلان إلى قناة استقطاب للملتحقين والشركاء.</p>
+  </div>
+  <div class="card" style="right:110px;width:830px;top:510px;height:330px;padding:40px 50px">
+    <div class="ct" style="font-size:38px;color:var(--navy)">التموضع المقترح</div>
+    <p style="font-size:28px;line-height:1.7;margin-top:14px">للقياديين الحاليين والصاعدين الذين يريدون أثراً حقيقياً في منظماتهم، تنمية القيادات تحوّل المعرفة القيادية إلى ممارسة يومية ملموسة، بخلاف المحتوى التحفيزي العام.</p>
+  </div>
+  <div class="card" style="left:110px;width:830px;top:510px;height:330px;padding:40px 50px">
+    <div class="ct" style="font-size:38px;color:var(--navy)">الرؤية الرقمية</div>
+    <p style="font-size:28px;line-height:1.7;margin-top:14px">صوت موثوق يصنع القادة ويروي قصصهم، يجمع بين المعرفة المهنية والإلهام، ويربط برامج الجهة بمستهدفات رؤية المملكة 2030 في تنمية القدرات البشرية.</p>
+  </div>
+</section>
+
+<!-- 12 goals -->
+<section class="s">
+  <img class="logo" src="img/osarh_logo.png">
+  <div class="h">أهداف استراتيجية قابلة للقياس</div>
+  <table class="tbl" style="left:150px;width:1620px;top:200px">
+    <tr><th style="width:30%">الهدف</th><th style="width:33%">المؤشر</th><th>المستهدف خلال 6 أشهر</th></tr>
+    <tr><td class="k">رفع الوعي بالجهة</td><td>الوصول الشهري</td><td><span class="num">+60%</span> عن خط الأساس</td></tr>
+    <tr><td class="k">بناء مجتمع متفاعل</td><td>معدل التفاعل</td><td>أعلى من <span class="num">3%</span> على المنصات الرئيسية</td></tr>
+    <tr><td class="k">نمو الجمهور المستهدف</td><td>صافي المتابعين الجدد</td><td><span class="num">+30%</span> على لينكدإن و<span class="num">+20%</span> على بقية المنصات</td></tr>
+    <tr><td class="k">دعم التسجيل في البرامج</td><td>النقرات على روابط التسجيل</td><td><span class="num">+40%</span> مع تتبع مصدر كل تسجيل</td></tr>
+    <tr><td class="k">تعزيز الصورة الذهنية</td><td>نسبة المحتوى المعرفي مقابل الإعلاني</td><td><span class="num">70%</span> معرفي وقصصي و<span class="num">30%</span> ترويجي</td></tr>
+  </table>
+  <div class="abs" style="right:150px;top:800px;font-size:27px;color:var(--navy)">النسب مبدئية وتُثبت رقمياً بعد خط الأساس في تحليل الاحتياج.</div>
+</section>
+
+<!-- 13 key messages -->
+<section class="s">
+  <div class="h" style="top:30px">الرسائل المحورية</div>
+  <div class="abs" style="left:110px;right:110px;top:150px;display:flex;gap:30px">
+    <div class="mc"><b>شريك في الرؤية</b><p>مساهمة مباشرة في بناء القدرات الوطنية.</p></div>
+    <div class="mc"><b>أثر ملموس</b><p>قصص حقيقية وأرقام تثبت التغيير في الخريجين وجهاتهم.</p></div>
+    <div class="mc"><b>القيادة تُصنع</b><p>القائد لا يولد قائداً، وبرامجنا طريق منهجي لذلك.</p></div>
+  </div>
+  <style>.mc{flex:1;height:230px;background:#fff;border:1.5px solid #E1E9FA;border-radius:24px;padding:34px;text-align:center}.mc b{font-family:'IBM Plex Sans Arabic';font-weight:700;font-size:42px;color:var(--electric)}.mc p{font-size:28px;color:var(--muted);line-height:1.55;margin-top:14px}</style>
+  <div class="dash" style="left:300px;right:300px;top:458px"></div>
+  <div class="abs" style="left:110px;right:110px;top:420px;display:flex;gap:30px">
+    <div class="ph"><div class="badge">01</div><div class="pc"><b>التأسيس</b><i>الشهر الأول</i><p>اعتماد الاستراتيجية، تحسين الهوية والقوالب، تحديث الحسابات.</p></div></div>
+    <div class="ph"><div class="badge">02</div><div class="pc"><b>الانطلاق</b><i>الشهران 2–3</i><p>إطلاق الهوية المحسّنة، انتظام النشر، أول حملة رئيسية.</p></div></div>
+    <div class="ph"><div class="badge">03</div><div class="pc"><b>النمو</b><i>الشهران 4–5</i><p>توسيع المحتوى الناجح، سفراء من الخريجين.</p></div></div>
+    <div class="ph"><div class="badge">04</div><div class="pc"><b>التقييم والترسيخ</b><i>الشهر 6</i><p>تقرير أثر شامل وخطة المرحلة القادمة.</p></div></div>
+  </div>
+  <style>.ph{flex:1;display:flex;flex-direction:column;align-items:center}.pc{margin-top:22px;width:100%;height:330px;background:#fff;border:1.5px solid #E1E9FA;border-radius:24px;padding:30px 28px;text-align:center}.pc b{display:block;font-family:'IBM Plex Sans Arabic';font-weight:700;font-size:36px;color:var(--electric)}.pc i{display:block;font-style:normal;font-family:'IBM Plex Sans Arabic';font-weight:600;font-size:26px;color:var(--navy);margin-top:8px}.pc p{font-size:26px;color:var(--muted);line-height:1.55;margin-top:16px}</style>
+</section>
+
+<!-- 14 marketing plan -->
+<section class="s">
+  <div class="h" style="top:30px">الخطة التسويقية: من نخاطب وأين؟</div>
+  <table class="tbl" style="left:110px;width:1700px;top:170px">
+    <tr><th style="width:22%">الشريحة</th><th style="width:28%">من هم</th><th style="width:26%">ماذا يريدون</th><th>المنصة الأنسب</th></tr>
+    <tr><td class="k">القيادي الصاعد</td><td>موظفون ومشرفون <span class="num">25–35</span> سنة</td><td>مهارات عملية ونمو وظيفي وفرص برامج</td><td class="k">لينكدإن، إكس وإنستقرام</td></tr>
+    <tr><td class="k">القيادي التنفيذي</td><td>مديرون ومديرو إدارات <span class="num">35–55</span> سنة</td><td>رؤى معمّقة وتشبيك ومكانة مهنية</td><td class="k">لينكدإن وإكس</td></tr>
+    <tr><td class="k">صانع القرار في الجهات الشريكة</td><td>مديرو الموارد البشرية والتدريب</td><td>أثر مثبت ومصداقية قبل التعاقد</td><td class="k">لينكدإن</td></tr>
+    <tr><td class="k">الخريجون</td><td>من أنهى برامج الجهة</td><td>الانتماء والظهور ومشاركة الإنجاز</td><td class="k">لينكدإن وإنستقرام</td></tr>
+  </table>
+  <div class="note" style="left:160px;width:1600px;top:860px;height:96px;font-size:30px">لينكدإن للمصداقية والشراكات، إكس للحضور الرسمي والتغطيات الحية، وإنستقرام للقصص المرئية والتفاعل</div>
+</section>
+
+<!-- 15 content pillars -->
+<section class="s">
+  <div class="h">ركائز المحتوى وتوزيعه</div>
+  <div class="abs" style="left:110px;right:110px;top:220px;display:flex;gap:26px">
+    <div class="pl"><div class="pct">35%</div><b>معرفة قيادية تطبيقية</b><p>أداة الأسبوع<br>أخطاء المدير الجديد<br>ملخص كتاب قيادي</p></div>
+    <div class="pl"><div class="pct" style="background:#3B6BF5">25%</div><b>قصص وأثر</b><p>من خريجينا<br>قبل وبعد البرنامج<br>أرقام الأثر</p></div>
+    <div class="pl"><div class="pct" style="background:#1C1C9E">20%</div><b>البرامج والفعاليات</b><p>إعلان برنامج<br>تغطية حية<br>خلف الكواليس</p></div>
+    <div class="pl"><div class="pct" style="background:#4C86F7">10%</div><b>الجهة وشراكاتها</b><p>شراكات وإنجازات<br>والمساهمة في رؤية 2030</p></div>
+    <div class="pl"><div class="pct" style="background:#2B3FC7">10%</div><b>المناسبات والتفاعل</b><p>اليوم الوطني ويوم التأسيس<br>واستطلاعات وأسئلة</p></div>
+  </div>
+  <style>.pl{flex:1;height:540px;background:#fff;border:1.5px solid #E1E9FA;border-radius:24px;padding:40px 20px;text-align:center;display:flex;flex-direction:column;align-items:center}.pct{width:160px;height:160px;border-radius:50%;background:var(--electric);color:#fff;font-family:'IBM Plex Sans Arabic';font-weight:700;font-size:52px;display:flex;align-items:center;justify-content:center;direction:ltr}.pl b{font-family:'IBM Plex Sans Arabic';font-weight:700;font-size:32px;color:var(--navy);margin-top:34px;line-height:1.3}.pl p{font-size:27px;color:var(--muted);line-height:1.7;margin-top:22px}</style>
+</section>
+
+<!-- 16 campaigns -->
+<section class="s">
+  <div class="h">الحملات المقترحة خلال العقد</div>
+  <div class="dash" style="left:330px;right:330px;top:258px"></div>
+  <div class="abs" style="left:110px;right:110px;top:220px;display:flex;gap:28px">
+    <div class="ph"><div class="badge">01</div><div class="pc" style="height:380px"><b>حملة الإطلالة الجديدة</b><i>الشهر 2</i><p>إطلاق الهوية المحسّنة والرسالة المحورية بمحتوى تشويقي.</p></div></div>
+    <div class="ph"><div class="badge">02</div><div class="pc" style="height:380px"><b>حملة قادة صنعناهم</b><i>الشهران 3–4</i><p>سلسلة فيديو لقصص الخريجين يشاركها الخريجون أنفسهم.</p></div></div>
+    <div class="ph"><div class="badge">03</div><div class="pc" style="height:380px"><b>حملة التسجيل</b><i>حسب أقرب برنامج</i><p>محتوى وإعلانات ممولة موجّهة مع تتبع التسجيلات.</p></div></div>
+    <div class="ph"><div class="badge">04</div><div class="pc" style="height:380px"><b>حملة موسمية</b><i>حسب تاريخ بدء العقد</i><p>اليوم الوطني أو يوم التأسيس.</p></div></div>
+  </div>
+  <div class="note" style="left:160px;width:1600px;top:790px;height:130px;font-size:29px;line-height:1.6;padding:0 50px">الإعلانات الممولة: تدفع الجهة ميزانية الإعلانات مباشرة للمنصات، وتتولى عصارة الاستهداف والتصميم واختبارات A/B والتحسين الأسبوعي.</div>
+</section>
+
+<!-- 17 identity -->
+<section class="s">
+  <div class="abs plex" style="right:110px;top:110px;font-weight:700;font-size:68px;color:var(--navy)">تحسين الهوية البصرية دون استبدالها</div>
+  <div class="abs" style="right:110px;top:215px;font-size:30px;color:var(--ink)">الشعار والألوان الأساسية تبقى، ونبني حولها نظاماً بصرياً موحّداً للمنصات الرقمية.</div>
+  <img class="abs" src="img/mockup.png" style="left:20px;top:330px;width:560px">
+  <div class="abs" style="right:110px;width:1200px;top:330px;display:flex;gap:20px">
+    <div class="ic5">اتساق الشعار والألوان والخطوط بين المنصات والمطبوعات.</div>
+    <div class="ic5">وضوح التصاميم على شاشات الجوال من حيث حجم النص والتباين والازدحام.</div>
+    <div class="ic5">تميّز الهوية عن الجهات المماثلة.</div>
+    <div class="ic5">اتساق نبرة الكتابة مع الصورة المؤسسية.</div>
+    <div class="ic5">استخدام صور حقيقية من برامج الجهة بدلاً من الصور الجاهزة العامة.</div>
+  </div>
+  <style>.ic5{flex:1;height:330px;background:#EAF1FE;border:1.5px solid #D6E3FC;border-radius:22px;padding:30px 20px;font-size:26px;line-height:1.6;color:var(--navy);text-align:center;display:flex;align-items:center}</style>
+  <div class="note" style="right:110px;width:1200px;top:720px;height:96px;font-size:32px">يُنجز خلال الشهر الأول ويُطلق مع بداية الشهر الثاني.</div>
+</section>
+
+<!-- 18 identity outputs -->
+<section class="s">
+  <img class="logo" src="img/osarh_logo.png">
+  <div class="h">مخرجات الهوية الرقمية</div>
+  <table class="tbl" style="left:150px;width:1620px;top:190px">
+    <tr><th style="width:30%">المخرج</th><th>المحتوى</th></tr>
+    <tr><td class="k r">تقرير تدقيق الهوية</td><td class="r">ملاحظات مرتبة حسب الأولوية مع أمثلة قبل وبعد</td></tr>
+    <tr><td class="k r">دليل الهوية الرقمية</td><td class="r">الألوان الأساسية والثانوية، الخطوط العربية والإنجليزية، المسافات، واستخدامات الشعار الصحيحة والخاطئة</td></tr>
+    <tr><td class="k r">مكتبة قوالب السوشال ميديا</td><td class="r"><span class="num">10–12</span> قالباً لكل ركيزة محتوى: اقتباس، كاروسيل، إعلان برنامج، قصة خريج، تهنئة</td></tr>
+    <tr><td class="k r">هوية الفيديو</td><td class="r">مقدمة وخاتمة متحركة، أسلوب النصوص على الشاشة، إطار المقابلات</td></tr>
+    <tr><td class="k r">تحديث واجهات الحسابات</td><td class="r">صور البروفايل والغلاف والنبذات التعريفية</td></tr>
+    <tr><td class="k r">دليل نبرة الصوت</td><td class="r">المستوى اللغوي والكلمات المستخدمة والمتجنَّبة وأمثلة</td></tr>
+  </table>
+  <div class="note" style="left:310px;width:1300px;top:930px;height:80px;font-size:29px">جميع الملفات المفتوحة تُسلَّم للجهة وتبقى ملكاً لها بعد انتهاء العقد.</div>
+</section>
+
+<!-- 19 monthly scope -->
+<section class="s">
+  <div class="h" style="top:36px">نطاق الخدمات الشهرية</div>
+  <table class="tbl" style="right:110px;width:930px;top:190px">
+    <tr><th style="width:62%">الخدمة</th><th>النطاق الشهري</th></tr>
+    <tr><td class="k r">الفيديوهات</td><td><span class="num">12</span> شهرياً</td></tr>
+    <tr><td class="k r">التصاميم الثابتة</td><td><span class="num">16</span> شهرياً</td></tr>
+    <tr><td class="k r">كتابة المحتوى</td><td><span class="num">28</span> شهرياً</td></tr>
+    <tr><td class="k r">إدارة الحسابات على لينكدإن وإكس وإنستقرام</td><td>مستمرة</td></tr>
+  </table>
+  <div class="card" style="left:110px;width:720px;top:190px;height:536px;background:#EAF1FE;border-color:#D6E3FC;padding:0;overflow:hidden">
+    <div style="background:var(--electric);color:#fff;font-family:'IBM Plex Sans Arabic';font-weight:600;font-size:28px;text-align:center;padding:18px">القيمة المضافة ضمن السعر نفسه</div>
+    <ul class="b" style="padding:34px 40px;font-size:27px;line-height:1.5;color:var(--navy)">
+      <li style="margin-bottom:26px">تحليل الاحتياج قبل توقيع العقد</li>
+      <li style="margin-bottom:26px">الخطة الاستراتيجية والتسويقية لمدة العقد</li>
+      <li style="margin-bottom:26px">تحسين الهوية البصرية ودليل الهوية الرقمية والقوالب ودليل نبرة الصوت</li>
+      <li>تقرير أداء شهري واجتماع مراجعة</li>
+    </ul>
+  </div>
+  <div class="abs" style="right:110px;width:930px;top:615px;font-size:25px;line-height:1.6;color:var(--ink)">يتولى فريق التصوير الداخلي لدى الجهة التصوير الميداني للفعاليات، وتتولى عصارة المونتاج والإنتاج والنشر.</div>
+  <div class="note" style="left:260px;width:1400px;top:800px;height:96px;font-size:32px">النطاق الشهري والسعر كما في العرض الحالي دون تغيير</div>
+</section>
+
+<!-- 20 instagram -->
+<section class="s">
+  <div class="h" style="top:120px">إدارة منصة إنستقرام</div>
+  <div class="sub" style="top:228px;font-size:32px;color:#2B4A8F">خدمة مضافة ضمن نطاق الخدمات الشهرية وبالسعر نفسه</div>
+  <div class="abs" style="left:0;right:0;top:330px;display:flex;justify-content:center;gap:30px">
+    <div class="ig"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8 3l3 5.5M13.5 3l3 5.5"/><path d="M10 12v5l4.5-2.5z"/></svg></div><div class="ct">ريلز ومنشورات</div><div class="cb">ريلز من الفيديوهات الشهرية، ومنشورات وكاروسيل من التصاميم الثابتة</div></div>
+    <div class="ig"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="4 2.2"/><circle cx="12" cy="12" r="4.5"/></svg></div><div class="ct">ستوري وتغطيات</div><div class="cb">تغطية مستمرة للبرامج والفعاليات مع ملصقات تفاعلية واستطلاعات</div></div>
+    <div class="ig"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/><path d="M9 11h6M9 14h4"/></svg></div><div class="ct">إدارة المجتمع</div><div class="cb">الرد على التعليقات والرسائل ومتابعة الإشارات والتفاعل</div></div>
+    <div class="ig"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="12" width="3" height="5.5" rx=".8"/><rect x="10.5" y="8" width="3" height="9.5" rx=".8"/><rect x="15.5" y="4.5" width="3" height="13" rx=".8"/></svg></div><div class="ct">الملف والقياس</div><div class="cb">تحسين البايو والهايلايتس، ومؤشرات الوصول والتفاعل في التقرير الشهري</div></div>
+  </div>
+  <style>.ig{width:340px;height:440px;background:#fff;border:1.5px solid #E1E9FA;border-radius:24px;padding:40px 28px 0;display:flex;flex-direction:column;align-items:center;text-align:center}.ig .ct{margin-top:30px}.ig .cb{margin-top:16px}</style>
+  <div class="pill" style="left:560px;width:800px;top:830px;height:92px;font-size:34px">إنستقرام: للقصص المرئية والوصول إلى جمهور أوسع</div>
+</section>
+
+<!-- 21 timeline -->
+<section class="s">
+  <div class="h">الجدول الزمني ومراحل العقد</div>
+  <div class="dash" style="left:260px;right:260px;top:278px"></div>
+  <div class="abs" style="left:90px;right:90px;top:220px;display:flex;gap:24px">
+    <div class="tl"><div class="tlc">قبل<br>التوقيع</div><div class="pc" style="height:340px"><b>تحليل الاحتياج</b><i>قبل توقيع العقد</i><p>تدقيق الحسابات وفهم الجمهور والمنافسين وعرض النتائج على الجهة.</p></div></div>
+    <div class="tl"><div class="tlc">الشهر<br>الأول</div><div class="pc" style="height:340px"><b>1. التأسيس</b><i>الشهر الأول</i><p>اعتماد الاستراتيجية وتحسين الهوية والقوالب وتحديث الحسابات.</p></div></div>
+    <div class="tl"><div class="tlc">الشهران<br>2–3</div><div class="pc" style="height:340px"><b>2. الانطلاق</b><i>الشهران 2–3</i><p>إطلاق الهوية المحسّنة وانتظام النشر وأول حملة رئيسية.</p></div></div>
+    <div class="tl"><div class="tlc">الشهران<br>4–5</div><div class="pc" style="height:340px"><b>3. النمو</b><i>الشهران 4–5</i><p>توسيع المحتوى الناجح وسفراء من الخريجين.</p></div></div>
+    <div class="tl"><div class="tlc">الشهر<br>6</div><div class="pc" style="height:340px"><b>التقييم والترسيخ</b><i>الشهر 6</i><p>تقرير أثر شامل وخطة المرحلة القادمة.</p></div></div>
+  </div>
+  <style>.tl{flex:1;display:flex;flex-direction:column;align-items:center}.tlc{width:118px;height:118px;border-radius:50%;background:#fff;border:4px solid var(--electric);font-family:'IBM Plex Sans Arabic';font-weight:700;font-size:24px;line-height:1.25;color:var(--navy);display:flex;align-items:center;justify-content:center;text-align:center}</style>
+  <div class="note" style="left:360px;width:1200px;top:900px;height:92px;font-size:32px">اعتماد الاستراتيجية ودليل الهوية قبل نهاية الشهر الأول.</div>
+</section>
+
+<!-- 22 monthly cycle -->
+<section class="s">
+  <div class="h">دورة العمل الشهرية</div>
+  <div class="dash" style="left:330px;right:330px;top:258px"></div>
+  <div class="abs" style="left:110px;right:110px;top:220px;display:flex;gap:28px">
+    <div class="ph"><div class="badge">01</div><div class="pc" style="height:380px"><b>بداية الشهر</b><p>خطة محتوى مبنية على ركائز المحتوى وتقويم الفعاليات والبرامج، تُعتمد من الجهة.</p></div></div>
+    <div class="ph"><div class="badge">02</div><div class="pc" style="height:380px"><b>أسبوعياً</b><p>تجهيز محتوى الأسبوع واعتماده، وتحديث سريع بأبرز الأرقام.</p></div></div>
+    <div class="ph"><div class="badge">03</div><div class="pc" style="height:380px"><b>يومياً</b><p>النشر والرد على الاستفسارات خلال ساعات العمل ورصد ما يُقال عن الجهة.</p></div></div>
+    <div class="ph"><div class="badge">04</div><div class="pc" style="height:380px"><b>نهاية الشهر</b><p>تقرير أداء واجتماع مراجعة وتعديل خطة الشهر القادم بناءً على النتائج.</p></div></div>
+  </div>
+</section>
+
+<!-- 23 KPIs -->
+<section class="s">
+  <div class="h" style="top:36px">مؤشرات الأداء والتقارير</div>
+  <table class="tbl" style="right:110px;width:1000px;top:180px">
+    <tr><th style="width:50%">المؤشر الشهري</th><th>ما يقيسه</th></tr>
+    <tr><td class="k">الوصول والظهور</td><td>حجم الوعي بالجهة</td></tr>
+    <tr><td class="k">معدل التفاعل</td><td>جودة المحتوى وملاءمته للجمهور</td></tr>
+    <tr><td class="k">نمو المتابعين المستهدفين</td><td>بناء الجمهور الصحيح</td></tr>
+    <tr><td class="k">النقرات والتسجيلات</td><td>الأثر المباشر على البرامج</td></tr>
+    <tr><td class="k">مشاهدات الفيديو ومعدل الإكمال</td><td>فاعلية المحتوى المرئي</td></tr>
+    <tr><td class="k">زمن الرد على الاستفسارات</td><td>جودة خدمة المجتمع</td></tr>
+    <tr><td class="k">تكلفة التسجيل من الإعلانات</td><td>كفاءة الميزانية الإعلانية</td></tr>
+  </table>
+  <table class="tbl" style="left:110px;width:650px;top:180px">
+    <tr><th style="width:30%">الدورية</th><th>التقرير</th></tr>
+    <tr><td class="k">أسبوعي</td><td>رسالة مختصرة بأبرز الأرقام والمنشورات</td></tr>
+    <tr><td class="k">شهري</td><td>تقرير مرئي للإدارة العليا بالمؤشرات وأفضل المحتوى والتوصيات</td></tr>
+    <tr><td class="k">ربع سنوي</td><td>مراجعة استراتيجية وتعديل الأهداف</td></tr>
+    <tr><td class="k">ختامي</td><td>تقرير أثر شامل للستة أشهر مقابل خط الأساس وتوصيات المرحلة القادمة</td></tr>
+  </table>
+</section>
+
+<!-- 24 divider -->
+<section class="s dark"><img class="logo" src="img/osarh_white.png"><div class="div-t"><img src="img/cloud_dark.png"><h2>منهجية إنجاز الأعمال</h2></div></section>
+
+<!-- 25 methodology -->
+<section class="s">
+  <img class="logo" src="img/osarh_logo.png">
+  <div class="h">منهجية إنجاز الأعمال</div>
+  <div class="sub" style="top:150px;font-size:30px;color:var(--ink)">أربع مراحل متكاملة لإدارة ونشر المحتوى، تضمن التفاعل المستمر وتحقيق الأهداف التسويقية</div>
+  <div class="dash" style="left:330px;right:330px;top:278px"></div>
+  <div class="abs" style="left:110px;right:110px;top:240px;display:flex;gap:28px">
+    <div class="ph"><div class="badge">01</div><div class="pc mt" style="height:460px"><b>بداية كل شهر</b><i>تجهيز خطة المحتوى</i><ul class="b"><li>تجهيز المحتوى على شكل موجات</li><li>كل موجة مدتها شهر كامل</li><li>كل موجة لها أهدافها</li></ul></div></div>
+    <div class="ph"><div class="badge">02</div><div class="pc mt" style="height:460px"><b>أسبوعياً</b><i>تجهيز واعتماد المنشورات</i><ul class="b"><li>تجهيز محتوى الأسبوع</li><li>مراجعة المحتوى مع التعميد منكم</li><li>جدولة المنشورات</li></ul></div></div>
+    <div class="ph"><div class="badge">03</div><div class="pc mt" style="height:460px"><b>يومياً</b><i>متابعة التفاعل والردود</i><ul class="b"><li>متابعة التفاعل على جميع المنشورات</li><li>الرد على الاستفسارات والتفاعل مع المهتمين في الحسابات</li></ul></div></div>
+    <div class="ph"><div class="badge">04</div><div class="pc mt" style="height:460px"><b>نهاية كل شهر</b><i>مراجعة الأداء وتطوير المحتوى</i><ul class="b"><li>مراجعة الأداء لجميع المنشورات</li><li>إعادة النظر في المنشورات وتجهيز محتوى الشهر القادم بناءً على الأداء</li></ul></div></div>
+  </div>
+  <style>.mt ul{text-align:right;margin-top:26px}.mt li{font-size:25px;line-height:1.5;color:var(--muted);margin-bottom:16px}</style>
+</section>
+
+<!-- 26 divider -->
+<section class="s dark"><img class="logo" src="img/osarh_white.png"><div class="div-t"><img src="img/cloud_dark.png"><h2>المشاريع والأعمال السابقة</h2></div></section>
+
+<!-- 27 riyadh gallery -->
+<section class="s">
+  <img class="logo" src="img/osarh_logo.png">
+  <div class="abs" style="right:110px;top:140px;display:flex;align-items:center;gap:22px"><span class="accent"></span><span class="plex" style="font-weight:700;font-size:56px;color:#262626">سابقة الأعمال</span></div>
+  <div class="abs plex" style="right:110px;top:240px;font-weight:700;font-size:84px;color:#1A73E8">الرياض جاليري</div>
+  <div class="abs" style="right:110px;top:400px;width:620px;font-size:32px;line-height:1.6">مشروع إدارة الحسابات وإدارة الفعاليات لمدة 3 أشهر.</div>
+  <img class="abs" src="img/riyadh_logo.png" style="left:440px;top:80px;width:300px">
+  <div class="abs" style="left:50px;top:390px;width:1060px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <img src="img/riyadh_9.jpg" style="width:100%;height:290px;object-fit:cover;border-radius:14px">
+    <img src="img/riyadh_8.jpg" style="width:100%;height:290px;object-fit:cover;border-radius:14px">
+    <img src="img/riyadh_11.jpg" style="width:100%;height:290px;object-fit:cover;border-radius:14px">
+    <img src="img/riyadh_10.jpg" style="width:100%;height:290px;object-fit:cover;border-radius:14px">
+  </div>
+</section>
+
+<!-- 28 showreel -->
+<section class="s dark">
+  <img class="logo" src="img/osarh_white.png">
+  <div class="abs" style="left:0;right:0;top:120px;display:flex;justify-content:center;align-items:center;gap:22px"><span class="accent"></span><span class="plex" style="font-weight:600;font-size:60px">فيديو دعائي</span></div>
+  <a href="https://drive.google.com/file/d/19NCGkHbXeNujvUeaQmj1faEo6IHxKaYZ/view?usp=sharing" class="abs" style="left:403px;top:300px;width:1114px;height:600px;border-radius:40px;overflow:hidden;display:block">
+    <img src="img/showreel.jpg" style="width:100%;height:100%;object-fit:cover">
+    <span class="abs" style="left:0;right:0;bottom:30px;text-align:center;font-family:'IBM Plex Sans Arabic';font-weight:300;font-size:150px;letter-spacing:6px;color:#fff;direction:ltr">SHOWREEL</span>
+  </a>
+</section>
+
+<!-- 29 motion graphics 1 -->
+<section class="s">
+  <img class="logo" src="img/osarh_logo.png">
+  <div class="h" style="top:90px">الموشن جرافيك</div>
+  <div class="abs" style="left:80px;right:80px;top:280px;display:flex;justify-content:space-between;align-items:flex-start">
+    <div class="mg"><img src="img/mg1_9.jpg"><a class="mgb" href="https://drive.google.com/file/d/1ZrMQXeCLs0GCxaOxpXo2O8owxmSulUJE/view?usp=drive_link">مشاهدة الفيديو</a></div>
+    <div class="mg"><img src="img/mg1_10.jpg"><a class="mgb" href="https://drive.google.com/file/d/1srQ6ghFx5QCFciYOn0lpLMtAfTlbqbuF/view?usp=drive_link">مشاهدة الفيديو</a></div>
+    <div class="mg"><img src="img/mg1_8.jpg"><a class="mgb" href="https://drive.google.com/file/d/1ZOSjTXyohV0E2opMIFRAhXUzVaR9jrGu/view?usp=drive_link">مشاهدة الفيديو</a></div>
+  </div>
+  <style>.mg{width:540px;display:flex;flex-direction:column;align-items:center;gap:34px}.mg img{width:100%;height:320px;object-fit:cover;border-radius:16px;border:1.5px solid #E1E9FA}.mgb{background:#F0533F;color:#fff;font-family:'IBM Plex Sans Arabic';font-weight:600;font-size:28px;border-radius:40px;padding:14px 46px}</style>
+</section>
+
+<!-- 30 motion graphics 2 -->
+<section class="s">
+  <img class="logo" src="img/osarh_logo.png">
+  <div class="h" style="top:90px">الموشن جرافيك</div>
+  <div class="abs" style="left:80px;right:80px;top:280px;display:flex;justify-content:space-between;align-items:flex-start">
+    <div class="mg"><img src="img/mg2_6.jpg"><a class="mgb" href="https://drive.google.com/file/d/1dUCwWIiaKV1rbMJT3FdzMy3U-Ik9fNcF/view?usp=drive_link">مشاهدة الفيديو</a></div>
+    <div class="mg"><img src="img/mg2_5.jpg"><a class="mgb" href="https://drive.google.com/file/d/1EW8CVk0AI1iAOQrnobnFT14KjMwZldko/view?usp=drive_link">مشاهدة الفيديو</a></div>
+    <div class="mg"><img src="img/mg2_4.jpg"><a class="mgb" href="https://drive.google.com/file/d/1nInX9F1hVz6GLrj91LifsFVV3_gEwSQ-/view?usp=drive_link">مشاهدة الفيديو</a></div>
+  </div>
+</section>
+
+<!-- 31 divider -->
+<section class="s dark"><img class="logo" src="img/osarh_white.png"><div class="div-t"><img src="img/cloud_dark.png"><h2>العرض المالي</h2></div></section>
+
+<!-- 32 monthly cost -->
+<section class="s">
+  <img class="logo" src="img/osarh_logo.png">
+  <div class="h" style="top:36px">العرض المالي</div>
+  <div class="pill" style="left:780px;width:360px;top:150px;height:64px;font-size:30px">التكلفة الشهرية</div>
+  <table class="tbl" style="left:200px;width:1520px;top:250px">
+    <tr><th style="width:36%">اسم البند</th><th style="width:11%">الكمية</th><th style="width:14%">الوحدة</th><th style="width:17%">سعر الوحدة</th><th>السعر الإجمالي للبند</th></tr>
+    <tr><td class="k">الفيديوهات</td><td class="num">12</td><td>وحدة</td><td class="num">750</td><td class="num">9,000</td></tr>
+    <tr><td class="k">التصاميم الثابتة</td><td class="num">16</td><td>وحدة</td><td class="num">250</td><td class="num">4,000</td></tr>
+    <tr><td class="k">كتابة المحتوى</td><td class="num">28</td><td>وحدة</td><td>—</td><td class="num">2,000</td></tr>
+    <tr><td class="k">إدارة الحسابات (لينكدإن، إكس، إنستقرام)</td><td>—</td><td>—</td><td>—</td><td class="num">2,000</td></tr>
+    <tr class="tot"><td colspan="4">الإجمالي الشهري قبل ضريبة القيمة المضافة</td><td><span class="num">17,000</span> ريال</td></tr>
+  </table>
+  <div class="abs" style="right:200px;top:850px;font-size:26px;color:var(--ink)">* الأسعار بالريال السعودي ولا تشمل ضريبة القيمة المضافة 15%.</div>
+  <img class="abs" src="img/stamp.png" style="left:200px;top:820px;width:180px">
+</section>
+
+<!-- 33 contract total -->
+<section class="s">
+  <img class="logo" src="img/osarh_logo.png">
+  <div class="h" style="top:36px">العرض المالي</div>
+  <div class="pill" style="left:710px;width:500px;top:150px;height:64px;font-size:30px">إجمالي العقد لمدة 6 أشهر</div>
+  <table class="tbl" style="left:200px;width:1520px;top:240px">
+    <tr><th style="width:60%">البند</th><th>القيمة</th></tr>
+    <tr><td class="k">التكلفة الشهرية قبل ضريبة القيمة المضافة</td><td><span class="num">17,000</span> ريال</td></tr>
+    <tr><td class="k">الإجمالي لطول مدة العقد (6 أشهر)</td><td class="old"><span class="num">102,000</span> ريال</td></tr>
+    <tr><td class="k">الخصم الخاص الممنوح</td><td class="disc"><span class="num">17,000-</span> ريال</td></tr>
+    <tr class="hl"><td>الإجمالي بعد الخصم قبل ضريبة القيمة المضافة</td><td><span class="num">85,000</span> ريال</td></tr>
+    <tr><td class="k">ضريبة القيمة المضافة 15%</td><td><span class="num">12,750</span> ريال</td></tr>
+    <tr class="tot"><td>الإجمالي شامل ضريبة القيمة المضافة</td><td><span class="num">97,750</span> ريال</td></tr>
+  </table>
+  <div class="abs" style="right:200px;top:880px;font-size:26px;color:var(--ink)">خصم خاص بقيمة 17,000 ريال، أي ما يعادل تكلفة شهر كامل.</div>
+  <img class="abs" src="img/stamp.png" style="left:200px;top:850px;width:180px">
+</section>
+
+<!-- 34 payments -->
+<section class="s">
+  <img class="logo" src="img/osarh_logo.png">
+  <div class="h">جدول الدفعات</div>
+  <table class="tbl" style="left:200px;width:1520px;top:250px">
+    <tr><th style="width:8%">م</th><th style="width:42%">المخرجات المرتبطة بالمستخلص</th><th style="width:20%">نسبة الدفعة</th><th>المرحلة</th></tr>
+    <tr style="height:120px"><td class="num">1</td><td>عند توقيع العقد</td><td class="num">25%</td><td class="k">المستخلص الأول</td></tr>
+    <tr style="height:120px"><td class="num">2</td><td>إنجاز 50% من المشروع</td><td class="num">37.5%</td><td class="k">المستخلص الثاني</td></tr>
+    <tr style="height:120px"><td class="num">3</td><td>تسليم كامل المخرجات واعتمادها</td><td class="num">37.5%</td><td class="k">المستخلص الثالث</td></tr>
+  </table>
+</section>
+
+<!-- 35 clients -->
+<section class="s dark">
+  <img class="logo" src="img/osarh_white.png">
+  <div class="abs" style="left:0;right:0;top:110px;display:flex;justify-content:center;align-items:center;gap:22px"><span class="accent"></span><span class="plex" style="font-weight:600;font-size:60px">أبرز العملاء</span></div>
+  <img class="abs" src="img/panel35.png" style="left:98px;top:300px;width:1724px">
+</section>
+
+<!-- 36 government support -->
+<section class="s dark">
+  <img class="logo" src="img/osarh_white.png">
+  <div class="abs" style="left:0;right:0;top:170px;display:flex;justify-content:center;align-items:center;gap:22px"><span class="accent"></span><span class="plex" style="font-weight:600;font-size:60px">الدعم والاعتراف الحكومي</span></div>
+  <img class="abs" src="img/panel36.png" style="left:179px;top:394px;width:1561px">
+  <div class="abs plex" style="left:179px;width:1561px;top:700px;text-align:center;font-weight:700;font-size:44px;line-height:1.5;color:#0F7A93">مختارة ومدعومة من أبرز البرامج والمبادرات الوطنية<br>في السعودية</div>
+</section>
+
+<!-- 37 thanks -->
+<section class="s dark">
+  <div class="abs plex" style="left:0;right:0;top:330px;text-align:center;font-weight:500;font-size:190px">شكراً</div>
+  <img class="abs" src="img/osarh_white.png" style="left:810px;top:820px;width:300px">
+</section>
+
+</body>
+</html>
