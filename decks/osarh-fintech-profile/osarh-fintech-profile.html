@@ -253,11 +253,17 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:23px;bac
 /* =====================================================================
    إضافات هذا العرض (ضمن نظام القالب الرابع)
    ===================================================================== */
-/* الغلاف: شريط المنتجات */
-.cv .apps{left:760px;width:600px;gap:14px}
-.cv .apps span{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:21px;color:#fff;background:rgba(255,255,255,.14);border-radius:12px;padding:6px 18px;direction:ltr}
-.cv .tt{top:720px}
-.cv .meta{left:150px;top:780px}
+/* الغلاف: الشعار داخل الغيمة يساراً والعنوان يميناً */
+.cv .blob{left:90px;top:200px;width:880px;height:643px}
+.cv .mainlogo{left:180px;top:420px;width:520px}
+.cv .apps{left:150px;top:595px;width:600px;height:auto;background:#fff;border-radius:26px;padding:20px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:var(--sh)}
+.cv .apps img{height:44px;width:auto}
+.cv .apps i{display:none}
+.cv .tt{right:150px;top:340px;width:820px;text-align:right}
+.cv .tt .k{display:inline-block;font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:22px;color:var(--blue);background:#e8efff;border-radius:30px;padding:4px 20px;margin-bottom:18px}
+.cv .tt h1{font-size:92px;line-height:1.15}
+.cv .tt .bar{margin:28px 0 0 auto}
+.cv .tt p{font-size:34px;color:var(--text);margin-top:26px;line-height:1.55}
 
 /* عن عصارة: بطاقات المنتجات */
 .ab .prods{left:150px;top:250px;width:720px;display:grid;gap:26px;z-index:2}
@@ -337,6 +343,8 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:23px;bac
 .sig i svg{width:28px;height:21px;fill:#fff}
 .dk .sig i svg{fill:var(--indigo)}
 
+.ttl .klogo{height:58px;display:block;margin:-10px auto 14px}
+
 /* الشركاء */
 .cli .panel{display:block;padding:36px 50px}
 .cli .panel img{width:100%;height:100%;object-fit:contain;display:block}
@@ -364,9 +372,8 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:23px;bac
 <section class="s cv" data-n="01" data-nologo>
   <svg class="blob" viewBox="0 0 346 253"><use href="#cloud" fill="#dcefff"/></svg>
   <img class="mainlogo" src="../../assets/osarh_logo.png" alt="عصارة">
-  <div class="apps"><span>OSARH Pro</span><span>OSARH Teams</span><span>OSARH Lab</span></div>
-  <div class="tt"><h1>الملف التعريفي لعصارة</h1><p>حلول التدريب الرقمي والامتثال التنظيمي لشركات التقنية المالية والمدفوعات</p></div>
-  <div class="meta"><div><small>مقدّم إلى</small><b>شركات التقنية المالية</b></div><div><small>التاريخ</small><b>نوفمبر 2026</b></div></div>
+  <div class="apps"><img src="img/logo-pro.png" alt="OSARH Pro"><img src="img/logo-teams.png" alt="OSARH Teams"><img src="img/logo-lab.png" alt="OSARH Lab"></div>
+  <div class="tt"><span class="k">شركة تقنية سعودية</span><h1>الملف التعريفي<br>لعصارة</h1><span class="bar"></span><p>حلول التدريب والامتثال الرقمي<br>لشركات التقنية المالية والمدفوعات</p></div>
 </section>
 
 <!-- 02 عن عصارة -->
@@ -412,7 +419,7 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:23px;bac
 
 <!-- 05 مميزات برو -->
 <section class="s" data-n="05">
-  <div class="ttl" style="top:90px"><span class="k">OSARH Pro</span><h2>مميزات عصارة برو</h2><span class="bar"></span></div>
+  <div class="ttl" style="top:90px"><img class="klogo" src="img/logo-pro.png" alt="OSARH Pro"><h2>مميزات عصارة برو</h2><span class="bar"></span></div>
   <div class="c6">
     <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><div><h4>إطلاق بالذكاء الاصطناعي</h4><ul><li>إنشاء الموقع والمحتوى وأوصاف المنتجات</li><li>مساعد ذكي لتحليل الموقع واقتراح فرص التحسين</li></ul></div></div>
     <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="12" cy="14.5" r="3"/><path d="M9 14.5h6M12 11.5c1 1 1 5 0 6"/></svg></div><div><h4>موقع بهويتك الكاملة</h4><ul><li>موقع احترافي بهويتك ودومينك الخاص</li><li>قابل للتخصيص بما يتناسب مع نشاطك</li></ul></div></div>
@@ -442,7 +449,7 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:23px;bac
 
 <!-- 07 مميزات تيمز -->
 <section class="s" data-n="07">
-  <div class="ttl" style="top:90px"><span class="k">OSARH Teams</span><h2>مميزات عصارة تيمز</h2><span class="bar"></span></div>
+  <div class="ttl" style="top:90px"><img class="klogo" src="img/logo-teams.png" alt="OSARH Teams"><h2>مميزات عصارة تيمز</h2><span class="bar"></span></div>
   <div class="c6">
     <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M12 5V2l3 1.2-3 1.3M9 21v-5h6v5"/></svg></div><div><h4>أكاديمية بهويتك</h4><ul><li>أكاديمية متكاملة بهوية شركتك</li><li>شعارك ونطاقك الخاص</li></ul></div></div>
     <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></div><div><h4>إدارة التدريب والتطوير</h4><ul><li>إدارة البرامج والدورات</li><li>تخصيصها للموظفين ومتابعة تقدّمهم</li></ul></div></div>
@@ -469,7 +476,7 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:23px;bac
 
 <!-- 09 خدمات لاب -->
 <section class="s" data-n="09">
-  <div class="ttl" style="top:90px"><span class="k">OSARH Lab</span><h2>خدمات عصارة لاب</h2><span class="bar"></span></div>
+  <div class="ttl" style="top:90px"><img class="klogo" src="img/logo-lab.png" alt="OSARH Lab"><h2>خدمات عصارة لاب</h2><span class="bar"></span></div>
   <div class="c7">
     <div class="card"><span class="nm">01</span><h4>تحليل الاحتياج التدريبي</h4><p>تحليل احتياجات المنشأة وتحديد الفجوات وبناء الرحلات التعليمية المناسبة</p></div>
     <div class="card"><span class="nm">02</span><h4>تصميم وكتابة المحتوى</h4><p>ابتكار المحتوى وفق معايير التعليم الإلكتروني وتحويله إلى تجربة تعليمية</p></div>
@@ -551,7 +558,7 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:23px;bac
     <div class="card"><div class="tx"><span class="nm">03</span><h4>كشف ومكافحة الاحتيال في شركات المدفوعات</h4><div class="who">محمد عفانه</div></div><div class="pic"><svg class="cl" viewBox="0 0 346 253"><use href="#cloud" fill="#fff" opacity=".7"/></svg><img src="img/trainer-afaneh.png" alt=""></div></div>
     <div class="card"><div class="tx"><span class="nm">04</span><h4>كشف التزوير والتزييف للوثائق والمستندات</h4><div class="who">محمد البيز</div></div><div class="pic"><svg class="cl" viewBox="0 0 346 253"><use href="#cloud" fill="#fff" opacity=".7"/></svg><img src="img/trainer-albaiz.png" alt=""></div></div>
     <div class="card"><div class="tx"><span class="nm">05</span><h4>استمرارية الأعمال والجاهزية المؤسسية</h4><div class="who">علاء عادل</div></div><div class="pic"><svg class="cl" viewBox="0 0 346 253"><use href="#cloud" fill="#fff" opacity=".7"/></svg><img src="img/trainer-alaa.png" alt=""></div></div>
-    <div class="card"><div class="tx"><span class="nm">06</span><h4>إدارة المخاطر وبناء الجاهزية المؤسسية</h4><div class="who">متعب التميمي</div></div><div class="pic"><svg class="cl" viewBox="0 0 346 253"><use href="#cloud" fill="#fff" opacity=".7"/></svg><svg class="sil" viewBox="0 0 150 170"><circle cx="75" cy="52" r="34" fill="#a9bcf2"/><path d="M8,170 C12,118 40,96 75,96 C110,96 138,118 142,170 Z" fill="#a9bcf2"/></svg><small>صورة المدرب</small></div></div>
+    <div class="card"><div class="tx"><span class="nm">06</span><h4>إدارة المخاطر وبناء الجاهزية المؤسسية</h4><div class="who">متعب التميمي</div></div><div class="pic"><svg class="cl" viewBox="0 0 346 253"><use href="#cloud" fill="#fff" opacity=".7"/></svg><img src="img/trainer-muteb.png" alt=""></div></div>
   </div>
 </section>
 
