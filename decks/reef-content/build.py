@@ -127,7 +127,7 @@ LOGO = "../../assets/osarh_logo.png"; LOGOW = "../../assets/osarh_white.png"; RE
 
 SCRIPT = """
 const LOGO='%s', LOGOW='%s', REEF='%s';
-const SIG=`<svg viewBox="0 0 70 48"><rect x="24" y="4" width="42" height="42" fill="#1c1c9e"/><circle cx="17" cy="25" r="15" fill="#f5b544"/><text x="46" y="30.5" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-weight="700" font-size="17" fill="#fff">AA</text></svg><div><b>عبدالله العطاس</b><small>ABDULLAH ALATTAS</small></div>`;
+const SIG=`<svg viewBox="0 0 70 48"><rect x="24" y="4" width="42" height="42" fill="#1c1c9e"/><circle cx="17" cy="25" r="15" fill="#f5b544"/></svg><div><b>شركة عصارة العالمية</b><small>OSARH INTERNATIONAL</small></div>`;
 const CROSS=c=>`<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="none" stroke="${c}" stroke-width="2"/><path d="M11 0v22M0 11h22" stroke="${c}" stroke-width="2"/></svg>`;
 document.querySelectorAll('.sig').forEach(e=>e.innerHTML=SIG);
 const all=[...document.querySelectorAll('section.s')]; const total=all.length;
@@ -180,7 +180,6 @@ def cover(kind, title, sub):
   <div class="meta" style="top:400px">
     <div><small>مقدّم إلى</small><img src="{REEF}" alt="أكاديمية ريف السعودية" style="height:92px;margin-top:10px"></div>
     <div><small>مقدّم من</small><b>شركة عصارة العالمية</b></div>
-    <div><small>إعداد</small><b>عبدالله العطاس</b></div>
   </div>
   <div class="ft" style="left:auto"><div class="sig"></div></div>
 </section>
@@ -539,7 +538,7 @@ T.append(table("الجودة والمطابقة", "سجل المخاطر", "سج
 # ---- 05
 T.append(divider(5, 6, "الفريق والخبرات", "فريق داخلي من 28 متخصصاً، وسابقة أعمال مع جهات حكومية وخاصة."))
 T.append(team4("الفريق والخبرات", "القيادة", "من خلف العمل", "قيادة المشروع", [
- ("عبدالله العطاس", "مدير المشروع", "ماجستير إدارة أعمال · PMP · 10 سنوات", "ع"),
+ ("مدير المشروع", "إدارة الاتفاقية", "ماجستير إدارة أعمال · PMP · 10 سنوات", "م"),
  ("علي العسيري", "قائد التصميم التعليمي", "دكتوراه لغة عربية · 14 سنة", "ع"),
  ("معتز العنزي", "قائد الرسوم المتحركة", "22 سنة خبرة", "م"),
  ("ماجد بن رجساء", "قائد إنتاج الفيديو", "18 سنة خبرة", "م"),
