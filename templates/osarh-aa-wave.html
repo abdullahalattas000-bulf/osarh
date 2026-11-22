@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>قوالب عصارة — القالب الرابع · الموجة</title>
+<link rel="stylesheet" href="fonts-aa.css">
+<style>
+/* =====================================================================
+   OSARH × AA — القالب الرابع «الموجة» (Wave)
+   مأخوذ من خلفية عروض عصارة الأصلية: خلفية فاتحة بهالة سماوية + موجة
+   نيلية أسفل اليسار، وشرائح أقسام نيلية بموجة زرقاء — مع تحسين النظام
+   ===================================================================== */
+:root{
+  --indigo:#1c1c9e; --blue:#254cef; --blue2:#3d6bff; --sky:#dcefff; --ice:#f3f8ff; --aqua:#d6f5fa;
+  --gold:#f5b544; --coral:#f15a4a;
+  --ink:#141a5c; --text:#3b4166; --muted:#7c84a6; --line:#e3e9f7; --card:#ffffff;
+  --sh:0 24px 60px -34px rgba(28,28,158,.35);
+}
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#cfd6e6}
+body{font-family:"Osarh Text","IBM Plex Sans Arabic",sans-serif;color:var(--text);font-size:28px;line-height:1.7;font-synthesis:weight;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,h4,.h{font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--ink);font-weight:700;line-height:1.25}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.n{font-family:"IBM Plex Sans Arabic";font-weight:700;font-variant-numeric:tabular-nums}
+.s{width:1920px;height:1080px;position:relative;overflow:hidden;page-break-after:always;margin:0 auto 40px;
+  background:
+    radial-gradient(1000px 620px at 100% 0%,#d9edff 0%,rgba(217,237,255,0) 72%),
+    radial-gradient(760px 460px at 28% 100%,#d4f4fa 0%,rgba(212,244,250,0) 70%),
+    linear-gradient(180deg,#f6faff 0%,#ffffff 60%)}
+.s:last-child{page-break-after:auto}
+@media print{.s{margin:0}}
+.s>*{position:absolute}
+.wv{inset:0;pointer-events:none;z-index:0}
+.wv svg{width:1920px;height:1080px;display:block}
+.dk{background:#1d1c9e;color:#d5dbff}
+.dk h1,.dk h2,.dk h3{color:#fff}
+
+/* ---------- الإطار ---------- */
+.logo{top:50px;left:70px;height:46px;z-index:3}
+.ft{bottom:40px;right:90px;display:flex;align-items:center;gap:22px;z-index:3;font-family:"IBM Plex Sans Arabic"}
+.pg{font-size:20px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.pg b{width:46px;height:46px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--indigo);font-size:19px;box-shadow:var(--sh)}
+.sig{display:flex;align-items:center;gap:12px;line-height:1.2;padding-right:22px;border-right:1.5px solid var(--line)}
+.sig i{width:46px;height:46px;border-radius:14px 14px 14px 4px;background:var(--indigo);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:17px;color:var(--gold);letter-spacing:-.5px}
+.sig b{display:block;font-size:17px;color:var(--ink);font-weight:600}
+.sig small{font-size:12.5px;letter-spacing:2px;color:var(--muted)}
+.dk .pg{color:#aeb8f5}.dk .pg b{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;box-shadow:none}
+.dk .sig{border-color:rgba(255,255,255,.2)}.dk .sig i{background:#fff;color:var(--indigo)}.dk .sig b{color:#fff}.dk .sig small{color:#aeb8f5}
+
+/* ---------- العنوان الموحّد ---------- */
+.ttl{top:110px;right:160px;left:160px;text-align:center;z-index:2}
+.ttl .k{display:inline-block;font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:21px;color:var(--blue);background:#e8efff;border-radius:30px;padding:4px 20px;margin-bottom:16px}
+.ttl h2{font-size:64px;letter-spacing:-.3px}
+.ttl p{font-size:25px;color:var(--muted);margin-top:10px}
+.ttl.r{text-align:right;left:auto;width:900px}
+.bar{display:block;width:84px;height:7px;border-radius:4px;background:var(--blue);margin:20px auto 0}
+.ttl.r .bar{margin-right:0}
+.z{z-index:2}
+
+/* ---------- عناصر مشتركة ---------- */
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:28px;box-shadow:var(--sh)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:23px;color:#fff;background:var(--blue);border-radius:40px;padding:14px 40px;box-shadow:0 16px 34px -18px rgba(37,76,239,.7)}
+.note{background:#e9f0ff;border-radius:22px;padding:18px 36px;font-family:"IBM Plex Sans Arabic";font-size:22px;font-weight:500;color:var(--ink);text-align:center}
+.ph{background:repeating-linear-gradient(135deg,#e4ecfb 0 18px,#eef3fd 18px 36px);display:grid;place-items:center;color:var(--muted);font-size:20px;font-family:"IBM Plex Sans Arabic"}
+.ph span{background:#fff;padding:8px 20px;border-radius:24px;border:1px dashed #c3cde8}
+.ic{width:96px;height:96px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 12px #e3ebff}
+.ic svg{width:44px;height:44px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.num{width:58px;height:58px;border-radius:50%;border:3px solid var(--blue);background:#fff;display:grid;place-items:center;font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:21px;color:var(--indigo)}
+
+/* ---------- الجدول ---------- */
+table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:23px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:var(--sh);border:1.5px solid var(--line)}
+.tb th{background:var(--blue);color:#fff;font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:22px;padding:18px 28px;text-align:center}
+.tb td{padding:16px 28px;border-top:1px solid var(--line);text-align:center;color:var(--text)}
+.tb td:first-child{font-family:"IBM Plex Sans Arabic";font-weight:600;color:var(--ink);text-align:right}
+.tb tr:nth-child(even) td{background:#f6f9ff}
+.tb tfoot td{background:var(--indigo)!important;color:#fff!important;font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:24px}
+.tb .neg{color:var(--coral);font-weight:600}
+.tb del{color:var(--muted)}
+
+/* 01 الغلاف */
+.cv .blob{left:600px;top:50px;width:900px;height:658px;z-index:0}
+.cv .mainlogo{left:740px;top:200px;width:640px;z-index:2}
+.cv .apps{left:800px;top:380px;width:520px;height:86px;border-radius:50px;background:var(--indigo);display:flex;align-items:center;justify-content:center;gap:16px;z-index:2;padding:0 30px}
+.cv .apps i{width:66px;height:52px;border-radius:12px;background:rgba(255,255,255,.14)}
+.cv .vsep{left:520px;top:200px;width:3px;height:290px;background:var(--indigo);border-radius:2px;z-index:2}
+.cv .partner{left:90px;top:250px;width:380px;height:180px;border-radius:24px;z-index:2}
+.cv .tt{right:150px;top:740px;width:1100px;text-align:right;z-index:2}
+.cv .tt h1{font-size:72px}
+.cv .tt p{font-size:28px;color:var(--muted);margin-top:8px}
+.cv .meta{left:560px;top:790px;z-index:2;display:flex;gap:50px;font-family:"IBM Plex Sans Arabic"}
+.cv .meta div{line-height:1.4;border-right:4px solid var(--blue);padding-right:18px}
+.cv .meta small{display:block;font-size:19px;color:var(--muted)}
+.cv .meta b{font-size:25px;color:var(--ink);font-weight:600}
+
+/* 02 الأجندة */
+.ag .ttl{top:200px;right:150px;left:auto;width:600px;text-align:right}
+.ag .ttl h2{font-size:82px;line-height:1.2}
+.ag .list{left:150px;top:180px;width:1020px;display:grid;grid-template-columns:1fr 1fr;gap:26px 36px}
+.ag .it{display:grid;grid-template-columns:76px 1fr;gap:20px;align-items:start;padding:28px 30px}
+.ag .it .nb{width:76px;height:76px;border-radius:22px;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:28px}
+.ag .it h4{font-size:30px;margin-top:2px}
+.ag .it p{font-size:21px;color:var(--muted);line-height:1.55;margin-top:4px}
+.ag .it.on{background:var(--indigo);border-color:var(--indigo)}
+.ag .it.on h4{color:#fff}.ag .it.on p{color:#b8c2ff}.ag .it.on .nb{background:#fff;color:var(--indigo)}
+
+/* 03 فاصل */
+.sec .tt{right:0;left:0;top:420px;text-align:center;z-index:2}
+.sec .tt .k{font-family:"IBM Plex Sans Arabic";font-size:24px;font-weight:600;color:#aeb8f5;letter-spacing:.5px}
+.sec h2{font-size:104px;display:inline-flex;align-items:center;gap:34px;margin-top:6px}
+.sec h2 svg{width:110px;height:80px}
+.sec .tt p{font-size:28px;color:#c3cbff;margin-top:12px}
+
+/* 04 نص + صورة */
+.ab .tx{right:150px;top:200px;width:880px;z-index:2}
+.ab .tx h2{font-size:68px}
+.ab .tx p.ld{font-size:26px;margin-top:24px;color:var(--text)}
+.ab ul{list-style:none;margin-top:26px}
+.ab li{display:grid;grid-template-columns:40px 1fr;font-size:25px;padding:12px 0;border-top:1px solid var(--line)}
+.ab li:before{content:"";width:14px;height:14px;border-radius:50%;background:var(--blue);margin-top:14px;box-shadow:0 0 0 6px #e3ebff}
+.ab li b{font-family:"IBM Plex Sans Arabic";color:var(--indigo);font-weight:600}
+.ab .mock{left:130px;top:220px;width:740px;z-index:2}
+.ab .mock .scr{height:470px;border-radius:22px 22px 0 0;border:14px solid #1b1d2b;border-bottom:0;overflow:hidden;position:relative}
+.ab .mock .scr .ph{position:absolute;inset:0}
+.ab .mock .base{height:26px;margin:0 -50px;background:linear-gradient(#d9dce6,#a9adbd);border-radius:0 0 30px 30px}
+
+/* 05 مراحل بأيقونات */
+.flow{right:150px;left:150px;top:400px;display:flex;justify-content:space-between;align-items:flex-start;z-index:2}
+.flow .st{width:300px;text-align:center}
+.flow .st .ic{margin:0 auto 34px}
+.flow .st h4{font-size:30px}
+.flow .st p{font-size:21px;color:var(--muted);margin-top:8px;line-height:1.55}
+.flow .ar{width:60px;height:96px;display:grid;place-items:center;color:var(--blue)}
+.flow .ar svg{width:34px;height:34px;stroke:var(--blue);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* 06 جدول */
+.tw{right:150px;left:150px;top:320px;z-index:2}
+
+/* 07 بطاقات 5 */
+.c5{right:110px;left:110px;top:400px;display:grid;grid-template-columns:repeat(5,1fr);gap:24px;z-index:2}
+.c5 .card{padding:40px 30px 34px;text-align:center}
+.c5 .card .nm{font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:20px;color:var(--blue);background:#e8efff;border-radius:20px;padding:2px 14px;display:inline-block}
+.c5 h4{font-size:30px;color:var(--blue);margin-top:18px;line-height:1.3}
+.c5 p{font-size:20px;color:var(--muted);margin-top:12px;line-height:1.6}
+
+/* 08 SWOT */
+.sw4{right:110px;left:110px;top:330px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;z-index:2}
+.sw4 .card{padding:30px 30px 34px;min-height:470px}
+.sw4 .hd{font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:25px;color:#fff;background:var(--blue);border-radius:16px;padding:12px 18px;text-align:center;display:flex;align-items:center;justify-content:center;gap:12px}
+.sw4 .hd b{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:20px}
+.sw4 .card:nth-child(2) .hd{background:var(--indigo)}
+.sw4 .card:nth-child(3) .hd{background:#3d6bff}
+.sw4 .card:nth-child(4) .hd{background:#141a5c}
+.sw4 ul{list-style:none;margin-top:22px}
+.sw4 li{font-size:21px;padding:12px 0;border-bottom:1px dashed var(--line);line-height:1.55;display:grid;grid-template-columns:24px 1fr}
+.sw4 li:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue);margin-top:13px}
+
+/* 09 صندوقان + شريط */
+.st2{right:150px;left:150px;z-index:2}
+.st2.hero{top:330px;padding:40px 50px;background:linear-gradient(135deg,#eaf1ff,#f6f9ff);border:1.5px solid #d8e3ff;border-radius:28px}
+.st2 h3{font-size:34px;color:var(--indigo)}
+.st2 p{font-size:23px;color:var(--text);margin-top:10px;line-height:1.7}
+.st2.two{top:600px;display:grid;grid-template-columns:1fr 1fr;gap:30px;background:none;border:0;padding:0}
+.st2.two .card{padding:36px 44px}
+
+/* 10 خط زمني */
+.tl{right:110px;left:110px;top:330px;z-index:2}
+.tl .line{position:absolute;top:29px;right:12%;left:12%;border-top:3px dotted #b8c8f5}
+.tl .row{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.tl .col{text-align:center}
+.tl .num{margin:0 auto 26px}
+.tl .card{padding:30px 28px;min-height:300px}
+.tl h4{font-size:30px;color:var(--blue)}
+.tl .w{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:20px;color:var(--ink);margin-top:4px}
+.tl p{font-size:20px;color:var(--muted);margin-top:12px;line-height:1.6}
+.tl .on .num{background:var(--blue);color:#fff}
+.tl .on .card{border-color:var(--blue);box-shadow:0 0 0 4px #dbe5ff,var(--sh)}
+
+/* 11 نسب */
+.pc{right:110px;left:110px;top:360px;display:grid;grid-template-columns:repeat(5,1fr);gap:24px;z-index:2}
+.pc .card{padding:40px 24px 34px;text-align:center}
+.pc .rg{width:150px;height:150px;margin:0 auto 24px;position:relative}
+.pc .rg svg{width:150px;height:150px;transform:rotate(-90deg)}
+.pc .rg b{position:absolute;inset:0;display:grid;place-items:center;font-family:"IBM Plex Sans Arabic";font-size:38px;color:var(--indigo)}
+.pc h4{font-size:27px}
+.pc p{font-size:19px;color:var(--muted);margin-top:8px;line-height:1.55}
+
+/* 12 أيقونات 4 */
+.c4{right:150px;left:150px;top:330px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;z-index:2}
+.c4 .card{padding:44px 30px 36px;text-align:center}
+.c4 .ic{margin:0 auto 32px}
+.c4 h4{font-size:29px;color:var(--blue)}
+.c4 p{font-size:20px;color:var(--muted);margin-top:10px;line-height:1.6}
+.cta{left:0;right:0;bottom:170px;text-align:center;z-index:2}
+
+/* 13 معرض فيديو */
+.gal{right:150px;left:150px;top:310px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;z-index:2}
+.gal .th{height:330px;border-radius:24px;overflow:hidden;position:relative;box-shadow:var(--sh)}
+.gal .th .ph{position:absolute;inset:0}
+.gal .th .play{position:absolute;inset:0;display:grid;place-items:center}
+.gal .th .play i{width:90px;height:90px;border-radius:50%;background:rgba(28,28,158,.85);display:grid;place-items:center}
+.gal .th .play svg{width:34px;height:34px;fill:#fff;margin-left:-6px}
+.gal .cap{text-align:center;margin-top:26px}
+.gal .cap h4{font-size:27px}
+.gal .cap .pill{background:var(--coral);box-shadow:0 14px 30px -16px rgba(241,90,74,.8);font-size:20px;padding:10px 30px;margin-top:14px}
+
+/* 14 دراسة حالة */
+.cs .tx{right:150px;top:240px;width:640px;z-index:2}
+.cs .tx .k{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:24px;color:var(--ink);display:flex;align-items:center;gap:12px}
+.cs .tx .k:before{content:"";width:22px;height:22px;border-radius:6px;background:var(--blue)}
+.cs .tx h2{font-size:76px;color:var(--blue);margin-top:14px}
+.cs .tx p{font-size:25px;color:var(--muted);margin-top:14px}
+.cs .kp{display:flex;gap:20px;margin-top:40px}
+.cs .kp div{padding:22px 28px;line-height:1.25}
+.cs .kp b{display:block;font-family:"IBM Plex Sans Arabic";font-size:46px;color:var(--indigo)}
+.cs .kp span{font-size:19px;color:var(--muted)}
+.cs .cl{left:130px;top:150px;width:220px;height:150px;border-radius:22px;z-index:2}
+.cs .grid{left:130px;top:340px;width:960px;display:grid;grid-template-columns:1fr 1fr;gap:22px;z-index:2}
+.cs .grid .ph{height:280px;border-radius:22px}
+
+/* 15 مالي */
+.fin{right:150px;left:150px;top:330px;z-index:2}
+.fin .sub{display:block;width:max-content;margin:0 auto 26px}
+.stamp{left:150px;top:150px;width:150px;height:150px;border-radius:50%;border:4px dashed #b6c4ef;display:grid;place-items:center;color:var(--muted);font-family:"IBM Plex Sans Arabic";font-size:19px;z-index:2;transform:rotate(-12deg)}
+.fnote{right:150px;bottom:150px;font-size:19px;color:var(--muted);z-index:2}
+
+/* 16 العملاء */
+.cli .panel{left:180px;right:180px;top:280px;height:600px;background:#fff;border-radius:60px;padding:56px 70px;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);gap:22px;z-index:2}
+.cli .panel i{border-radius:16px;background:repeating-linear-gradient(135deg,#eef2fc 0 12px,#f6f8fe 12px 24px);border:1px dashed #cdd6ef}
+.cli .ttl{top:130px}
+.cli .ttl h2{display:inline-flex;align-items:center;gap:18px}
+.cli .ttl h2:before{content:"";width:26px;height:26px;border-radius:6px;background:var(--blue)}
+
+/* 17 الختام */
+.end .tt{left:0;right:0;top:330px;text-align:center;z-index:2}
+.end h2{font-size:150px;line-height:1.1}
+.end p{font-size:28px;color:#c3cbff;margin-top:6px}
+.end .lg{left:0;right:0;top:700px;text-align:center;z-index:2}
+.end .lg img{height:56px}
+.end .ct{left:0;right:0;top:600px;display:flex;justify-content:center;gap:24px;z-index:2}
+.end .ct span{font-family:"IBM Plex Sans Arabic";font-size:22px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:30px;padding:8px 26px}
+
+/* 18 الدليل */
+.gd{right:150px;left:150px;top:320px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:50px;z-index:2}
+.gd h3{font-size:27px;margin-bottom:20px}
+.gd .sws{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gd .sws div{height:120px;border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;justify-content:flex-end;font-family:"IBM Plex Sans Arabic";font-size:17px;line-height:1.3;color:#fff}
+.gd .sws small{direction:ltr;text-align:right;font-size:14px;opacity:.85}
+.gd .ru{list-style:none}
+.gd .ru li{font-size:20px;padding:11px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:30px 1fr;line-height:1.5}
+.gd .ru li:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue);margin-top:12px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f4cf0"/><stop offset=".55" stop-color="#1d2dc2"/><stop offset="1" stop-color="#1a22a8"/></linearGradient>
+  <linearGradient id="gw2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a4cf0"/><stop offset=".7" stop-color="#1f2bb8"/><stop offset="1" stop-color="#1d1c9e" stop-opacity="0"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3d6bff" stop-opacity=".45"/><stop offset="1" stop-color="#3d6bff" stop-opacity="0"/></radialGradient>
+  <!-- الموجة الفاتحة: أسفل اليسار -->
+  <symbol id="waveL" viewBox="0 0 1920 1080"><path d="M0,700 C70,800 140,955 235,1022 C320,1066 400,1058 486,1080 L0,1080 Z" fill="url(#gw)"/></symbol>
+  <!-- موجة شرائح الأقسام -->
+  <symbol id="waveD" viewBox="0 0 1920 1080">
+    <path d="M0,380 C170,450 310,620 390,800 C445,905 520,930 650,936 C780,942 840,1010 880,1080 L0,1080 Z" fill="url(#gw2)"/>
+    <ellipse cx="1650" cy="160" rx="520" ry="360" fill="url(#glow)" opacity=".35"/>
+  </symbol>
+  <!-- غيمة عصارة -->
+  <symbol id="cloud" viewBox="0 0 346 253"><path d="M125,250 A125,125 0 1 1 237,69.5 Q248,100 268,100 A75,75 0 0 1 268,250 Z"/></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+</defs></svg>
+
+<!-- 01 الغلاف -->
+<section class="s cv" data-n="01" data-nologo>
+  <svg class="blob" viewBox="0 0 346 253"><use href="#cloud" fill="#dcefff"/></svg>
+  <img class="mainlogo" src="../assets/osarh_logo.png" alt="عصارة">
+  <div class="apps"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="vsep"></div>
+  <div class="partner ph"><span>شعار الجهة</span></div>
+  <div class="tt"><h1>عنوان العرض التقديمي</h1><p>سطر تعريفي قصير يوضح موضوع العرض</p></div>
+  <div class="meta"><div><small>مقدّم إلى</small><b>اسم الجهة</b></div><div><small>التاريخ</small><b>الشهر 2026</b></div></div>
+</section>
+
+<!-- 02 الأجندة -->
+<section class="s ag" data-n="02">
+  <div class="ttl"><span class="k">جدول الأعمال</span><h2>أجندة<br>العرض</h2><span class="bar" style="margin-right:0"></span></div>
+  <div class="list">
+    <div class="it card on"><div class="nb">01</div><div><h4>عنوان المحور الأول</h4><p>وصف مختصر للمحور في سطر واحد</p></div></div>
+    <div class="it card"><div class="nb">02</div><div><h4>عنوان المحور الثاني</h4><p>وصف مختصر للمحور في سطر واحد</p></div></div>
+    <div class="it card"><div class="nb">03</div><div><h4>عنوان المحور الثالث</h4><p>وصف مختصر للمحور في سطر واحد</p></div></div>
+    <div class="it card"><div class="nb">04</div><div><h4>عنوان المحور الرابع</h4><p>وصف مختصر للمحور في سطر واحد</p></div></div>
+    <div class="it card"><div class="nb">05</div><div><h4>عنوان المحور الخامس</h4><p>وصف مختصر للمحور في سطر واحد</p></div></div>
+    <div class="it card"><div class="nb">06</div><div><h4>عنوان المحور السادس</h4><p>وصف مختصر للمحور في سطر واحد</p></div></div>
+  </div>
+</section>
+
+<!-- 03 فاصل قسم -->
+<section class="s dk sec" data-n="03">
+  <div class="tt"><div class="k">القسم 01</div><h2>عنوان القسم<svg viewBox="0 0 346 253"><use href="#cloud" fill="#fff"/></svg></h2><p>سطر تعريفي قصير عن محتوى القسم</p></div>
+</section>
+
+<!-- 04 نص + صورة -->
+<section class="s ab" data-n="04">
+  <div class="tx">
+    <h2>عنوان الشريحة؟</h2>
+    <p class="ld"><b style="color:var(--indigo);font-family:'IBM Plex Sans Arabic'">كلمة مفتاحية</b> فقرة تمهيدية من سطرين أو ثلاثة تشرح الفكرة الرئيسية للشريحة بلغة واضحة ومباشرة.</p>
+    <ul>
+      <li><span><b>النقطة الأولى</b> شرح مختصر في سطر واحد.</span></li>
+      <li><span><b>النقطة الثانية</b> شرح مختصر في سطر واحد.</span></li>
+      <li><span><b>النقطة الثالثة</b> شرح مختصر في سطر واحد.</span></li>
+      <li><span><b>النقطة الرابعة</b> شرح مختصر في سطر واحد.</span></li>
+    </ul>
+  </div>
+  <div class="mock"><div class="scr"><div class="ph"><span>لقطة شاشة / صورة</span></div></div><div class="base"></div></div>
+</section>
+
+<!-- 05 مراحل بأيقونات -->
+<section class="s" data-n="05">
+  <div class="ttl"><h2>عنوان الشريحة الرئيسي</h2><p>سطر فرعي يشرح الفكرة باختصار</p><span class="bar"></span></div>
+  <div class="flow">
+    <div class="st"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div><h4>المرحلة الأولى</h4><p>وصف قصير للمرحلة</p></div>
+    <div class="ar"><svg viewBox="0 0 24 24"><use href="#arr"/></svg></div>
+    <div class="st"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div><h4>المرحلة الثانية</h4><p>وصف قصير للمرحلة</p></div>
+    <div class="ar"><svg viewBox="0 0 24 24"><use href="#arr"/></svg></div>
+    <div class="st"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3.3-6 6.5-6s6 2 6.5 6M16 4.5a3.5 3.5 0 010 7M18 14c2 .7 3.3 2.6 3.5 6"/></svg></div><h4>المرحلة الثالثة</h4><p>وصف قصير للمرحلة</p></div>
+    <div class="ar"><svg viewBox="0 0 24 24"><use href="#arr"/></svg></div>
+    <div class="st"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h4>المرحلة الرابعة</h4><p>وصف قصير للمرحلة</p></div>
+  </div>
+  <div class="cta" style="bottom:190px"><span class="pill">رسالة ختامية للشريحة في سطر واحد</span></div>
+</section>
+
+<!-- 06 جدول -->
+<section class="s" data-n="06">
+  <div class="ttl"><h2>عنوان الجدول</h2><span class="bar"></span></div>
+  <div class="tw">
+    <table class="tb">
+      <thead><tr><th style="width:30%">العمود الأول</th><th>العمود الثاني</th><th>العمود الثالث</th></tr></thead>
+      <tbody>
+        <tr><td>البند الأول</td><td>قيمة</td><td>قيمة</td></tr>
+        <tr><td>البند الثاني</td><td>قيمة</td><td>قيمة</td></tr>
+        <tr><td>البند الثالث</td><td>قيمة</td><td>قيمة</td></tr>
+        <tr><td>البند الرابع</td><td>قيمة</td><td>قيمة</td></tr>
+        <tr><td>البند الخامس</td><td>قيمة</td><td>قيمة</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note z" style="right:450px;left:450px;top:810px">ملاحظة أو خلاصة الجدول في سطر واحد</div>
+</section>
+
+<!-- 07 بطاقات خمس -->
+<section class="s" data-n="07">
+  <div class="ttl"><h2>عنوان الشريحة الرئيسي</h2><p>سطر فرعي يشرح الفكرة باختصار</p><span class="bar"></span></div>
+  <div class="c5">
+    <div class="card"><span class="nm">01</span><h4>عنوان البطاقة</h4><p>وصف مختصر من سطرين</p></div>
+    <div class="card"><span class="nm">02</span><h4>عنوان البطاقة</h4><p>وصف مختصر من سطرين</p></div>
+    <div class="card"><span class="nm">03</span><h4>عنوان البطاقة</h4><p>وصف مختصر من سطرين</p></div>
+    <div class="card"><span class="nm">04</span><h4>عنوان البطاقة</h4><p>وصف مختصر من سطرين</p></div>
+    <div class="card"><span class="nm">05</span><h4>عنوان البطاقة</h4><p>وصف مختصر من سطرين</p></div>
+  </div>
+</section>
+
+<!-- 08 SWOT / أربعة أعمدة -->
+<section class="s" data-n="08">
+  <div class="ttl" style="top:90px"><h2>عنوان التحليل</h2><span class="bar"></span></div>
+  <div class="sw4">
+    <div class="card"><div class="hd"><b>S</b>نقاط القوة</div><ul><li>عنصر أول</li><li>عنصر ثانٍ</li><li>عنصر ثالث</li></ul></div>
+    <div class="card"><div class="hd"><b>W</b>نقاط الضعف</div><ul><li>عنصر أول</li><li>عنصر ثانٍ</li><li>عنصر ثالث</li></ul></div>
+    <div class="card"><div class="hd"><b>O</b>الفرص</div><ul><li>عنصر أول</li><li>عنصر ثانٍ</li><li>عنصر ثالث</li></ul></div>
+    <div class="card"><div class="hd"><b>T</b>التحديات</div><ul><li>عنصر أول</li><li>عنصر ثانٍ</li><li>عنصر ثالث</li></ul></div>
+  </div>
+  <div class="note z" style="right:520px;left:520px;top:850px">خلاصة التحليل في سطر واحد</div>
+</section>
+
+<!-- 09 هدف + صندوقان -->
+<section class="s" data-n="09">
+  <div class="ttl" style="top:90px"><h2>عنوان الشريحة الرئيسي</h2><span class="bar"></span></div>
+  <div class="st2 hero"><h3>العنوان الأبرز</h3><p>فقرة رئيسية من سطرين تشرح الهدف أو الفكرة المحورية التي تبنى عليها بقية الشريحة.</p></div>
+  <div class="st2 two">
+    <div class="card"><h3>عنوان الصندوق الأول</h3><p>فقرة قصيرة من سطرين أو ثلاثة تشرح هذا الجانب.</p></div>
+    <div class="card"><h3>عنوان الصندوق الثاني</h3><p>فقرة قصيرة من سطرين أو ثلاثة تشرح هذا الجانب.</p></div>
+  </div>
+</section>
+
+<!-- 10 خط زمني -->
+<section class="s" data-n="10">
+  <div class="ttl" style="top:90px"><h2>عنوان الخطة الزمنية</h2><span class="bar"></span></div>
+  <div class="tl"><div class="line"></div>
+    <div class="row">
+      <div class="col on"><div class="num">01</div><div class="card"><h4>المرحلة</h4><div class="w">الفترة الزمنية</div><p>وصف مختصر لما يتم في هذه المرحلة</p></div></div>
+      <div class="col"><div class="num">02</div><div class="card"><h4>المرحلة</h4><div class="w">الفترة الزمنية</div><p>وصف مختصر لما يتم في هذه المرحلة</p></div></div>
+      <div class="col"><div class="num">03</div><div class="card"><h4>المرحلة</h4><div class="w">الفترة الزمنية</div><p>وصف مختصر لما يتم في هذه المرحلة</p></div></div>
+      <div class="col"><div class="num">04</div><div class="card"><h4>المرحلة</h4><div class="w">الفترة الزمنية</div><p>وصف مختصر لما يتم في هذه المرحلة</p></div></div>
+    </div>
+  </div>
+  <div class="note z" style="right:520px;left:520px;top:850px">ملاحظة على الخطة في سطر واحد</div>
+</section>
+
+<!-- 11 نسب مئوية -->
+<section class="s" data-n="11">
+  <div class="ttl"><h2>عنوان التوزيع</h2><p>سطر فرعي يشرح الفكرة باختصار</p><span class="bar"></span></div>
+  <div class="pc">
+    <div class="card"><div class="rg"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#e8efff" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="#1c1c9e" stroke-width="14" stroke-linecap="round" stroke-dasharray="136 390"/></svg><b>35%</b></div><h4>البند الأول</h4><p>وصف قصير</p></div>
+    <div class="card"><div class="rg"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#e8efff" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="#254cef" stroke-width="14" stroke-linecap="round" stroke-dasharray="97 390"/></svg><b>25%</b></div><h4>البند الثاني</h4><p>وصف قصير</p></div>
+    <div class="card"><div class="rg"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#e8efff" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="#3d6bff" stroke-width="14" stroke-linecap="round" stroke-dasharray="78 390"/></svg><b>20%</b></div><h4>البند الثالث</h4><p>وصف قصير</p></div>
+    <div class="card"><div class="rg"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#e8efff" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="#6f93ff" stroke-width="14" stroke-linecap="round" stroke-dasharray="39 390"/></svg><b>10%</b></div><h4>البند الرابع</h4><p>وصف قصير</p></div>
+    <div class="card"><div class="rg"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#e8efff" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="#a9bfff" stroke-width="14" stroke-linecap="round" stroke-dasharray="39 390"/></svg><b>10%</b></div><h4>البند الخامس</h4><p>وصف قصير</p></div>
+  </div>
+</section>
+
+<!-- 12 أيقونات أربع -->
+<section class="s" data-n="12">
+  <div class="ttl" style="top:90px"><h2>عنوان الخدمة</h2><p>سطر فرعي يشرح الفكرة باختصار</p><span class="bar"></span></div>
+  <div class="c4">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></div><h4>عنوان البطاقة</h4><p>وصف مختصر من سطرين يشرح هذا العنصر</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div><h4>عنوان البطاقة</h4><p>وصف مختصر من سطرين يشرح هذا العنصر</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div><h4>عنوان البطاقة</h4><p>وصف مختصر من سطرين يشرح هذا العنصر</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h4>عنوان البطاقة</h4><p>وصف مختصر من سطرين يشرح هذا العنصر</p></div>
+  </div>
+  <div class="cta"><span class="pill">رسالة ختامية للشريحة في سطر واحد</span></div>
+</section>
+
+<!-- 13 معرض فيديو -->
+<section class="s" data-n="13">
+  <div class="ttl" style="top:90px"><h2>عنوان المعرض</h2><span class="bar"></span></div>
+  <div class="gal">
+    <div><div class="th"><div class="ph"></div><div class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></div></div><div class="cap"><h4>عنوان العمل</h4><span class="pill">مشاهدة الفيديو</span></div></div>
+    <div><div class="th"><div class="ph"></div><div class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></div></div><div class="cap"><h4>عنوان العمل</h4><span class="pill">مشاهدة الفيديو</span></div></div>
+    <div><div class="th"><div class="ph"></div><div class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></div></div><div class="cap"><h4>عنوان العمل</h4><span class="pill">مشاهدة الفيديو</span></div></div>
+  </div>
+</section>
+
+<!-- 14 دراسة حالة -->
+<section class="s cs" data-n="14">
+  <div class="tx">
+    <div class="k">سابقة الأعمال</div>
+    <h2>اسم المشروع</h2>
+    <p>وصف مختصر للمشروع ونطاقه ومدته</p>
+    <div class="kp"><div class="card"><b class="n">00</b><span>مؤشر أول</span></div><div class="card"><b class="n">00</b><span>مؤشر ثانٍ</span></div><div class="card"><b class="n">00</b><span>مؤشر ثالث</span></div></div>
+  </div>
+  <div class="cl ph"><span>شعار العميل</span></div>
+  <div class="grid"><div class="ph"><span>صورة</span></div><div class="ph"><span>صورة</span></div><div class="ph"><span>صورة</span></div><div class="ph"><span>صورة</span></div></div>
+</section>
+
+<!-- 15 العرض المالي -->
+<section class="s" data-n="15">
+  <div class="ttl" style="top:90px"><h2>العرض المالي</h2><span class="bar"></span></div>
+  <div class="fin">
+    <span class="pill sub">عنوان فرعي للجدول</span>
+    <table class="tb">
+      <thead><tr><th style="width:36%">البند</th><th>الكمية</th><th>الوحدة</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead>
+      <tbody>
+        <tr><td>البند الأول</td><td>00</td><td>وحدة</td><td>0,000</td><td>0,000</td></tr>
+        <tr><td>البند الثاني</td><td>00</td><td>وحدة</td><td>0,000</td><td>0,000</td></tr>
+        <tr><td>البند الثالث</td><td>00</td><td>وحدة</td><td>—</td><td>0,000</td></tr>
+        <tr><td>خصم خاص</td><td>—</td><td>—</td><td>—</td><td class="neg">-0,000</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="4" style="text-align:right">الإجمالي شامل ضريبة القيمة المضافة</td><td>00,000 ريال</td></tr></tfoot>
+    </table>
+  </div>
+  <div class="stamp">الختم</div>
+  <div class="fnote">* ملاحظة على الأسعار والضريبة</div>
+</section>
+
+<!-- 16 العملاء والشركاء -->
+<section class="s dk cli" data-n="16">
+  <div class="ttl"><h2>عنوان الشركاء / العملاء</h2></div>
+  <div class="panel">
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+</section>
+
+<!-- 17 الختام -->
+<section class="s dk end" data-n="17" data-nologo>
+  <div class="tt"><h2>شكراً</h2><p>سطر ختامي قصير</p></div>
+  <div class="ct"><span class="ltr">name@osarh.com</span><span class="ltr">www.osarh.com</span><span class="ltr">+966 5X XXX XXXX</span></div>
+  <div class="lg"><img src="../assets/osarh_white.png" alt="عصارة"></div>
+</section>
+
+<!-- 18 دليل القالب -->
+<section class="s" data-n="18">
+  <div class="ttl" style="top:90px"><span class="k">OSARH × AA · Wave</span><h2>قواعد القالب الرابع</h2><span class="bar"></span></div>
+  <div class="gd">
+    <div class="card" style="padding:34px">
+      <h3>الألوان</h3>
+      <div class="sws">
+        <div style="background:#1c1c9e">نيلي<small>#1C1C9E</small></div>
+        <div style="background:#254cef">أزرق<small>#254CEF</small></div>
+        <div style="background:#3d6bff">أزرق فاتح<small>#3D6BFF</small></div>
+        <div style="background:#dcefff;color:#141a5c">سماوي<small>#DCEFFF</small></div>
+        <div style="background:#f15a4a">مرجاني<small>#F15A4A</small></div>
+        <div style="background:#f5b544;color:#141a5c">ذهبي AA<small>#F5B544</small></div>
+      </div>
+    </div>
+    <div class="card" style="padding:34px">
+      <h3>الخلفيتان</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <svg viewBox="0 0 1920 1080" style="width:100%;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,#eef6ff,#fff)"><use href="#waveL"/></svg>
+        <svg viewBox="0 0 1920 1080" style="width:100%;border-radius:12px;background:#1d1c9e"><use href="#waveD"/></svg>
+      </div>
+      <p style="font-size:19px;color:var(--muted);margin-top:14px;line-height:1.6">فاتحة للمحتوى، ونيلية للغلاف الداخلي والأقسام والختام. الموجة دائماً أسفل اليسار.</p>
+    </div>
+    <div class="card" style="padding:34px">
+      <h3>القواعد</h3>
+      <ul class="ru">
+        <li>العنوان في المنتصف أعلى الشريحة مع شريط أزرق تحته.</li>
+        <li>البطاقات بيضاء بزوايا 28px وظل أزرق ناعم.</li>
+        <li>رؤوس الجداول زرقاء، وصف الإجمالي نيلي.</li>
+        <li>المرجاني لأزرار الفيديو فقط.</li>
+        <li>الشعار أعلى اليسار، والبصمة ورقم الشريحة أسفل اليمين.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+const total=document.querySelectorAll('section.s').length;
+document.querySelectorAll('section.s').forEach(s=>{
+  const dk=s.classList.contains('dk');
+  s.insertAdjacentHTML('afterbegin',`<div class="wv"><svg viewBox="0 0 1920 1080"><use href="#${dk?'waveD':'waveL'}"/></svg></div>`);
+  if(!s.hasAttribute('data-nologo')) s.insertAdjacentHTML('beforeend',`<img class="logo" src="../assets/${dk?'osarh_white':'osarh_logo'}.png" alt="عصارة">`);
+  s.insertAdjacentHTML('beforeend',`<div class="ft"><span class="pg"><b>${s.dataset.n}</b>من ${String(total).padStart(2,'0')}</span><div class="sig"><i>AA</i><div><b>عبدالله العطاس</b><small>ABDULLAH ALATTAS</small></div></div></div>`);
+});
+</script>
+</body>
+</html>
