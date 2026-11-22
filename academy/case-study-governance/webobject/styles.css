@@ -1707,3 +1707,7 @@ body {
 .sort-feedback.is-diff,.verdict-feedback.is-diff{background:#fdf1e4;color:#8a4a0e;border:1px solid #f3d3ae}
 .verdict-feedback{margin-top:1rem;padding:.8rem 1rem;border-radius:10px;line-height:1.8}
 .sort-item{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:.4rem}
+
+/* logos always on the right */
+.header-title-wrap{justify-content:flex-start!important}
+.header-title-wrap .brand-logos{order:0!important;margin-left:1.2rem!important;padding-left:1.2rem!important;border-left:1px solid var(--color-border)!important}
