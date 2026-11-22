@@ -184,8 +184,12 @@
         const el=document.getElementById(`conflict-${i}-${suffix}`);
         const count=document.getElementById(`count-conflict-${i}-${suffix}`);
         const n=words(el?.value);
-        if(count){count.textContent=`${n} من ${MIN_WORDS} كلمات`;count.classList.toggle('complete',n>=MIN_WORDS);}
+        if(count){count.textContent= n>=MIN_WORDS ? `✓ ${n} كلمات — مكتمل` : `${n} من ${MIN_WORDS} كلمات (الحد الأدنى ${MIN_WORDS})`;count.classList.toggle('complete',n>=MIN_WORDS);}
       }
+      const ap=document.getElementById(`conflict-${i}-appendix`), help=document.getElementById(`help-conflict-${i}-appendix`);
+      if(help){const v=(ap?.value||'').trim(); const ok=appendixOK(v);
+        help.textContent= ok ? `✓ الملحق ${toLatin(v)}` : (v ? 'رقم غير صحيح: أدخل رقماً من 1 إلى 7' : 'أدخل رقماً من 1 إلى 7');
+        help.classList.toggle('complete',ok); help.classList.toggle('invalid',!!v&&!ok);}
     }
     const n=words(reason?.value);
     const reasonCount=$('#word-count-conflict');
@@ -227,6 +231,7 @@
   }
   bind('btn-to-task-whys',()=>{
     if(syncConflictGate()) { unlockNext(5); return; }
+    $('#screen-4')?.classList.add('show-errors');
     const box=$('#conflict-missing');
     if(box){ box.hidden=false; box.textContent=''; const h=document.createElement('strong'); h.textContent='لإكمال هذه المرحلة تبقّى:'; box.appendChild(h); const ul=document.createElement('ul'); conflictMissing().forEach(t=>{const li=document.createElement('li'); li.textContent=t; ul.appendChild(li);}); box.appendChild(ul); box.scrollIntoView({behavior:'smooth',block:'center'}); }
   });
