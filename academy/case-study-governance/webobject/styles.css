@@ -1701,3 +1701,9 @@ body {
 .btn.is-incomplete{opacity:.75}
 .char-quote p{margin:0 0 .45rem;line-height:1.75}
 .doc-box p{margin-bottom:.55rem;line-height:1.8}
+.sort-item{flex-wrap:nowrap}
+.sort-feedback{flex-basis:auto;font-size:.86rem;line-height:1.7;margin-top:.45rem;padding:.5rem .75rem;border-radius:8px}
+.sort-feedback.is-match,.verdict-feedback.is-match{background:#eaf6ec;color:#22632c;border:1px solid #bfe3c5}
+.sort-feedback.is-diff,.verdict-feedback.is-diff{background:#fdf1e4;color:#8a4a0e;border:1px solid #f3d3ae}
+.verdict-feedback{margin-top:1rem;padding:.8rem 1rem;border-radius:10px;line-height:1.8}
+.sort-item{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:.4rem}
