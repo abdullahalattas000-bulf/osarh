@@ -6,7 +6,7 @@ head=head.replace('<title>منهجية تنفيذ المخرجات التدري�
 bgs=re.findall(r'<div class="bg"[^>]*><svg viewBox="0 0 210 297">.*?</svg></div>',src,re.S)
 cover_bg,A,B=bgs[0],bgs[1],bgs[2]
 pattern=re.search(r'<svg class="pat".*?</svg>',src,re.S).group(0)
-logos='<div class="logos"><img class="osa" src="assets/osarh_logo.png"><span class="sep"></span><img src="assets/academy_logo.png"></div>'
+logos='<div class="logos"><img class="etec" src="assets/etec_logo.png"><span class="sep"></span><img src="assets/academy_logo.png"></div>'
 css='''<style>
 .para{text-align:justify;margin-bottom:2.2mm;font-size:9.3pt}
 .dom{display:grid;grid-template-columns:repeat(4,1fr);gap:2.2mm}
