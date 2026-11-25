@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل البرامج والورش التدريبية | الأكاديمية الوطنية للتقويم والقياس والاعتماد</title>
+<style>
+@font-face{font-family:'Plex';src:url('fonts/plex-arabic-400.woff2') format('woff2');font-weight:400;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+@font-face{font-family:'Plex';src:url('fonts/plex-arabic-500.woff2') format('woff2');font-weight:500;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+@font-face{font-family:'Plex';src:url('fonts/plex-arabic-700.woff2') format('woff2');font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+@font-face{font-family:'Plex';src:url('fonts/plex-latin-400.woff2') format('woff2');font-weight:400;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Plex';src:url('fonts/plex-latin-700.woff2') format('woff2');font-weight:700;unicode-range:U+0000-00FF,U+2000-206F}
+:root{
+  --p:#4c3d8f;--p2:#3a2e70;--p3:#2a2155;--pl:#ece9f6;--pll:#f6f5fb;
+  --pink:#ff7186;--sky:#70b8ff;--blue:#40a1da;--teal:#52b5c3;--green:#46ae53;--orange:#f5a053;--indigo:#5c79ba;
+  --ink:#23212f;--txt:#3d3b4d;--muted:#76738a;--line:#e2dfee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Plex',Tahoma,Arial,sans-serif;background:var(--pll);color:var(--txt);display:flex;flex-direction:column;overflow:hidden;
+  background-image:radial-gradient(circle,#d9d3ee 1px,transparent 1.3px);background-size:18px 18px;background-position:0 0}
+button{font-family:inherit;cursor:pointer}
+
+/* header */
+.top{flex:none;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 28px;border-bottom:1px solid var(--line);position:relative}
+.top:after{content:"";position:absolute;right:0;left:0;bottom:-4px;height:4px;background:linear-gradient(to left,var(--p) 0 62%,var(--pink) 62% 82%,var(--sky) 82% 100%)}
+.ttl{display:flex;align-items:center;gap:16px}
+.ttl .kick{font-size:12px;color:var(--muted);font-weight:500}
+.ttl h1{font-size:22px;line-height:1.25;color:var(--p);font-weight:700}
+.total{display:flex;align-items:center;gap:8px;background:var(--p);color:#fff;border-radius:8px;padding:6px 14px;transform:skewX(-8deg)}
+.total>*{transform:skewX(8deg)}
+.total b{font-size:24px;line-height:1}
+.total span{font-size:12px;line-height:1.3}
+.logos{display:flex;align-items:center;gap:14px}
+.logos img{height:40px;display:block}
+.logos img[src*="academy"]{height:44px}
+.logos i{width:1px;height:32px;background:var(--line)}
+
+/* axes */
+.wrap{flex:1;display:flex;flex-direction:column;padding:22px 28px 18px;gap:16px;min-height:0}
+.axes{flex:none;display:grid;grid-template-columns:repeat(7,1fr);gap:12px;position:relative}
+.axes:before{content:"";position:absolute;right:4%;left:4%;top:34px;height:2px;background:repeating-linear-gradient(to left,var(--line) 0 8px,transparent 8px 14px);z-index:0}
+.ax{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 10px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .2s,box-shadow .2s,border-color .2s;min-height:150px}
+.ax:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(76,61,143,.12)}
+.ax .ord{width:46px;height:46px;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700;font-size:20px;transform:skewX(-12deg);border-radius:6px;box-shadow:0 0 0 5px #fff}
+.ax .ord span{transform:skewX(12deg)}
+.ax h3{font-size:13.5px;line-height:1.45;color:var(--ink);font-weight:700;flex:1;display:flex;align-items:center}
+.ax .cnt{font-size:12px;color:var(--muted)}
+.ax .cnt b{font-size:18px;color:var(--c);margin-left:3px}
+.ax .bar{width:100%;height:5px;border-radius:3px;background:var(--pl);overflow:hidden}
+.ax .bar i{display:block;height:100%;background:var(--c)}
+.ax[aria-expanded="true"]{border-color:var(--c);box-shadow:0 0 0 2px var(--c),0 10px 24px rgba(76,61,143,.14);transform:translateY(-3px)}
+.ax[aria-expanded="true"]:after{content:"";position:absolute;bottom:-11px;left:50%;width:18px;height:18px;background:#fff;border-left:2px solid var(--c);border-top:2px solid var(--c);transform:translateX(-50%) rotate(45deg)}
+
+/* panel */
+.panel{flex:1;min-height:0;background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.panel .ph{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);border-top:4px solid var(--c,var(--p))}
+.panel .ph h2{font-size:18px;color:var(--ink)}
+.panel .ph h2 small{font-size:13px;color:var(--muted);font-weight:400;margin-right:8px}
+.close{background:var(--pll);border:1px solid var(--line);color:var(--p);border-radius:6px;padding:5px 12px;font-size:13px;font-weight:500}
+.close:hover{background:var(--pl)}
+.pb{flex:1;overflow:auto;padding:16px 22px 20px;display:flex;gap:22px}
+.grp{flex:1;min-width:0}
+.grp h4{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--c);margin-bottom:10px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.grp h4 em{font-style:normal;font-size:12px;background:var(--pll);color:var(--muted);border-radius:20px;padding:1px 9px;font-weight:500}
+.grp ol{list-style:none;columns:var(--cols,1);column-gap:22px}
+.grp li{break-inside:avoid;display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.55;color:var(--ink);padding:5px 0;border-bottom:1px solid #f1eff8;animation:in .35s both}
+.grp li b{flex:none;min-width:24px;height:20px;display:grid;place-items:center;font-size:11px;color:#fff;background:var(--c);border-radius:4px;margin-top:1px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* overview (default panel) */
+.ov{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:22px 34px}
+.ov h2{font-size:18px;color:var(--ink)}
+.ov p{color:var(--muted);font-size:14px}
+.stack{display:flex;height:44px;border-radius:8px;overflow:hidden}
+.stack button{border:0;background:var(--c);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;transition:filter .2s}
+.stack button:hover{filter:brightness(1.08)}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 18px}
+.legend button{border:0;background:none;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--txt);text-align:right}
+.legend i{flex:none;width:14px;height:10px;border-radius:2px;background:var(--c);transform:skewX(-15deg)}
+.hint{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--p);background:var(--pll);border-radius:8px;padding:9px 14px;align-self:flex-start}
+.hint:before{content:"";width:0;height:0;border-bottom:7px solid transparent;border-top:7px solid transparent;border-left:9px solid var(--pink)}
+.foot{flex:none;font-size:11px;color:var(--muted);text-align:center;padding:0 0 8px}
+.ax:focus-visible,.close:focus-visible,.stack button:focus-visible,.legend button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media (max-width:1000px){body{overflow:auto}.axes{grid-template-columns:repeat(4,1fr)}.pb{flex-direction:column}.legend{grid-template-columns:repeat(2,1fr)}.logos img{height:30px}}
+@media (max-width:600px){.axes{grid-template-columns:repeat(2,1fr)}.top{flex-wrap:wrap}}
+</style>
+
+
+<style id="intro-css">
+#intro{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:#4c3d8f;font-family:inherit;transition:opacity .45s ease,visibility .45s;direction:rtl}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+#intro .i-top{flex:none;height:clamp(64px,13vh,110px);background:#fff;display:flex;align-items:center;justify-content:flex-start;gap:clamp(14px,2.4vw,34px);padding:0 clamp(20px,4vw,60px);position:relative}
+#intro .i-top img{display:block;height:clamp(34px,6.4vh,56px);width:auto}
+#intro .i-top img.i-acad{height:clamp(30px,5.6vh,50px)}
+#intro .i-top i{width:1px;height:clamp(28px,5vh,46px);background:#e2dfee}
+#intro .i-bar{flex:none;display:flex;height:6px}
+#intro .i-bar span{display:block;height:100%}
+#intro .i-main{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#intro .i-pat{position:absolute;inset:0;width:100%;height:100%}
+#intro .i-txt{position:relative;z-index:1;text-align:center;color:#fff;padding:0 24px;max-width:900px}
+#intro .i-kick{display:inline-block;background:#ff7186;color:#fff;font-weight:700;font-size:clamp(15px,2.4vh,22px);padding:6px 26px;border-radius:8px;margin-bottom:clamp(12px,2.4vh,22px)}
+#intro h1{color:#fff;font-size:clamp(30px,7vh,64px);line-height:1.2;font-weight:700;margin:0 0 clamp(8px,1.6vh,14px)}
+#intro .i-sub{font-size:clamp(15px,2.8vh,26px);color:#e6e2f7;font-weight:500;margin:0}
+#intro .i-facts{display:flex;justify-content:center;gap:clamp(10px,1.6vw,18px);margin:clamp(18px,3.6vh,34px) 0}
+#intro .i-facts div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:8px 18px;min-width:110px}
+#intro .i-facts b{display:block;font-size:clamp(20px,3.8vh,32px);line-height:1.1}
+#intro .i-facts span{font-size:clamp(11px,1.7vh,14px);color:#d9d3f3}
+#intro .i-btn{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#4c3d8f;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:clamp(17px,3vh,26px);padding:clamp(10px,1.8vh,16px) clamp(30px,4vw,54px);cursor:pointer;box-shadow:0 10px 28px rgba(20,10,60,.35);transition:transform .2s,box-shadow .2s}
+#intro .i-btn:before{content:"";width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-right:13px solid #ff7186;order:2}
+#intro .i-btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(20,10,60,.45)}
+#intro .i-btn:focus-visible{outline:3px solid #70b8ff;outline-offset:3px}
+#intro .i-alt{display:block;margin:12px auto 0;background:none;border:0;color:#d9d3f3;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+#intro .i-foot{flex:none;height:clamp(24px,4vh,40px);background:#3a2e70}
+body.intro-open{overflow:hidden!important}
+#intro [hidden],#intro[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<!--INTRO--><div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+<div class="i-top"><img src="images/etec-logo.png" alt="هيئة تقويم التعليم والتدريب"><i></i><img class="i-acad" src="images/academy-logo.png" alt="الأكاديمية الوطنية للتقويم والقياس والاعتماد"></div>
+<div class="i-bar"><span style="width:62%;background:#3a2e70"></span><span style="width:20%;background:#ff7186"></span><span style="width:18%;background:#70b8ff"></span></div>
+<div class="i-main"><svg class="i-pat" viewBox="0 0 1600 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g fill="#fff"><polygon points="1270,40 1400,40 1340,160 1210,160" opacity=".06"/><polygon points="1420,40 1550,40 1490,160 1360,160" opacity=".1"/>
+<polygon points="1340,190 1470,190 1410,310 1280,310" opacity=".13"/><polygon points="1490,190 1620,190 1560,310 1430,310" opacity=".05"/>
+<polygon points="1420,340 1550,340 1490,460 1360,460" opacity=".08"/><polygon points="1270,490 1400,490 1340,610 1210,610" opacity=".05"/>
+<polygon points="1420,490 1550,490 1490,610 1360,610" opacity=".11"/><polygon points="160,430 290,430 230,550 100,550" opacity=".07"/>
+<polygon points="10,430 140,430 80,550 -50,550" opacity=".12"/><polygon points="90,580 220,580 160,700 30,700" opacity=".05"/><polygon points="90,280 220,280 160,400 30,400" opacity=".05"/></g>
+<polygon points="1340,190 1470,190 1410,310 1280,310" fill="#ff7186" opacity=".9"/><polygon points="1420,340 1550,340 1490,460 1360,460" fill="#70b8ff" opacity=".55"/>
+<polygon points="160,430 290,430 230,550 100,550" fill="#46ae53" opacity=".5"/><polygon points="240,580 370,580 310,700 180,700" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+<g fill="#fff" opacity=".18"><circle cx="70" cy="70" r="3"/><circle cx="100" cy="70" r="3"/><circle cx="130" cy="70" r="3"/><circle cx="160" cy="70" r="3"/><circle cx="70" cy="100" r="3"/><circle cx="100" cy="100" r="3"/><circle cx="130" cy="100" r="3"/><circle cx="160" cy="100" r="3"/><circle cx="70" cy="130" r="3"/><circle cx="100" cy="130" r="3"/><circle cx="130" cy="130" r="3"/><circle cx="160" cy="130" r="3"/></g>
+</svg><div class="i-txt"><span class="i-kick">دليل</span><h1 id="intro-title">البرامج والورش التدريبية</h1><p class="i-sub">الأكاديمية الوطنية للتقويم والقياس والاعتماد</p><div class="i-facts"><div><b>126</b><span>برنامجاً وورشة</span></div><div><b>7</b><span>محاور تدريبية</span></div></div><button type="button" class="i-btn" id="intro-start">ادخل إلى الدليل</button></div></div>
+<div class="i-foot"></div>
+</div><!--/INTRO-->
+
+
+<header class="top">
+  <div class="logos"><img src="images/etec-logo.png" alt="هيئة تقويم التعليم والتدريب"><i></i><img src="images/academy-logo.png" alt="الأكاديمية الوطنية للتقويم والقياس والاعتماد"></div>
+  <div class="ttl">
+    <div><div class="kick">الأكاديمية الوطنية للتقويم والقياس والاعتماد</div><h1>دليل البرامج والورش التدريبية</h1></div>
+    <div class="total"><b id="total">0</b><span>برنامجاً<br>وورشة</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="axes" id="axes" aria-label="محاور البرامج"></nav>
+  <section class="panel" id="panel" aria-live="polite"></section>
+</main>
+<div class="foot">اضغط على أي محور لعرض برامجه</div>
+<script>
+// Source: «البرامج والورش التدريبية في الأكاديمية المطورة – 2026» (titles as listed; no descriptions added).
+const DATA=[
+ {ord:'أولاً',t:'الاعتماد الأكاديمي',c:'#4c3d8f',g:[
+  {n:'مراجعو الاعتماد الأكاديمي',p:['تأهيل مراجعي البرامج الأكاديمية','إعداد تقرير التقويم والاعتماد الأكاديمي وضبط جودته','الاعتماد الأكاديمي الأولي (المؤسسي والبرامجي)','تطبيق الممارسة التأملية في المراجعة الأكاديمية','مهارات متقدمة في الجودة والاعتماد الأكاديمي','قيادة فرق المراجعة في الاعتماد الأكاديمي','الإشراف على فرق المراجعة في الاعتماد الأكاديمي','مهارات تقويم أداء مراجعي الاعتماد الأكاديمي','الإرشاد وبناء القدرات في التقويم والاعتماد الأكاديمي','جودة المراجعة وتطوير الممارسات في التقويم والاعتماد الأكاديمي','دمج الأدلة وبناء الحكم التقويمي في الاعتماد الأكاديمي','تهيئة المراجعين الأكاديميين من خارج المملكة','تهيئة البرامج للاعتماد (تقويم البرامج)']},
+  {n:'المؤسسات الأكاديمية',cols:2,p:['نظام الجودة الداخلي','ضمان الجودة الداخلي','معايير الاعتماد الأكاديمي','مؤشرات الأداء والمقارنات المرجعية','متطلبات الاعتماد الأكاديمي','التقويم الذاتي وإعداد تقرير الدراسة الذاتية','تصميم البرامج الأكاديمية','التخطيط للبرنامج الأكاديمي','صياغة نواتج التعلّم','قياس نواتج التعلّم','توصيف البرنامج والمقررات والخبرة الميدانية','تطبيقات نظام الجودة الداخلي','تطبيقات تصميم البرامج الأكاديمية','أساسيات المراجعة الخارجية لاعتماد البرامج الأكاديمية','نموذج الهيئة في الاعتماد الأكاديمي لمؤسسات وبرامج التعليم العالي','دور القيادات الأكاديمية في تحقيق الاعتماد البرامجي','دور أعضاء هيئة التدريس في تحقيق نظام ضمان الجودة الأكاديمية','أثر تطبيق الجودة على تحقيق التوجهات الاستراتيجية للجامعة','تعزيز الأداء الاستراتيجي للمؤسسات الأكاديمية من خلال أنظمة ضمان الجودة','بناء مصفوفات البرامج الأكاديمية','إدارة البرامج الأكاديمية وفقاً لمعايير الجودة والاعتماد','هندسة السياسات والإجراءات لوحدات الجودة الداخلية','برامج تأهيل وتدريب الهيئة التدريسية في ضوء معايير الاعتماد الأكاديمي','توظيف استراتيجيات التعلم النشط لتعزيز جودة مخرجات التعليم الجامعي','تصميم وتفعيل خدمات التوجيه والإرشاد (الأكاديمي والمهني) للطلاب','جودة البيئة التعليمية في مؤسسات التعليم العالي','العلاقة التكاملية بين معايير الاعتماد الأكاديمي ومحكاتها','استدامة الجودة لما بعد الاعتماد الأكاديمي','الجودة الأكاديمية']}]},
+ {ord:'ثانياً',t:'اعتماد التدريب',c:'#40a1da',g:[
+  {n:'مراجعو تقويم واعتماد التدريب',p:['تطبيق الممارسة التأملية في اعتماد التدريب','تأهيل مراجع اعتماد منشآت التدريب','تأهيل مراجعي برامج التدريب','كتابة تقرير اعتماد التدريب وضبط جودته','قيادة فرق المراجعة في اعتماد التدريب','دمج الأدلة وبناء الحكم التقويمي في اعتماد التدريب']},
+  {n:'مؤسسات التدريب',p:['تصميم وإعداد الحقائب التدريبية','ممارس جودة التدريب','متطلبات اعتماد التدريب','معايير اعتماد التدريب','التقويم الذاتي في اعتماد التدريب','تطبيقات ممارس جودة التدريب','تصميم برامج التدريب المنتهية بمؤهل','إعداد المدربين','استخدام التقنية في التدريب','جودة البيئة التعليمية في مؤسسات التدريب','تقويم العمليات والبرامج التدريبية','العلاقة التكاملية بين المعايير والمؤشرات والمحكات في اعتماد التدريب','تقويم أثر التدريب']}]},
+ {ord:'ثالثاً',t:'التقويم والاعتماد المدرسي',c:'#46ae53',g:[
+  {n:'أخصائيو التقويم والاعتماد المدرسي',p:['تأهيل أخصائي تقويم مدرسي عام','تأهيل أخصائي تقويم مدرسي طفولة مبكرة','تأهيل أخصائي اعتماد مدرسي (خاص بالمدارس الأهلية والعالمية والأجنبية)','تأهيل أخصائي تقويم مدرسي أكاديمي (ورشة أعضاء هيئة التدريس)','أساسيات التقويم المدرسي','مهارات متقدمة في التقويم والاعتماد المدرسي','قيادة فرق التقويم والاعتماد المدرسي','الإشراف على فرق المراجعة في التقويم المدرسي','الاختبارات الدولية وتطبيقاتها في عملية التقويم','إعداد المعايير في التقويم المدرسي «للموريتانيين»','إعداد مدربي تقويم الأداء المدرسي «للموريتانيين»','تطبيق الممارسة التأملية في التقويم المدرسي','تحليل البيانات في التقويم المدرسي','دمج الأدلة وبناء الحكم التقويمي في التقويم المدرسي']},
+  {n:'مؤسسات التعليم العام',p:['تطبيق المقابلات وفق نموذج التقويم الذاتي المدرسي','التخطيط للتقويم الذاتي وإجراءاته في التقويم المدرسي','بناء خطط التحسين وفق التغذية الراجعة','معايير التقويم المدرسي','الملاحظة الصفية','تفسير لوحات المعلومات واتخاذ القرارات التعليمية وفق تقارير حالة التعليم العام','جودة البيئة التعليمية في مدارس التعليم العام','دور الاعتماد المدرسي الوطني في وصول المدرسة إلى مستوى التميز','قيادة الجودة والتميز المدرسي','العلاقة التكاملية بين المعايير والمؤشرات والمحكات في التقويم المدرسي','تحليل الوثائق والسجلات المدرسية']}]},
+ {ord:'رابعاً',t:'ورش مشتركة للمراجعين في جميع المجالات',c:'#f5a053',g:[
+  {n:'الورش المشتركة',cols:2,p:['بناء أطر التقويم ونماذجه – تطبيقات عملية','استخدام أدوات الذكاء الاصطناعي في عمليات المراجعة والتقويم','التغذية الراجعة في التقويم','المهارة التواصلية في المراجعة والتقويم','مهارات الصياغة اللغوية لتقارير المراجعة والتقويم','الإطار الوطني للمؤهلات']}]},
+ {ord:'خامساً',t:'القياس والاختبارات',c:'#ff7186',g:[
+  {n:'برامج القياس والاختبارات',cols:2,p:['مطورو أسئلة اختبارات','بناء جداول المواصفات في الاختبارات','استخدام الذكاء الاصطناعي في بناء المقاييس','مراقبي الاختبارات الورقية','مطبقي اختبارات جاهزية','استخدام الذكاء الاصطناعي في تصميم الاختبارات','بناء وحوكمة بنوك الأسئلة: التصميم القياسي والتنظيم الرقمي وضوابط قياسية في أمن الاختبارات','تحليل المشتتات في أسئلة الاختيار من متعدد','تحليل المؤشرات السايكومترية للاختبارات والمقاييس']}]},
+ {ord:'سادساً',t:'بيانات وبحوث التقويم والقياس والاعتماد',c:'#52b5c3',g:[
+  {n:'برامج البيانات والبحوث',cols:2,p:['قراءة البيانات وفهمها','تهيئة البيانات','التحليل التشخيصي والتنبؤي','قيادة التحول التحليلي','الشهادة الاحترافية في تحليل البيانات (4 مستويات)','أساسيات بحوث التقويم والقياس والاعتماد','استخدام الذكاء الاصطناعي في بحوث التقويم']}]},
+ {ord:'سابعاً',t:'ورش عامة لجميع المجالات',c:'#5c79ba',g:[
+  {n:'الورش العامة',cols:2,p:['بناء أدوات التقويم','إعداد معايير التقويم','دراسة الحالة في التقويم','إعداد المعايير المهنية','جودة التعليم','أساسيات الجودة','أساسيات التقويم','أساسيات القياس','أساسيات الاعتماد','أساسيات الإحصاء','كفايات المقيم','المقارنة المرجعية كأداة تقويم','بناء مقياس التقدير اللفظي (Rubric)','بناء منظومات حوكمة الجودة والتغيير داخل المؤسسات التعليمية والتدريبية','تحليل بيانات اختبارات الخريجين وتوظيفهم لتحديد فرص تحسين البرامج التعليمية والتدريبية','القيادة المعرفية وقيادة مجتمعات التعلم المهني','تحليل فاعلية تقويم أداء المتعلمين وتوظيف نتائجه في تحسين نواتج التعلم','تطبيق إطار ISO 31000 لتقييم وإدارة المخاطر المؤسسية المؤثرة على جودة مخرجات التعليم والتدريب']}]}
+];
+const $=s=>document.querySelector(s);
+const count=d=>d.g.reduce((a,g)=>a+g.p.length,0);
+const TOTAL=DATA.reduce((a,d)=>a+count(d),0);
+const MAX=Math.max(...DATA.map(count));
+const axes=$('#axes'), panel=$('#panel');
+let open=-1;
+function el(tag,attrs={},html=''){const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(html)e.innerHTML=html;return e;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+// count-up
+(function(){let n=0;const t=$('#total');const step=()=>{n=Math.min(TOTAL,n+Math.ceil(TOTAL/30));t.textContent=n;if(n<TOTAL)requestAnimationFrame(step)};step();})();
+DATA.forEach((d,i)=>{
+  const b=el('button',{class:'ax',type:'button','aria-expanded':'false','aria-controls':'panel',style:`--c:${d.c}`});
+  b.innerHTML=`<span class="ord"><span>${i+1}</span></span><h3>${esc(d.t)}</h3><span class="cnt"><b>${count(d)}</b>برنامجاً</span><span class="bar"><i style="width:${Math.round(100*count(d)/MAX)}%"></i></span>`;
+  b.addEventListener('click',()=>toggle(i));
+  axes.appendChild(b);
+});
+function overview(){
+  open=-1;[...axes.children].forEach(b=>b.setAttribute('aria-expanded','false'));
+  panel.style.removeProperty('--c');
+  const stack=DATA.map((d,i)=>`<button type="button" style="--c:${d.c};flex:${count(d)}" data-i="${i}" title="${esc(d.ord+': '+d.t)}">${count(d)}</button>`).join('');
+  const leg=DATA.map((d,i)=>`<button type="button" style="--c:${d.c}" data-i="${i}"><i></i>${esc(d.ord)}: ${esc(d.t)}</button>`).join('');
+  panel.innerHTML=`<div class="ov"><div><h2>${TOTAL} برنامجاً وورشة تدريبية في سبعة محاور</h2><p>توزيع البرامج على محاور الأكاديمية، اضغط على أي محور لعرض برامجه.</p></div><div class="stack">${stack}</div><div class="legend">${leg}</div><span class="hint">اختر محوراً من الأعلى أو من الشريط لعرض قائمة برامجه</span></div>`;
+  panel.querySelectorAll('[data-i]').forEach(x=>x.addEventListener('click',()=>toggle(+x.dataset.i)));
+}
+function toggle(i){
+  if(open===i){overview();axes.children[i].focus();return;}
+  open=i;const d=DATA[i];
+  [...axes.children].forEach((b,k)=>b.setAttribute('aria-expanded',String(k===i)));
+  panel.style.setProperty('--c',d.c);
+  let num=0;
+  const groups=d.g.map(g=>`<div class="grp" style="--c:${d.c};--cols:${g.cols||1}"><h4>${esc(g.n)}<em>${g.p.length}</em></h4><ol>${g.p.map((p,k)=>`<li style="animation-delay:${Math.min(k,20)*18}ms"><b>${String(++num).padStart(2,'0')}</b><span>${esc(p)}</span></li>`).join('')}</ol></div>`).join('');
+  const wide=d.g.length===2&&d.g[1].p.length>20;
+  panel.innerHTML=`<div class="ph"><h2>${esc(d.ord)}: ${esc(d.t)}<small>${count(d)} برنامجاً</small></h2><button type="button" class="close">عرض جميع المحاور</button></div><div class="pb">${groups}</div>`;
+  if(wide){const gs=panel.querySelectorAll('.grp');gs[0].style.flex='1';gs[1].style.flex='2';}
+  panel.querySelector('.close').addEventListener('click',()=>{const k=open;overview();axes.children[k].focus();});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open>=0){const k=open;overview();axes.children[k].focus();}});
+overview();
+</script>
+
+
+<script id="intro-js">(function(){
+  var o=document.getElementById('intro'),b=document.getElementById('intro-start');
+  document.body.classList.add('intro-open');
+  function go(){o.classList.add('hide');document.body.classList.remove('intro-open');setTimeout(function(){o.setAttribute('hidden','');},500);}
+  b.addEventListener('click',go);
+  document.addEventListener('keydown',function(e){if(!o.hidden&&!o.classList.contains('hide')&&(e.key==='Enter')&&document.activeElement===document.body)go();});
+  setTimeout(function(){b.focus();},50);
+})();</script>
+</body>
+</html>
