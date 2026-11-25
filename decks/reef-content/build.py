@@ -109,7 +109,7 @@ EXTRA = """
 .tb .bar.sk{background:var(--sky)}
 .gal{right:110px;left:110px;top:330px;display:grid;gap:34px}
 .gi{background:#fff;padding:14px 14px 18px;position:relative;display:block;text-decoration:none;color:inherit}
-.gi img{width:100%;display:block;object-fit:cover;background:var(--mist)}
+.gi img{width:100%;display:block;object-fit:contain;background:#fff}
 .gi h4{font-size:24px;margin-top:14px;line-height:1.35}
 .gi span{font-family:"IBM Plex Sans Arabic";font-size:18px;font-weight:600;color:var(--electric)}
 .gi:after{content:"";position:absolute;top:-12px;left:-12px;width:24px;height:24px;background:var(--gold);border-radius:50%}
@@ -272,11 +272,26 @@ def imgtext(sec, sub, k, t, img, big, bigs, lead, checks, href=None, tsize=58):
     ph = f'<img src="{img}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">' if img else '<div class="ph"><span>[ ضع رابط العينة التكيفية هنا ]</span></div>'
     if href: ph = f'<a href="{href}">{ph}</a>'
     lis = "".join(f'<li><i></i>{c}</li>' for c in checks)
-    deco = '<circle class="cl" cx="500" cy="540" r="450"/><circle class="cl d" cx="500" cy="540" r="520"/><line class="cl" x1="0" y1="540" x2="1920" y2="540"/><line class="cl" x1="500" y1="0" x2="500" y2="1080"/>'
+    deco = '<circle class="cl" cx="500" cy="540" r="450"/><circle class="cl d" cx="500" cy="540" r="520"/><line class="cl" x1="0" y1="540" x2="980" y2="540"/><line class="cl" x1="500" y1="0" x2="500" y2="1080"/>'
     return S(sec, sub, f'<div class="imc">{ph}</div><div class="ims" style="width:200px;height:200px;left:750px"><div><b class="n" style="font-size:44px">{big}</b><span>{bigs}</span></div></div>'
              f'<div class="tx5" style="top:200px;width:800px"><div class="k">{k}</div><h2 class="t" style="font-size:{tsize}px">{t}</h2><p class="ld" style="font-size:26px">{lead}</p><ul class="chk" style="margin-top:28px">{lis}</ul></div>', deco)
 
-def gallery(sec, sub, k, t, items, cols=3, h=250, top=330):
+def project(sec, sub, k, t, big_img, big_pos, small_img, big, bigs, lead, checks, big_is_logo=False):
+    deco = '<circle class="cl" cx="480" cy="520" r="360"/><circle class="cl d" cx="480" cy="520" r="420"/><line class="cl" x1="0" y1="520" x2="900" y2="520"/><line class="cl" x1="480" y1="0" x2="480" y2="1080"/>'
+    if big_is_logo:
+        bigc = f'<div class="circ" style="left:180px;top:220px;width:600px;height:600px;background:#fff;display:grid;place-items:center;overflow:hidden"><img src="{big_img}" style="width:74%;height:74%;object-fit:contain"></div>'
+    else:
+        bigc = f'<div class="circ" style="left:180px;top:220px;width:600px;height:600px;overflow:hidden;background:var(--mist)"><img src="{big_img}" style="width:100%;height:100%;object-fit:cover;object-position:{big_pos}"></div>'
+    smallc = ""
+    if small_img:
+        fit = "contain;padding:34px;background:#fff" if not big_is_logo else f"cover;object-position:{big_pos}"
+        smallc = f'<div class="circ" style="left:640px;top:610px;width:250px;height:250px;overflow:hidden;background:#fff;box-shadow:0 0 0 10px var(--paper)"><img src="{small_img}" style="width:100%;height:100%;object-fit:{fit}"></div>'
+    sq = f'<div class="ims" style="left:110px;top:700px;width:190px;height:190px;z-index:2"><div><b class="n" style="font-size:44px">{big}</b><span>{bigs}</span></div></div>'
+    lis = "".join(f'<li><i></i>{c}</li>' for c in checks)
+    tx = f'<div class="tx5" style="top:220px;width:760px"><div class="k">{k}</div><h2 class="t" style="font-size:58px">{t}</h2><p class="ld" style="font-size:26px">{lead}</p><ul class="chk" style="margin-top:28px">{lis}</ul></div>'
+    return S(sec, sub, bigc + smallc + sq + tx, deco)
+
+def gallery(sec, sub, k, t, items, cols=3, h=250, top=330, w=None):
     cells = ""
     for i, (img, cap, href, lab) in enumerate(items):
         sq = " sq" if i % 2 else ""
@@ -284,7 +299,8 @@ def gallery(sec, sub, k, t, items, cols=3, h=250, top=330):
         hr = f' href="{href}"' if href else ""
         cells += f'<{tag} class="gi{sq}"{hr}><img src="{img}" style="height:{h}px"><h4>{cap}</h4>' + (f'<span>{lab} ↗</span>' if href else "") + f'</{tag}>'
     deco = '<line class="cl" x1="0" y1="300" x2="1920" y2="300"/><line class="cl d" x1="0" y1="960" x2="1920" y2="960"/>'
-    return S(sec, sub, ttl(k, t) + f'<div class="gal" style="grid-template-columns:repeat({cols},1fr);top:{top}px">{cells}</div>', deco)
+    side = f"left:{(1920-w)//2}px;right:{(1920-w)//2}px;" if w else ""
+    return S(sec, sub, ttl(k, t) + f'<div class="gal" style="grid-template-columns:repeat({cols},1fr);top:{top}px;{side}">{cells}</div>', deco)
 
 def docs(sec, sub, k, t, items, h=560, top=320):
     cells = "".join(f'<div class="doc" style="height:{h}px"><div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%"><img src="{img}"></div><b>{cap}</b></div>' for img, cap in items)
@@ -554,18 +570,18 @@ head = [("الاسم", "", "22%"), ("الوظيفة", "", "20%"), ("المؤهل
 T.append(table("الفريق والخبرات", "فريق العمل 1/2", "فريق العمل", "الفريق المقترح", head, [[a, b, c, d, e] for a, b, c, d, e in TEAM[:14]], cls="xs", top=290, tsize=60))
 T.append(table("الفريق والخبرات", "فريق العمل 2/2", "فريق العمل", "الفريق المقترح", head, [[a, b, c, d, e] for a, b, c, d, e in TEAM[14:]], cls="xs", top=290, tsize=60,
  note="المراجع متاحة عند الترسية. فريق داخلي لا يعتمد على الإسناد الخارجي للمخرجات الجوهرية."))
-T.append(imgtext("الفريق والخبرات", "سابقة الأعمال", "شركة دان · إحدى شركات صندوق الاستثمارات العامة", "مشروع دان: تعلم تكيفي", "img/dan1.jpg", "67", "دورة تكيفية",
+T.append(project("الفريق والخبرات", "سابقة الأعمال", "شركة دان · إحدى شركات صندوق الاستثمارات العامة", "مشروع دان: تعلم تكيفي", "img/p_dan.jpg", "50% 22%", "img/dan_logo.jpg", "67", "دورة تكيفية",
  "دورات تدريبية تكيفية لتأهيل الموظفين العاملين في قطاع المزارع والمنتجعات السياحية الريفية، وفق معايير السياحة الريفية والبيئية.",
  ["67 دورة تكيفية تتغير حسب مستوى المتدرب", "تخدم موظفي المزارع والمنتجعات الريفية", "أربع لغات مدبلجة ومترجمة", "نظام تعليم إلكتروني ومتابعة المتدربين"]))
-T.append(imgtext("الفريق والخبرات", "سابقة الأعمال", "معهد الإدارة العامة", "مشروع إثرائي", "img/ith1.jpg", "80", "حقيبة تعليمية",
+T.append(project("الفريق والخبرات", "سابقة الأعمال", "معهد الإدارة العامة", "مشروع إثرائي", "img/p_ith.jpg", "50% 30%", "img/ith_logo.jpg", "80", "حقيبة تعليمية",
  "إعداد وإنتاج الحقائب والبرامج التعليمية والفيديوهات لمعهد الإدارة العامة.",
  ["80 حقيبة تعليمية متخصصة", "أكثر من 16 مجالاً", "إنتاج فيديو بمقدمين سعوديين"]))
-T.append(imgtext("الفريق والخبرات", "سابقة الأعمال", "برنامج جودة الحياة", "مشروع هاوي", "img/hawi.jpg", "250+", "دورة تعريفية",
+T.append(project("الفريق والخبرات", "سابقة الأعمال", "برنامج جودة الحياة", "مشروع هاوي", "img/hawi_logo.jpg", "50% 35%", "img/p_hawi.jpg", "250+", "دورة تعريفية",
  "كتابة وإنتاج وإخراج المحتوى والفيديوهات للبوابة الوطنية للهوايات «هاوي».",
- ["أكثر من 250 دورة تعريفية", "كتابة وإخراج وإنتاج كامل", "نشر على بوابة وطنية"]))
-T.append(imgtext("الفريق والخبرات", "سابقة الأعمال", "المركز الوطني للتعليم الإلكتروني", "رحلات تعليمية تدريبية", "img/nelc.jpg", "1000", "دورة موشن",
+ ["أكثر من 250 دورة تعريفية", "كتابة وإخراج وإنتاج كامل", "نشر على بوابة وطنية"], big_is_logo=True))
+T.append(project("الفريق والخبرات", "سابقة الأعمال", "المركز الوطني للتعليم الإلكتروني", "رحلات تعليمية تدريبية", "img/nelc_logo.jpg", "50% 50%", None, "1000", "دورة موشن",
  "مشروع إنتاج رحلات تعليمية تدريبية بالموشن جرافيك للمركز الوطني للتعليم الإلكتروني.",
- ["1000 دورة موشن جرافيك", "التزام بالمعايير الوطنية للتعلم الإلكتروني", "مطور محتوى ومزود منصات معتمد"]))
+ ["1000 دورة موشن جرافيك", "التزام بالمعايير الوطنية للتعلم الإلكتروني", "مطور محتوى ومزود منصات معتمد"], big_is_logo=True))
 T.append(gallery("الفريق والخبرات", "نماذج أعمالنا", "شاهد بنفسك", "فيديو تعريفي وبرنامج تفاعلي", [
  ("img/showreel.jpg", "الفيديو التعريفي (Showreel)", link(27, 0), "مشاهدة الفيديو"),
  ("img/elearn.jpg", "برنامج تعليمي إلكتروني: الانتماء والولاء", link(28, 0), "تجربة البرنامج"),
@@ -573,15 +589,15 @@ T.append(gallery("الفريق والخبرات", "نماذج أعمالنا", "
 T.append(gallery("الفريق والخبرات", "نماذج أعمالنا", "الموشن جرافيك", "نماذج من الموشن جرافيك", [
  ("img/m1.jpg", "موشن جرافيك 1", link(29, 2), "مشاهدة"), ("img/m2.jpg", "موشن جرافيك 2", link(29, 1), "مشاهدة"), ("img/m3.jpg", "موشن جرافيك 3", link(29, 0), "مشاهدة"),
  ("img/m4.jpg", "موشن جرافيك 4", link(30, 2), "مشاهدة"), ("img/m5.jpg", "موشن جرافيك 5", link(30, 1), "مشاهدة"), ("img/m6.jpg", "موشن جرافيك 6", link(30, 0), "مشاهدة"),
-], h=165, top=335))
+], h=185, top=345, w=1180))
 T.append(gallery("الفريق والخبرات", "نماذج أعمالنا", "الدورات التدريبية", "دورات مصوّرة بمقدمين", [
  ("img/c1.jpg", "دورة تدريبية 1", link(31, 0), "مشاهدة"), ("img/c2.jpg", "دورة تدريبية 2", link(31, 1), "مشاهدة"), ("img/c3.jpg", "دورة تدريبية 3", link(31, 2), "مشاهدة"),
  ("img/c4.jpg", "دورة تدريبية 4", link(31, 5), "مشاهدة"), ("img/c5.jpg", "دورة تدريبية 5", link(31, 4), "مشاهدة"), ("img/c6.jpg", "دورة تدريبية 6", link(31, 3), "مشاهدة"),
-], h=165, top=335))
+], h=185, top=345, w=1180))
 T.append(gallery("الفريق والخبرات", "نماذج أعمالنا", "التلعيب والحقائب", "التلعيب والحقائب التعليمية", [
  ("img/g1.jpg", "التلعيب: تهيئة الموظفين الجدد", link(32, 0), "تجربة"), ("img/g2.jpg", "التلعيب: المسار نحو النجاح", link(32, 1), "تجربة"), ("img/g3.jpg", "التلعيب: خدمة العملاء", link(32, 2), "تجربة"),
  ("img/b1.jpg", "حقيبة أساسيات التحول الرقمي", link(33, 0), "عرض الحقيبة"), ("img/b2.jpg", "حقيبة اشتراطات الحلاقة", link(33, 4), "عرض الحقيبة"), ("img/b3.jpg", "حقيبة الأمن السيبراني", link(33, 2), "عرض الحقيبة"),
-], h=165, top=335))
+], h=185, top=345, w=1180))
 T.append(gallery("الفريق والخبرات", "نماذج أعمالنا", "منصات عملائنا", "مواقع وأكاديميات عملائنا", [
  ("img/w1.jpg", "Lean", link(34, 1), "زيارة الموقع"), ("img/w2.jpg", "UNESCO · RCQE", link(34, 0), "زيارة الموقع"),
  ("img/w3.jpg", "أكاديمية سلة", link(35, 1), "زيارة الموقع"), ("img/w4.jpg", "سلوكيرا", link(35, 0), "زيارة الموقع"),
