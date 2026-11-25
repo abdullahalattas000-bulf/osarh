@@ -1,2 +1,6 @@
 templates/export/*.png
 decks/**/export/*.png
+
+# merged site (not used — guide and case are deployed separately)
+academy/site/
+academy/netlify-site.zip
