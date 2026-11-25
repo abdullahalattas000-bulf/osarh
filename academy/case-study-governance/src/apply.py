@@ -6,7 +6,7 @@ DOCS = 7
 s = open(W + 'index.html', encoding='utf-8').read()
 new = open('src/screens-1-4.html', encoding='utf-8').read()
 sort = ''.join(
-    f'<div class="sort-item"><span class="sort-label">الملحق {i}:</span><select class="sort-select" data-doc="{i}"><option value="">اختر التصنيف</option><option value="support">يدعم السرد المؤسسي</option><option value="refute">ينقض السرد المؤسسي</option><option value="neutral">محايد / غير كافٍ وحده</option></select><div class="sort-feedback" id="sort-fb-{i}" hidden></div></div>\n'
+    f'<div class="sort-item"><span class="sort-label">الملحق {i}:</span><select class="sort-select" data-doc="{i}"><option value="">اختر التصنيف</option><option value="support">يدعم السرد المؤسسي</option><option value="refute">ينقض السرد المؤسسي</option><option value="neutral">محايد / غير كافٍ وحده</option></select><select class="sort-select strength" id="strength-{i}" data-doc="{i}" aria-label="قوة الدليل في الملحق {i}"><option value="">قوة الدليل</option><option value="direct-doc">مباشر موثّق</option><option value="indirect-doc">غير مباشر موثّق</option><option value="direct-oral">مباشر شفهي</option><option value="indirect-oral">غير مباشر شفهي</option></select><div class="sort-feedback" id="sort-fb-{i}" hidden></div></div>\n'
     for i in range(1, DOCS + 1))
 new = new.replace('<!--SORT-->', sort)
 a = s.index('<section class="screen-view" id="screen-1">')
@@ -100,7 +100,7 @@ FEEDBACK = r"""
     box.hidden=false; box.className='verdict-feedback '+(state.selectedVerdict==='correct'?'is-match':'is-diff');
     box.textContent=VERDICT_WHY[state.selectedVerdict]||'';
   }
-  $$('.sort-select').forEach(sel=>{ sel.addEventListener('change',()=>showSortFeedback(sel)); showSortFeedback(sel); });
+  $$('.sort-select:not(.strength)').forEach(sel=>{ sel.addEventListener('change',()=>showSortFeedback(sel)); showSortFeedback(sel); });
   $$('.checklist-card').forEach(c=>c.addEventListener('click',showVerdictFeedback));
   showVerdictFeedback();
 """
@@ -131,8 +131,10 @@ JR = [
     unlockNext(5);
   });""", """  function conflictMissing(){
     const out=[];
-    const unsorted=$$('.sort-select').filter(el=>!el.value).map(el=>el.dataset.doc);
+    const unsorted=$$('.sort-select:not(.strength)').filter(el=>!el.value).map(el=>el.dataset.doc);
     if(unsorted.length) out.push(`صنّف الملاحق: ${unsorted.join('، ')}`);
+    const unrated=$$('.sort-select.strength').filter(el=>!el.value).map(el=>el.dataset.doc);
+    if(unrated.length) out.push(`قيّم قوة الدليل للملاحق: ${unrated.join('، ')}`);
     for(let i=1;i<=3;i++){
       const parts=[];
       if(words(get(`conflict-${i}-claim`))<MIN_WORDS) parts.push('الادعاء');

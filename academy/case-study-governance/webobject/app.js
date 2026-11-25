@@ -216,8 +216,10 @@
   syncConflictGate(); // Includes restored local answers.
   function conflictMissing(){
     const out=[];
-    const unsorted=$$('.sort-select').filter(el=>!el.value).map(el=>el.dataset.doc);
+    const unsorted=$$('.sort-select:not(.strength)').filter(el=>!el.value).map(el=>el.dataset.doc);
     if(unsorted.length) out.push(`صنّف الملاحق: ${unsorted.join('، ')}`);
+    const unrated=$$('.sort-select.strength').filter(el=>!el.value).map(el=>el.dataset.doc);
+    if(unrated.length) out.push(`قيّم قوة الدليل للملاحق: ${unrated.join('، ')}`);
     for(let i=1;i<=3;i++){
       const parts=[];
       if(words(get(`conflict-${i}-claim`))<MIN_WORDS) parts.push('الادعاء');
@@ -241,8 +243,8 @@
   const SORT_WHY = {
     1:'هذا هو السرد المؤسسي نفسه (التقويم الذاتي 4 من 5). لاحظ أن مؤشراته مجمّعة للمقرين، فلا تكشف أي فرق بينهما؛ عامله كادعاء يحتاج إلى تحقق.',
     2:'التوصيف هو المرجع الذي يُقاس عليه التطبيق؛ يثبت ما يجب أن يكون، ولا يثبت وحده ما طُبّق فعلاً.',
-    3:'أوزان التقويم المطبقة تختلف عن التوصيف في الموقعين دون قرار معتمد، وناتج التعلم 3.1 لم يُقَس في مقر الطالبات.',
-    4:'تقارب المتوسطات (78.4 و79.1) لا يعني تكافؤ تحقق النواتج: بند العمل الجماعي 2.6 مقابل 4.3، وناتج 3.1 غير متوفر للطالبات.',
+    3:'أوزان التقويم المطبقة تختلف عن التوصيف في الموقعين دون قرار معتمد، ومخرج التعلم م 3 لم يُقَس في مقر الطالبات.',
+    4:'تقارب المتوسطات (78.4 و79.1) لا يعني تكافؤ تحقق النواتج: بند العمل الجماعي 2.6 مقابل 4.3، ومخرج م 3 غير متوفر للطالبات.',
     5:'وثيقة ذاتية تقرر وجود الهيكل والأدوات، لكنها تقر بأن أداة تقييم اللجان لم تُطبق (6 لجان من 23)؛ تحتاج إلى مقابلتها بالسجلات.',
     6:'تغذية راجعة مكتوبة لـ 5 من 48 تقريراً في 1446هـ وقرار واحد؛ ما ينقض ما تقرره الدراسة الذاتية عن المحكين 2-4-2 و2-4-5.',
     7:'اللجنة مكلفة بمراجعة التقارير ومتابعة التكافؤ، لكنها من مقر واحد ومحاضرها تخلو من ذلك.'};
@@ -264,7 +266,7 @@
     box.hidden=false; box.className='verdict-feedback '+(state.selectedVerdict==='correct'?'is-match':'is-diff');
     box.textContent=VERDICT_WHY[state.selectedVerdict]||'';
   }
-  $$('.sort-select').forEach(sel=>{ sel.addEventListener('change',()=>showSortFeedback(sel)); showSortFeedback(sel); });
+  $$('.sort-select:not(.strength)').forEach(sel=>{ sel.addEventListener('change',()=>showSortFeedback(sel)); showSortFeedback(sel); });
   $$('.checklist-card').forEach(c=>c.addEventListener('click',showVerdictFeedback));
   showVerdictFeedback();
 
