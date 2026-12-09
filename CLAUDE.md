@@ -22,7 +22,7 @@
 6. احذف صور PNG بعد المراجعة (مستثناة في `.gitignore`) واحتفظ بالـ PDF.
 
 ### نسخة PowerPoint
-- القالب 2 متوفر كملف PPTX قابل للتعديل للمتدربين: `templates/export/osarh-aa-template2.pptx`، ومولّده `templates/pptx/build-template2.js`، وخطوطه في `templates/pptx/fonts/` (التفاصيل في `templates/pptx/README.md`).
+- القالبان 2 و3 متوفران كملفات PPTX قابلة للتعديل للمتدربين: `templates/export/osarh-aa-template2.pptx` و`templates/export/osarh-aa-template3.pptx`، ومولّداهما `templates/pptx/build-template2.js` و`build-template3.js`، وخطوطه في `templates/pptx/fonts/` (التفاصيل في `templates/pptx/README.md`).
 
 ### ثوابت لا تتغير في أي قالب
 - البصمة: اسم «عبدالله العطاس / ABDULLAH ALATTAS» ومونوغرام AA على كل شريحة.
