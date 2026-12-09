@@ -23,6 +23,7 @@
 
 ### نسخة PowerPoint
 - القالبان 2 و3 متوفران كملفات PPTX قابلة للتعديل للمتدربين: `templates/export/osarh-aa-template2.pptx` و`templates/export/osarh-aa-template3.pptx`، ومولّداهما `templates/pptx/build-template2.js` و`build-template3.js`، وخطوطه في `templates/pptx/fonts/` (التفاصيل في `templates/pptx/README.md`).
+- **قالب العرض الفني والمالي لإدارة المشاريع**، بنظام القالب 3: `templates/export/osarh-aa-proposal.pptx` (21 شريحة)، ومولّده `templates/pptx/build-proposal.js`. عندما يطلب المستخدم «عرض فني ومالي» أو «العرض الفني والمالي» استخدم هذا القالب.
 
 ### ثوابت لا تتغير في أي قالب
 - البصمة: اسم «عبدالله العطاس / ABDULLAH ALATTAS» ومونوغرام AA على كل شريحة.
