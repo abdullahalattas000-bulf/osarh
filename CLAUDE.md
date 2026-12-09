@@ -21,6 +21,9 @@
 5. صدّر: `node templates/render.js decks/<اسم>/<اسم>.html decks/<اسم>/export` ثم راجع صور PNG بصرياً (تجاوز النص، التداخل، الالتفاف) وأصلح قبل التسليم.
 6. احذف صور PNG بعد المراجعة (مستثناة في `.gitignore`) واحتفظ بالـ PDF.
 
+### نسخة PowerPoint
+- القالب 2 متوفر كملف PPTX قابل للتعديل للمتدربين: `templates/export/osarh-aa-template2.pptx`، ومولّده `templates/pptx/build-template2.js`، وخطوطه في `templates/pptx/fonts/` (التفاصيل في `templates/pptx/README.md`).
+
 ### ثوابت لا تتغير في أي قالب
 - البصمة: اسم «عبدالله العطاس / ABDULLAH ALATTAS» ومونوغرام AA على كل شريحة.
 - الألوان: ليل `#0B0B3F`، نيلي عصارة `#1C1C9E`، كهربائي `#254CEF`، سماوي `#8FA8FF`، ذهبي AA `#F5B544`.
