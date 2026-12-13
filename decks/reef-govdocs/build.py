@@ -22,9 +22,8 @@ DOCS = [
 ]
 
 EXTRA = """
-.frame{left:110px;top:150px;width:1150px;height:800px;background:#fff;display:flex;gap:24px;align-items:center;justify-content:center;padding:26px;box-shadow:0 0 0 1px var(--line)}
-.frame img{max-height:100%;max-width:100%;object-fit:contain;flex:1;min-width:0}
-.frame:after{content:"";position:absolute;top:-14px;left:-14px;width:28px;height:28px;background:var(--gold);border-radius:50%}
+.frame{left:110px;top:150px;width:1120px;height:780px;display:flex;gap:30px;align-items:center;justify-content:center}
+.frame img{max-height:100%;max-width:100%;object-fit:contain;min-width:0;box-shadow:0 10px 30px rgba(20,20,46,.14)}
 .side{right:110px;top:330px;width:500px}
 .side .num{font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:120px;color:var(--mist);line-height:1}
 .side h2{font-size:54px;margin-top:6px}
@@ -47,7 +46,8 @@ def index():
     return S("المستندات النظامية", "الفهرس", ttl("شركة عصارة العالمية · س.ت 1010632011", "فهرس المستندات") + f'<div class="idx">{cells}</div>', deco)
 
 def page(i, iss, t, sub, imgs):
-    im = "".join(f'<img src="{p}">' for p in imgs)
+    w = f"max-width:{100//len(imgs) - 2}%" if len(imgs) > 1 else ""
+    im = "".join(f'<img src="{p}" style="{w}">' for p in imgs)
     deco = '<line class="cl" x1="0" y1="550" x2="1920" y2="550"/><line class="cl d" x1="1310" y1="0" x2="1310" y2="1080"/><circle class="cl d" cx="685" cy="550" r="470"/>'
     side = f'<div class="side"><div class="num">{i:02d}</div><div class="k">{iss}</div><h2>{t}</h2><p>{sub}</p><div class="cr">الجهة المستفيدة<b>شركة عصارة العالمية</b></div></div>'
     return S("المستندات النظامية", t, f'<div class="frame">{im}</div>' + side, deco)
