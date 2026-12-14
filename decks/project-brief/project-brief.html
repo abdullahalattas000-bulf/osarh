@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ملخص المشروع · Project Brief</title>
+<link rel="stylesheet" href="../../templates/fonts-aa.css">
+<style>
+/* =====================================================================
+   OSARH × AA — نموذج «ملخص المشروع» (A4، صفحتان)
+   مبني على الاتجاه الثاني «تحريري / هندسي»: فاتح ومسطّح، شريط توقيع
+   عمودي يمين الصفحة، نقطة ذهبية في نهاية كل عنوان، خط أسود 2px يفتتح كل مجموعة
+   الحقول قابلة للكتابة مباشرة في المتصفح (contenteditable) ثم الطباعة PDF
+   ===================================================================== */
+:root{
+  --night:#0b0b3f; --indigo:#1c1c9e; --electric:#254cef; --sky:#8fa8ff; --mist:#eef1fe;
+  --gold:#f5b544; --ink:#14142e; --text:#3a3c5c; --muted:#80849f; --line:#dfe2ee; --hint:#b3b7cc;
+  --sp:13mm;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#d9dcea}
+body{font-family:"Osarh Text","IBM Plex Sans Arabic",sans-serif;color:var(--text);font-size:9pt;line-height:1.6;font-synthesis:weight;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,h4,.h{font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--ink);font-weight:700;line-height:1.25}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;margin:0 auto 10mm;page-break-after:always}
+.pg:last-child{page-break-after:auto}
+@media print{html,body{background:#fff}.pg{margin:0}}
+
+/* ---------- شريط التوقيع العمودي ---------- */
+.spine{position:absolute;top:0;right:0;bottom:0;width:var(--sp);background:var(--indigo);display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.spine .no{width:var(--sp);height:var(--sp);background:var(--gold);display:grid;place-items:center;font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:11pt;color:var(--night)}
+.spine .name{writing-mode:vertical-rl;font-family:"IBM Plex Sans Arabic";font-size:6.6pt;letter-spacing:2.6px;color:rgba(255,255,255,.6);direction:ltr;white-space:nowrap}
+.spine .name b{color:#fff;font-weight:600}.spine .name i{font-style:normal;color:var(--gold)}
+.spine .mk{width:var(--sp);height:var(--sp);display:grid;place-items:center;border-top:1px solid rgba(255,255,255,.14)}
+.spine .mk span{font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:10.5pt;color:var(--gold);letter-spacing:-.5px}
+
+/* ---------- الإطار ---------- */
+.fr{position:absolute;top:0;bottom:0;right:var(--sp);left:0;padding:0 13mm 0 12mm}
+.hd{position:absolute;top:9mm;right:13mm;left:12mm;display:flex;align-items:center;gap:4mm}
+.hd .lb{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:8.4pt;color:var(--electric);white-space:nowrap}
+.hd .lb em{font-style:normal;color:var(--muted);font-weight:400}
+.hd hr{flex:1;border:0;height:1px;background:var(--line)}
+.hd img{height:6.5mm}
+.ft{position:absolute;bottom:8mm;right:13mm;left:12mm;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:2.5mm;font-size:7pt;color:var(--muted);font-family:"IBM Plex Sans Arabic"}
+.ft b{color:var(--ink);font-weight:600}
+.body{position:absolute;top:22mm;right:13mm;left:12mm;bottom:20mm}
+
+/* ---------- الطباعة ---------- */
+.k{font-family:"IBM Plex Sans Arabic";font-size:8pt;font-weight:600;color:var(--electric);letter-spacing:.2px}
+.gd{display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--gold);margin-right:.07em;vertical-align:baseline}
+.n{font-family:"IBM Plex Sans Arabic";font-variant-numeric:tabular-nums}
+
+/* ---------- الأشكال الهندسية ---------- */
+.geo{display:grid;direction:ltr}
+.geo b{display:block;width:var(--u);height:var(--u);position:relative;overflow:hidden}
+.geo i{position:absolute;inset:0;background:var(--k)}
+.geo .q{border-radius:100% 0 0 0}.geo .h{clip-path:circle(50% at 50% 100%)}.geo .o{border-radius:50%}
+.geo .c{border-radius:50% 50% 50% 0}.geo .sq{border-radius:0}
+.geo .r{border-radius:50%;background:transparent;box-shadow:inset 0 0 0 calc(var(--u)*.17) var(--k)}
+.geo .d{background:radial-gradient(circle,var(--k) 22%,transparent 24%) 0 0/calc(var(--u)/4) calc(var(--u)/4)}
+.geo .e{background:transparent}
+.geo .r1{transform:rotate(90deg)}.geo .r2{transform:rotate(180deg)}.geo .r3{transform:rotate(270deg)}
+.c-ind{--k:#1c1c9e}.c-ele{--k:#254cef}.c-gld{--k:#f5b544}.c-sky{--k:#8fa8ff}.c-mst{--k:#eef1fe}.c-ngt{--k:#0b0b3f}.c-x{--k:transparent}
+.bg-ind{background:#1c1c9e}.bg-ele{background:#254cef}.bg-gld{background:#f5b544}.bg-sky{background:#8fa8ff}.bg-mst{background:#eef1fe}.bg-ngt{background:#0b0b3f}
+
+/* ---------- رأس الصفحة الأولى ---------- */
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm}
+.top h1{font-size:27pt;letter-spacing:-.4px;line-height:1.1;margin-top:1mm}
+.top .en{font-family:"IBM Plex Sans Arabic";font-size:10pt;color:var(--muted);font-weight:500;margin-top:1.5mm;letter-spacing:.4px}
+.top .sub{font-size:8.6pt;color:var(--muted);margin-top:2.5mm;max-width:105mm}
+.top .geo{flex:none}
+
+/* بطاقة البيانات */
+.meta{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);margin-top:4.5mm}
+.meta>div{padding:1.6mm 3mm 2.2mm 0;border-bottom:1px solid var(--line)}
+.meta>div:not(:nth-child(3n+1)){border-right:1px solid var(--line);padding-right:3mm}
+.meta small{display:block;font-family:"IBM Plex Sans Arabic";font-size:7pt;color:var(--muted)}
+
+/* ---------- الأقسام ---------- */
+.sec{margin-top:5mm}
+.st{display:flex;align-items:baseline;gap:3mm;border-top:2px solid var(--ink);padding-top:2.4mm;margin-bottom:2.6mm}
+.st .num{font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:15pt;line-height:1;color:transparent;-webkit-text-stroke:1px var(--electric)}
+.st h2{font-size:13pt}
+.st .en{font-family:"IBM Plex Sans Arabic";font-size:8pt;color:var(--electric);font-weight:500;margin-right:auto;direction:ltr}
+.hint{font-size:7.6pt;color:var(--muted);margin-top:-1.4mm;margin-bottom:2.2mm;display:block}
+
+/* حقل قابل للتعبئة */
+.f{font-family:"IBM Plex Sans Arabic";font-size:9pt;color:var(--ink);min-height:5.4mm;outline:none;border-radius:1px}
+.f:focus{background:var(--mist)}
+[data-ph]:empty:before{content:attr(data-ph);color:var(--hint);font-weight:400}
+.box{border:1px solid var(--line);padding:2.4mm 3mm;background:#fff}
+.lined{background:repeating-linear-gradient(to bottom,transparent 0 6.6mm,var(--line) 6.6mm calc(6.6mm + 1px));line-height:6.6mm;padding:0 0 0 0}
+.lbl{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:8pt;color:var(--ink);margin-bottom:1mm;display:flex;align-items:center;gap:2mm}
+.lbl:before{content:"";width:2.4mm;height:2.4mm;border-radius:1.2mm 1.2mm 1.2mm 0;background:var(--gold)}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+
+/* أهداف مرقمة */
+.ol{list-style:none;counter-reset:x}
+.ol li{counter-increment:x;display:grid;grid-template-columns:7mm 1fr;border-bottom:1px solid var(--line);padding:1.3mm 0}
+.ol li:before{content:"0" counter(x);font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:8.6pt;color:var(--electric)}
+
+/* جدول */
+table{width:100%;border-collapse:collapse}
+th{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:7.6pt;color:var(--muted);text-align:right;padding:1.6mm 2mm 1.6mm 0;border-bottom:1px solid var(--ink)}
+td{border-bottom:1px solid var(--line);padding:1.3mm 2mm 1.3mm 0;vertical-align:top;height:7mm}
+td.i{font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:8.4pt;color:var(--electric);width:8mm}
+td+td,th+th{border-right:1px solid var(--line);padding-right:2mm}
+
+/* خارج النطاق */
+.oos{margin-top:3.5mm;background:var(--mist);border-right:4px solid var(--gold);padding:2.6mm 4mm 2.4mm}
+.oos .lbl:before{background:var(--indigo);border-radius:0}
+.oos .lbl em{font-style:normal;color:var(--muted);font-weight:400;font-size:7.4pt}
+.oos .lined{background:repeating-linear-gradient(to bottom,transparent 0 6.6mm,#d2d8f3 6.6mm calc(6.6mm + 1px))}
+
+/* الجمهور */
+.aud{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:0}
+.aud>div{padding:0 0 0 4mm}
+.aud>div+div{border-right:1px solid var(--line);padding-right:4mm}
+.chips{display:flex;flex-wrap:wrap;gap:1.6mm;margin-top:1mm}
+.chip{font-family:"IBM Plex Sans Arabic";font-size:7.6pt;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.3mm 2.6mm .3mm 2.2mm;display:inline-flex;align-items:center;gap:1.4mm;cursor:pointer;user-select:none}
+.chip:before{content:"";width:2.4mm;height:2.4mm;border-radius:50%;border:1px solid var(--sky)}
+.chip.on:before{background:var(--gold);border-color:var(--gold)}
+
+/* الخط الزمني */
+.tl{display:grid;grid-template-columns:repeat(5,1fr);position:relative;margin-top:1mm}
+.tl:before{content:"";position:absolute;right:0;left:0;top:4.5mm;height:2px;background:var(--ink)}
+.tm{position:relative;padding-left:3mm}
+.tm .dot{width:9mm;height:9mm;position:relative;z-index:1;margin-bottom:2.2mm;display:grid;place-items:center;font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:8pt;color:#fff}
+.tm .dot.a{background:var(--indigo);border-radius:100% 0 0 0}
+.tm .dot.b{background:var(--electric);border-radius:50%}
+.tm .dot.c{background:var(--sky);border-radius:50% 50% 50% 0;color:var(--night)}
+.tm .dot.d{background:var(--night)}
+.tm .dot.e{background:var(--gold);border-radius:50%;color:var(--night)}
+.tm h4{font-size:9pt}
+.tm small{display:block;font-size:6.8pt;color:var(--muted);line-height:1.4;margin-bottom:1.6mm}
+.tm .f{border-bottom:1px dashed var(--sky);font-size:8.4pt;min-height:5mm}
+
+/* الأطراف */
+.side{border-top:0}
+.side .tag{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:8pt;color:#fff;background:var(--indigo);display:inline-block;padding:.4mm 3mm;margin-bottom:1.6mm}
+.side.cl .tag{background:var(--gold);color:var(--night)}
+.side td.r{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:7.8pt;color:var(--ink);width:33mm;white-space:nowrap}
+
+/* المتطلبات */
+.req{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}
+.rq{display:grid;grid-template-columns:5mm 32mm 1fr;align-items:start;border-bottom:1px solid var(--line);padding:1.6mm 0}
+.rq .cb{width:3.4mm;height:3.4mm;border:1.2px solid var(--electric);margin-top:.9mm;cursor:pointer}
+.rq .cb.on{background:var(--electric);box-shadow:inset 0 0 0 .7mm #fff}
+.rq b{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:8pt;color:var(--ink);line-height:1.35}
+.rq b small{display:block;font-weight:400;font-size:6.6pt;color:var(--muted)}
+.rq .f{font-size:8.4pt}
+
+/* الاعتماد */
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:1mm}
+.sign>div{border:1px solid var(--line);padding:2mm 3.5mm}
+.sign h4{font-size:8.6pt;margin-bottom:1.4mm;display:flex;align-items:center;gap:2mm}
+.sign h4:before{content:"";width:2.4mm;height:2.4mm;background:var(--electric);border-radius:50%}
+.sign .row{display:grid;grid-template-columns:16mm 1fr;align-items:end;padding:.6mm 0}
+.sign .row span{font-family:"IBM Plex Sans Arabic";font-size:7.4pt;color:var(--muted)}
+.sign .row .f{border-bottom:1px solid var(--line);min-height:5.4mm}
+.sign .row.sg .f{min-height:7mm}
+</style>
+</head>
+<body>
+
+<!-- ======================= الصفحة 1 ======================= -->
+<section class="pg">
+  <div class="fr">
+    <div class="hd"><span class="lb">ملخص المشروع <em>/ Project Brief</em></span><hr><img src="../../assets/osarh_logo.png" alt="عصارة"></div>
+    <div class="body">
+
+      <div class="top">
+        <div>
+          <div class="k">وثيقة مرجعية · صفحتان</div>
+          <h1>ملخص المشروع<span class="gd"></span></h1>
+          <div class="en ltr">PROJECT BRIEF</div>
+          <p class="sub">المرجع السريع للفريق والعميل: ماذا سننفّذ، ولماذا، ولمن، ومتى — قبل الدخول في التفاصيل التشغيلية والجدولة.</p>
+        </div>
+        <div class="geo" data-u="30" data-cols="4" data-geo="
+          q:ind::0  o:gld     h:ele::2  e
+          s:sky     q:ele::3  r:ind::0  c:ngt::0
+          e         h:ind::0  q:gld::1  o:sky"></div>
+      </div>
+
+      <div class="meta">
+        <div><small>اسم المشروع</small><div class="f" contenteditable data-ph="—"></div></div>
+        <div><small>العميل / الجهة</small><div class="f" contenteditable data-ph="—"></div></div>
+        <div><small>رمز المشروع</small><div class="f" contenteditable data-ph="—"></div></div>
+        <div><small>تاريخ الإصدار</small><div class="f" contenteditable data-ph="__ / __ / ____"></div></div>
+        <div><small>رقم الإصدار</small><div class="f" contenteditable data-ph="V01"></div></div>
+        <div><small>أعدّه</small><div class="f" contenteditable data-ph="—"></div></div>
+      </div>
+
+      <!-- 01 -->
+      <div class="sec">
+        <div class="st"><span class="num">01</span><h2>فكرة المشروع وأهدافه<span class="gd"></span></h2><span class="en">Overview &amp; Objectives</span></div>
+        <span class="hint">وصف مختصر في فقرة واحدة، والنتيجة النهائية أو المشكلة التي يحلّها المشروع.</span>
+        <div class="lbl">نبذة عن المشروع</div>
+        <div class="f lined" contenteditable style="height:13.6mm" data-ph="اكتب فقرة واحدة تصف المشروع…"></div>
+        <div class="g2" style="margin-top:3mm">
+          <div>
+            <div class="lbl">المشكلة / الحاجة</div>
+            <div class="f lined" contenteditable style="height:20mm"></div>
+          </div>
+          <div>
+            <div class="lbl">الأهداف</div>
+            <ol class="ol">
+              <li><div class="f" contenteditable></div></li>
+              <li><div class="f" contenteditable></div></li>
+              <li><div class="f" contenteditable></div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="lbl" style="margin-top:3mm">النتيجة النهائية المتوقعة</div>
+        <div class="f lined" contenteditable style="height:6.7mm"></div>
+      </div>
+
+      <!-- 02 -->
+      <div class="sec">
+        <div class="st"><span class="num">02</span><h2>نطاق العمل والمخرجات<span class="gd"></span></h2><span class="en">Scope &amp; Deliverables</span></div>
+        <span class="hint">ما سيتم تسليمه فعلياً: عدد المواد، الصفحات، الخصائص، أو المراحل.</span>
+        <table>
+          <thead><tr><th style="width:8mm">#</th><th>المخرج</th><th style="width:30mm">الكمية / الحجم</th><th style="width:30mm">الصيغة</th><th style="width:38mm">ملاحظات</th></tr></thead>
+          <tbody>
+            <tr><td class="i">01</td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td></tr>
+            <tr><td class="i">02</td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td></tr>
+            <tr><td class="i">03</td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td></tr>
+            <tr><td class="i">04</td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td></tr>
+            <tr><td class="i">05</td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td></tr>
+          </tbody>
+        </table>
+        <div class="oos">
+          <div class="lbl">خارج النطاق <em>· Out of Scope — لتجنّب سوء الفهم أو الطلبات الإضافية لاحقاً</em></div>
+          <div class="f lined" contenteditable style="height:13.6mm"></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="ft"><span><b>ملخص المشروع</b> · Project Brief</span><span class="ltr">OSARH × AA · 1 / 2</span></div>
+  </div>
+  <aside class="spine"><div class="no">01</div><div class="name"><b>ABDULLAH ALATTAS</b> <i>—</i> DESIGN SIGNATURE</div><div class="mk"><span>AA</span></div></aside>
+</section>
+
+<!-- ======================= الصفحة 2 ======================= -->
+<section class="pg">
+  <div class="fr">
+    <div class="hd"><span class="lb">ملخص المشروع <em>/ Project Brief</em></span><hr><img src="../../assets/osarh_logo.png" alt="عصارة"></div>
+    <div class="body">
+
+      <!-- 03 -->
+      <div class="sec" style="margin-top:0">
+        <div class="st"><span class="num">03</span><h2>الفئة المستهدفة<span class="gd"></span></h2><span class="en">Target Audience</span></div>
+        <span class="hint">من هم المستفيدون أو الجمهور النهائي؟ تحديدهم يوجّه أسلوب التنفيذ واللغة والتصميم.</span>
+        <div class="aud">
+          <div>
+            <div class="lbl">الجمهور الأساسي</div>
+            <div class="f lined" contenteditable style="height:13.6mm"></div>
+          </div>
+          <div>
+            <div class="lbl">الجمهور الثانوي</div>
+            <div class="f lined" contenteditable style="height:13.6mm"></div>
+          </div>
+          <div>
+            <div class="lbl">انعكاسه على التنفيذ</div>
+            <div class="chips">
+              <span class="chip">عربي</span><span class="chip">إنجليزي</span><span class="chip">ثنائي اللغة</span>
+              <span class="chip">رسمي</span><span class="chip">مبسّط</span><span class="chip">تقني</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="sec">
+        <div class="st"><span class="num">04</span><h2>الجدول الزمني والمحطات الرئيسية<span class="gd"></span></h2><span class="en">Timeline &amp; Milestones</span></div>
+        <div class="tl">
+          <div class="tm"><div class="dot a">01</div><h4>الانطلاق</h4><small>بدء المشروع رسمياً</small><div class="f" contenteditable data-ph="__ / __ / ____"></div></div>
+          <div class="tm"><div class="dot b">02</div><h4>المسودة الأولى</h4><small>تسليم أول نسخة للمراجعة</small><div class="f" contenteditable data-ph="__ / __ / ____"></div></div>
+          <div class="tm"><div class="dot c">03</div><h4>المراجعة</h4><small>ملاحظات العميل والتعديلات</small><div class="f" contenteditable data-ph="__ / __ / ____"></div></div>
+          <div class="tm"><div class="dot d">04</div><h4>الاعتماد</h4><small>موافقة صاحب الصلاحية</small><div class="f" contenteditable data-ph="__ / __ / ____"></div></div>
+          <div class="tm"><div class="dot e">05</div><h4>التسليم النهائي</h4><small>تسليم جميع المخرجات</small><div class="f" contenteditable data-ph="__ / __ / ____"></div></div>
+        </div>
+        <div class="lbl" style="margin-top:2.6mm">محطات وسطية أخرى</div>
+        <div class="f lined" contenteditable style="height:6.7mm"></div>
+      </div>
+
+      <!-- 05 -->
+      <div class="sec">
+        <div class="st"><span class="num">05</span><h2>أطراف المشروع<span class="gd"></span></h2><span class="en">Stakeholders</span></div>
+        <div class="g2">
+          <div class="side">
+            <span class="tag">من جهتنا</span>
+            <table>
+              <thead><tr><th>الدور</th><th>الاسم</th><th style="width:34mm">التواصل</th></tr></thead>
+              <tbody>
+                <tr><td class="r">مدير المشروع</td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td></tr>
+                <tr><td class="r">قائد الفريق</td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td></tr>
+                <tr><td class="r"><div class="f" contenteditable data-ph="دور آخر"></div></td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="side cl">
+            <span class="tag">من جهة العميل</span>
+            <table>
+              <thead><tr><th>الدور</th><th>الاسم</th><th style="width:34mm">التواصل</th></tr></thead>
+              <tbody>
+                <tr><td class="r">نقطة التواصل</td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td></tr>
+                <tr><td class="r">صاحب صلاحية الاعتماد</td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td></tr>
+                <tr><td class="r"><div class="f" contenteditable data-ph="دور آخر"></div></td><td><div class="f" contenteditable></div></td><td><div class="f" contenteditable></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 06 -->
+      <div class="sec">
+        <div class="st"><span class="num">06</span><h2>المتطلبات والقيود<span class="gd"></span></h2><span class="en">Requirements &amp; Constraints</span></div>
+        <span class="hint">اشتراطات يجب الالتزام بها من البداية. حدّد المربع واكتب التفاصيل.</span>
+        <div class="req">
+          <div class="rq"><span class="cb"></span><b>الهوية البصرية<small>دليل هوية / قوالب محددة</small></b><div class="f" contenteditable></div></div>
+          <div class="rq"><span class="cb"></span><b>المعايير الفنية<small>صيغ، مقاسات، وصول، منصات</small></b><div class="f" contenteditable></div></div>
+          <div class="rq"><span class="cb"></span><b>مواد أولية من العميل<small>محتوى، بيانات، صور، شعارات</small></b><div class="f" contenteditable></div></div>
+          <div class="rq"><span class="cb"></span><b>اعتمادات مسبقة<small>موافقات قبل البدء</small></b><div class="f" contenteditable></div></div>
+          <div class="rq"><span class="cb"></span><b>الميزانية<small>سقف أو آلية الدفع</small></b><div class="f" contenteditable></div></div>
+          <div class="rq"><span class="cb"></span><b>قيود أخرى<small>سرية، لغة، جهات تنظيمية</small></b><div class="f" contenteditable></div></div>
+        </div>
+      </div>
+
+      <!-- الاعتماد -->
+      <div class="sec">
+        <div class="st"><span class="num" style="-webkit-text-stroke-color:var(--gold)">✓</span><h2>اعتماد الملخص<span class="gd"></span></h2><span class="en">Sign-off</span></div>
+        <div class="sign">
+          <div>
+            <h4>عن عصارة</h4>
+            <div class="row"><span>الاسم</span><div class="f" contenteditable></div></div>
+            <div class="row sg"><span>التوقيع</span><div class="f"></div></div>
+            <div class="row"><span>التاريخ</span><div class="f" contenteditable data-ph="__ / __ / ____"></div></div>
+          </div>
+          <div>
+            <h4>عن العميل</h4>
+            <div class="row"><span>الاسم</span><div class="f" contenteditable></div></div>
+            <div class="row sg"><span>التوقيع</span><div class="f"></div></div>
+            <div class="row"><span>التاريخ</span><div class="f" contenteditable data-ph="__ / __ / ____"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="ft"><span><b>ملخص المشروع</b> · Project Brief</span><span class="ltr">OSARH × AA · 2 / 2</span></div>
+  </div>
+  <aside class="spine"><div class="no">02</div><div class="name"><b>ABDULLAH ALATTAS</b> <i>—</i> DESIGN SIGNATURE</div><div class="mk"><span>AA</span></div></aside>
+</section>
+
+<script>
+/* يبني شبكات الأشكال: شكل:لون:خلفية:دوران */
+document.querySelectorAll('[data-geo]').forEach(g=>{
+  const u=g.dataset.u; g.style.setProperty('--u',u+'px');
+  g.style.gridTemplateColumns=`repeat(${g.dataset.cols},${u}px)`;
+  g.innerHTML=g.dataset.geo.trim().split(/\s+/).map(t=>{
+    const [s,c,b,r]=t.split(':');
+    return `<b class="${b?'bg-'+b:''}"><i class="${s==="s"?"sq":s} c-${c||'x'} r${r||0}"></i></b>`;
+  }).join('');
+});
+/* مربعات الاختيار والوسوم قابلة للتحديد بالنقر */
+document.querySelectorAll('.cb,.chip').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));
+</script>
+</body>
+</html>
